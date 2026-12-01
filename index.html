@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <title>Sistema Ágil Unificado - Agente BCP (100% Local Cero Latencia)</title>
+    <title>Sistema Ágil Unificado - Agente BCP (100% Local + Sheets Maestro)</title>
     <style>
         :root {
             --bcp-blue: #002A8D;
@@ -184,7 +184,7 @@
 
         /* =========================================
            CAJAS DE ENTRADA NUMÉRICA Y EXPANSIÓN PREDICTIVA PERFECTA
-           (Mantiene siempre tamaño grande y baja naturalmente hacia el teclado)
+           (Fondo limpio sin marcas de agua + Billete realista en cuadros vacíos de Efectivo)
            ========================================= */
         .caja-contenedor { 
             padding: 4px 5px 5px 5px; 
@@ -209,35 +209,6 @@
         .caja-contenedor.tema-retiro-bg {
             background-color: var(--retiro-caja-bg);
             border-color: var(--retiro-caja-border);
-        }
-
-        /* Marca de agua vectorial integrada detrás de los cuadros numéricos */
-        .bloque-watermark {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-            user-select: none;
-        }
-        .bloque-watermark svg {
-            height: 82%;
-            max-height: 115px;
-            width: auto;
-            opacity: 0.22;
-            display: block;
-        }
-        .caja-contenedor.tema-recibo-bg .bloque-watermark {
-            color: #713f12;
-        }
-        .caja-contenedor.tema-deposito-bg .bloque-watermark {
-            color: #115e59;
-        }
-        .caja-contenedor.tema-retiro-bg .bloque-watermark {
-            color: #9f1239;
         }
 
         /* Diferenciación tonal sutil y resaltado periférico por foco */
@@ -282,7 +253,6 @@
             position: relative;
         }
 
-        /* Evita que una página oculta con más filas estire la altura de la página visible */
         .pagina-deslizable.pagina-fuera-de-vista .fila-expandible {
             display: none !important;
         }
@@ -318,7 +288,7 @@
             display: grid;
         }
 
-        /* TAMAÑO ESTÁNDAR GRANDE ORIGINAL (Jamás baja de 38px) */
+        /* TAMAÑO ESTÁNDAR GRANDE ORIGINAL + BLANCO SÓLIDO DE ALTO CONTRASTE */
         .caja-contenedor input { 
             width: 100%; 
             height: 38px; 
@@ -329,9 +299,9 @@
             box-sizing: border-box; 
             text-align: center; 
             color: #0f172a; 
-            background-color: rgba(255, 255, 255, 0.80); 
+            background-color: #ffffff; 
             box-shadow: 0 1px 2px rgba(0,0,0,0.04); 
-            transition: height 0.12s ease;
+            transition: height 0.12s ease, border-color 0.12s ease;
         }
         .caja-contenedor input:not(:placeholder-shown) {
             border-color: #334155;
@@ -339,40 +309,54 @@
         .caja-contenedor input:focus { 
             outline: none; 
             border-color: var(--bcp-orange); 
-            background-color: rgba(255, 255, 255, 0.92); 
+            background-color: #ffffff; 
             box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.22);
         }
         .caja-contenedor input::placeholder { 
             color: #94a3b8; 
             font-size: 15px; 
-            font-weight: normal; 
+            font-weight: 700; 
         }
 
-        /* ESTILO DE LÍNEA CONTINUA PARA MONTOS PROVENIENTES DE MULTIPLICADOR / MOVIMIENTOS */
+        /* BILLETE REALISTA INTEGRADO EN CUADROS VACÍOS DE EFECTIVO (DESAPARECE AL DIGITAR) */
+        #cajaInferiorContenedor input:placeholder-shown:not(.active-sync):not(.active-sync-deposito):not(.active-sync-retiro) {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 56'%3E%3Cdefs%3E%3ClinearGradient id='bgB' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669' stop-opacity='0.22'/%3E%3Cstop offset='50%25' stop-color='%2310b981' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%23047857' stop-opacity='0.24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='120' height='52' rx='6' fill='url(%23bgB)' stroke='%23047857' stroke-opacity='0.44' stroke-width='2'/%3E%3Crect x='6.5' y='6.5' width='111' height='43' rx='3.5' fill='none' stroke='%23065f46' stroke-opacity='0.34' stroke-width='1.1' stroke-dasharray='3 1.5'/%3E%3Crect x='34' y='3' width='4' height='50' fill='%23047857' fill-opacity='0.15'/%3E%3Cpath d='M11 16c6-4 12-4 18 0M11 40c6 4 12 4 18 0M95 16c6-4 12-4 18 0M95 40c6 4 12 4 18 0' fill='none' stroke='%23065f46' stroke-opacity='0.30' stroke-width='1.2' stroke-linecap='round'/%3E%3Cellipse cx='62' cy='28' rx='18' ry='15' fill='%23ffffff' fill-opacity='0.52' stroke='%23047857' stroke-opacity='0.42' stroke-width='1.5'/%3E%3Cellipse cx='62' cy='28' rx='14' ry='11.5' fill='none' stroke='%23059669' stroke-opacity='0.30' stroke-width='1' stroke-dasharray='2 1.5'/%3E%3Ctext x='62' y='33.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='15.5' font-weight='900' fill='%23065f46' fill-opacity='0.52'%3ES/%3C/text%3E%3Ccircle cx='18' cy='28' r='4.2' fill='none' stroke='%23047857' stroke-opacity='0.34' stroke-width='1.3'/%3E%3Ccircle cx='106' cy='28' r='4.2' fill='none' stroke='%23047857' stroke-opacity='0.34' stroke-width='1.3'/%3E%3C/svg%3E");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: auto 74%;
+        }
+        #cajaInferiorContenedor input:placeholder-shown:focus:not(.active-sync):not(.active-sync-deposito):not(.active-sync-retiro) {
+            background-size: auto 70%;
+        }
+
+        /* ESTILO DE LÍNEA CONTINUA PARA MONTOS PROVENIENTES DE MULTIPLICADOR */
         .caja-contenedor input.active-sync {
-            background-color: rgba(254, 252, 232, 0.88) !important; 
+            background-color: #fefce8 !important; 
             border: 2.5px solid #ca8a04 !important; 
             color: #854d0e !important;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%23854d0e' stroke-opacity='0.52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='21' height='12' rx='2'/%3E%3Ccircle cx='12' cy='8' r='2.6'/%3E%3Cpath d='M5 5.5v5M19 5.5v5'/%3E%3C/svg%3E");
-            background-position: 8px center;
+            padding: 0 24px !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%23854d0e' stroke-opacity='0.55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='21' height='12' rx='2'/%3E%3Ccircle cx='12' cy='8' r='2.6'/%3E%3Cpath d='M5 5.5v5M19 5.5v5'/%3E%3C/svg%3E");
+            background-position: 7px center;
             background-repeat: no-repeat;
             background-size: 18px 13px;
         }
         .caja-contenedor input.active-sync-deposito {
-            background-color: rgba(240, 253, 250, 0.88) !important; 
+            background-color: #f0fdfa !important; 
             border: 2.5px solid #0d9488 !important; 
             color: #0f766e !important;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%230f766e' stroke-opacity='0.52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='21' height='12' rx='2'/%3E%3Ccircle cx='12' cy='8' r='2.6'/%3E%3Cpath d='M5 5.5v5M19 5.5v5'/%3E%3C/svg%3E");
-            background-position: 8px center;
+            padding: 0 24px !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%230f766e' stroke-opacity='0.55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='21' height='12' rx='2'/%3E%3Ccircle cx='12' cy='8' r='2.6'/%3E%3Cpath d='M5 5.5v5M19 5.5v5'/%3E%3C/svg%3E");
+            background-position: 7px center;
             background-repeat: no-repeat;
             background-size: 18px 13px;
         }
         .caja-contenedor input.active-sync-retiro {
-            background-color: rgba(255, 241, 242, 0.88) !important; 
+            background-color: #fff1f2 !important; 
             border: 2.5px solid var(--retiro-header) !important; 
             color: var(--retiro-header) !important;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%23e11d48' stroke-opacity='0.52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='21' height='12' rx='2'/%3E%3Ccircle cx='12' cy='8' r='2.6'/%3E%3Cpath d='M5 5.5v5M19 5.5v5'/%3E%3C/svg%3E");
-            background-position: 8px center;
+            padding: 0 24px !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%23e11d48' stroke-opacity='0.55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='2' width='21' height='12' rx='2'/%3E%3Ccircle cx='12' cy='8' r='2.6'/%3E%3Cpath d='M5 5.5v5M19 5.5v5'/%3E%3C/svg%3E");
+            background-position: 7px center;
             background-repeat: no-repeat;
             background-size: 18px 13px;
         }
@@ -397,7 +381,6 @@
             transition: padding 0.12s ease, margin 0.12s ease;
         }
 
-        /* Iniciales discretas estandarizadas (C, M, CT) */
         .watermark-mc {
             position: absolute;
             top: 3px;
@@ -478,12 +461,7 @@
             transition: font-size 0.12s ease, line-height 0.12s ease, margin 0.12s ease;
         }
 
-        /* ===============================================================
-           CRECIMIENTO INTELIGENTE SOLO CUANDO HAY ESPACIO LIBRE (2, 3 O 4 FILAS)
-           A partir de 5 filas hasta 8 filas, todo mantiene su tamaño grande
-           original (38px por cuadro y #panelFinal en su mínimo estándar)
-           avanzando hacia abajo sin achicar jamás los números ni los cuadros.
-           =============================================================== */
+        /* CRECIMIENTO INTELIGENTE SOLO CUANDO HAY ESPACIO LIBRE (2, 3 O 4 FILAS) */
         .caja-wrapper.densidad-filas-2 .caja-contenedor input,
         .caja-wrapper.densidad-filas-3 .caja-contenedor input {
             height: 43px;
@@ -513,7 +491,6 @@
             margin-top: 3px;
         }
 
-        /* 4 FILAS ACTIVAS -> Cuadros en su tamaño original de 43px y respuesta ligeramente ampliada */
         .caja-wrapper.densidad-filas-4 .caja-contenedor input {
             height: 43px;
             font-size: clamp(22px, 6.6vw, 28px);
@@ -532,10 +509,6 @@
             line-height: 0.96;
             margin-top: 2px;
         }
-
-        /* DE 5 A 8 FILAS ACTIVAS:
-           No se reduce nada. Los cuadros conservan siempre height: 38px y font-size: clamp(21px, 6.2vw, 26px),
-           y #panelFinal conserva su tamaño mínimo original desplazándose hacia abajo naturalmente. */
 
         /* ESTADOS ESTÁTICOS DE ALTO CONTRASTE */
         .estado-esperando { background-color: #ffffff; border-color: #cbd5e1; color: #475569; }
@@ -599,7 +572,6 @@
         }
         .btn-modo-operacion:active { transform: scale(0.97); }
 
-        /* Indicador discreto cuando una pestaña de Caja tiene una operación en cola pendiente de Enter */
         .btn-modo-operacion.tiene-cola-pendiente::after {
             content: "";
             position: absolute;
@@ -673,7 +645,6 @@
         }
         .btn-config-cierre:active { transform: scale(0.92); }
 
-        /* 1° CUADRO DE RESUMEN CONTABLE */
         .summary-box {
             background: #ffffff;
             border: 2px solid var(--bcp-blue);
@@ -700,7 +671,6 @@
         }
         .summary-row.row-efectivo:active { background-color: #f1f5f9; }
 
-        /* FILA INTELIGENTE DE EFECTIVO CONTADO MANUALMENTE (DEBAJO DE EFECTIVO EN TIEMPO REAL) */
         .fila-efectivo-manual-dinamica {
             display: none;
             justify-content: space-between;
@@ -752,7 +722,6 @@
             letter-spacing: -0.5px;
         }
 
-        /* CUADRO CON MARCO DE LÍNEA CONTINUA (INDICA QUE PROVIENE DE MOVIMIENTOS O MULTIPLICADOR) */
         .valor-sincronizado-continuo {
             display: inline-flex;
             align-items: center;
@@ -803,7 +772,6 @@
             box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.22);
         }
 
-        /* 2° FILA DE CAPITAL BASE EDITABLE EN LÍNEA */
         .capital-row {
             display: flex;
             justify-content: flex-end;
@@ -852,7 +820,6 @@
             color: var(--bcp-blue);
         }
 
-        /* 4° SECCIÓN INDEPENDIENTE: FAJOS ESPECIALES */
         .fajos-section {
             margin-top: 1px;
             margin-bottom: 4px;
@@ -917,7 +884,6 @@
         .fajo-card .input-qty { width: 58px; height: 40px; font-size: 23px; border-radius: 7px; }
         .fajo-card .item-subtotal { font-size: clamp(22px, 6.2vw, 28px); letter-spacing: -0.6px; }
 
-        /* 5° TRES CUADROS INFERIORES DE BORRADO EN CIERRE (MISMO TAMAÑO QUE MODOS + COLORES PROPIOS) */
         .cierre-acciones-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -939,17 +905,21 @@
             justify-content: center;
             user-select: none;
             touch-action: manipulation;
-            transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+            transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .btn-accion-cierre:active {
             transform: scale(0.96);
         }
 
-        /* Cuadro 1: Borrar Efectivo Inicial (Índigo Contable) */
         #btn-cierre-ini {
             background-color: #e0e7ff;
             color: #312e81;
             border-color: #a5b4fc;
+        }
+        #btn-cierre-ini.armado {
+            background-color: #ea580c !important;
+            color: #ffffff !important;
+            border-color: #c2410c !important;
         }
         #btn-cierre-ini.confirmado {
             background-color: #312e81 !important;
@@ -957,11 +927,15 @@
             border-color: #1e1b4b !important;
         }
 
-        /* Cuadro 2: Borrar Efectivo Actual / Movimientos (Cobalto Acero) */
         #btn-cierre-act {
             background-color: #dbeafe;
             color: #1e3a8a;
             border-color: #93c5fd;
+        }
+        #btn-cierre-act.armado {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #991b1b !important;
         }
         #btn-cierre-act.confirmado {
             background-color: #1e3a8a !important;
@@ -969,11 +943,15 @@
             border-color: #172554 !important;
         }
 
-        /* Cuadro 3: Borrado General de Cierre de Caja (Pizarra Violeta Acero) */
         #btn-cierre-todo {
             background-color: #f3e8ff;
             color: #581c87;
             border-color: #d8b4fe;
+        }
+        #btn-cierre-todo.armado {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+            border-color: #991b1b !important;
         }
         #btn-cierre-todo.confirmado {
             background-color: #581c87 !important;
@@ -982,7 +960,7 @@
         }
 
         /* =========================================================
-           PANTALLA 3: MODO BILLETES Y MONEDAS (1 CLIC EN PANEL AZUL BORRA PESTAÑA ACTIVA)
+           PANTALLA 3: MODO BILLETES Y MONEDAS
            ========================================================= */
         .multiplicador-wrapper {
             background-color: var(--bg-light);
@@ -1261,7 +1239,6 @@
             font-weight: 900; font-size: 18px; color: #ffffff; overflow: hidden;
         }
 
-        /* STEPPERS DE DOBLE ALA */
         .stepper-control { display: flex; align-items: center; gap: 3px; flex-shrink: 0; user-select: none; }
         .btn-step {
             border: 1.5px solid #cbd5e1;
@@ -1309,7 +1286,7 @@
         #containerMonedas .item-subtotal { font-size: clamp(23px, 6.4vw, 29px); letter-spacing: -0.6px; }
 
         /* =========================================================
-           PANTALLA 4: HOJAS BCP (NAVEGACIÓN 50/50 C | CT SOLO EN FRANJA NEGRA AMPLIADA)
+           PANTALLA 4: HOJAS BCP (NAVEGACIÓN 50/50 C | CT EN FRANJA NEGRA)
            ========================================================= */
         .hojas-wrapper {
             background-color: #eef2f6;
@@ -1361,12 +1338,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 5px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.18);
         }
         .btn-top-excel:active { transform: scale(0.94); }
 
-        /* BARRA DE PESTAÑAS HOJA 1 / HOJA 2 */
         .tabs-hojas-bar {
             background: #ffffff;
             display: flex;
@@ -1408,7 +1384,6 @@
             letter-spacing: 0.3px;
         }
 
-        /* SLIDER HORIZONTAL TÁCTIL ENTRE HOJA 1 Y HOJA 2 */
         .hojas-slider {
             display: flex;
             overflow-x: auto;
@@ -1435,7 +1410,6 @@
             overflow: hidden;
         }
 
-        /* HOJA 1: TARJETAS DE SALDO LIMPIAS (SIN LETRAS REPETIDAS) */
         .hoja1-saldos-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1496,7 +1470,6 @@
             color: #0369a1;
         }
 
-        /* TABLA DE MOVIMIENTOS CON FRANJA NEGRA AMPLIADA 50/50 (IZQUIERDA [C] = CAJA · DERECHA [CT] = CIERRE) */
         .tabla-movs-card {
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
@@ -1532,7 +1505,6 @@
             background: #1e293b;
         }
 
-        /* Únicas iniciales discretas en Movimientos: C (Izquierda) y CT (Derecha) en la franja oscura */
         .wm-dark-bar {
             font-size: 8.5px;
             font-weight: 900;
@@ -1566,7 +1538,6 @@
             background: #eef2ff;
         }
 
-        /* Numeración limpia 01, 02... sin símbolo # */
         .mov-col-num {
             font-size: 11.5px;
             font-weight: 900;
@@ -1588,11 +1559,11 @@
             letter-spacing: -0.2px;
         }
 
-        /* Etiquetas semánticas con matiz por tipo de operación */
         .mov-col-detalle {
             padding-right: 4px;
             display: flex;
             align-items: center;
+            gap: 4px;
         }
         .pill-op-tipo {
             display: inline-block;
@@ -1619,6 +1590,13 @@
             color: #be123c;
             border: 1px solid #fecdd3;
         }
+        .dot-op-synced {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #16a34a;
+            flex-shrink: 0;
+        }
 
         .mov-col-monto {
             font-size: 15px;
@@ -1639,7 +1617,7 @@
             font-weight: 800;
         }
 
-        /* HOJA 2: CIERRE GENERAL PROFESIONAL */
+        /* HOJA 2: CIERRE GENERAL + MICRO RESUMEN DE FLUJO */
         .hoja2-scroll-body {
             flex: 1;
             overflow-y: auto;
@@ -1697,6 +1675,40 @@
             font-weight: 900;
         }
 
+        .h2-flujo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5px;
+            padding: 6px;
+            background: #f8fafc;
+        }
+        .h2-flujo-box {
+            border-radius: 8px;
+            padding: 5px 6px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .h2-flujo-box.dep { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
+        .h2-flujo-box.ser { background: #fefce8; border-color: #fde047; color: #854d0e; }
+        .h2-flujo-box.ret { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+        .h2-flujo-lbl {
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            opacity: 0.85;
+        }
+        .h2-flujo-val {
+            font-size: 13.5px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+        .h2-flujo-ops {
+            font-size: 9.5px;
+            font-weight: 800;
+            opacity: 0.78;
+        }
+
         .h2-tabla-conteo {
             width: 100%;
             border-collapse: collapse;
@@ -1744,7 +1756,7 @@
         }
 
         /* =========================================================
-           MODAL DE AJUSTES LIMPIO (SWITCH + CAPITAL BASE + FOTOS)
+           MODALES LIMPIOS (AJUSTES + CENTRO DE SALIDA SHEETS)
            ========================================================= */
         .modal-config {
             display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -1808,12 +1820,8 @@
             background-color: white; transition: 0.2s;
             border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.25);
         }
-        .ios-switch input:checked + .ios-slider {
-            background-color: #16a34a;
-        }
-        .ios-switch input:checked + .ios-slider:before {
-            transform: translateX(24px);
-        }
+        .ios-switch input:checked + .ios-slider { background-color: #16a34a; }
+        .ios-switch input:checked + .ios-slider:before { transform: translateX(24px); }
 
         .bloque-base-config {
             background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 11px;
@@ -1829,11 +1837,96 @@
             font-size: 19px; font-weight: 900; text-align: center; color: #0f172a; outline: none;
         }
         .input-base-modal:focus { border-color: var(--bcp-orange); }
+        .input-url-modal {
+            flex: 1; height: 36px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+            font-size: 11.5px; font-weight: 700; padding: 0 8px; color: #0f172a; outline: none;
+        }
+        .input-url-modal:focus { border-color: var(--bcp-blue); }
         .btn-save-base {
             height: 40px; padding: 0 14px; background: var(--bcp-orange); color: #ffffff;
             border: none; border-radius: 8px; font-size: 12px; font-weight: 900;
             text-transform: uppercase; cursor: pointer;
         }
+
+        /* BOTONES DEL CENTRO DE SALIDA SHEETS */
+        .salida-accion-btn {
+            width: 100%;
+            border-radius: 11px;
+            padding: 11px 12px;
+            margin-bottom: 8px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+        }
+        .salida-accion-btn:active { transform: scale(0.98); }
+        .salida-accion-btn.primario {
+            background: linear-gradient(135deg, #002A8D 0%, #001B5E 100%);
+            border-color: #002A8D;
+            color: #ffffff;
+        }
+        .salida-accion-btn.verde {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #166534;
+        }
+        .salida-btn-titulo {
+            font-size: 13px;
+            font-weight: 900;
+            display: block;
+        }
+        .salida-btn-sub {
+            font-size: 10.5px;
+            font-weight: 700;
+            opacity: 0.82;
+            display: block;
+            margin-top: 2px;
+        }
+        .salida-status-bar {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #334155;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+        .salida-status-bar.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+        .salida-status-bar.err { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+        /* HISTORIAL DE JORNADAS EN INDEXEDDB (MODAL AJUSTES) */
+        .jornada-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 7px 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #ffffff;
+            margin-bottom: 5px;
+        }
+        .jornada-meta { min-width: 0; flex: 1; }
+        .jornada-fecha { font-size: 12px; font-weight: 900; color: #0f172a; }
+        .jornada-sub { font-size: 10px; font-weight: 700; color: #64748b; }
+        .jornada-btns { display: flex; gap: 4px; flex-shrink: 0; }
+        .btn-mini-j {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #002A8D;
+            border-radius: 6px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .btn-mini-j.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
 
         .fila-upload {
             display: flex; align-items: center; justify-content: space-between;
@@ -1849,7 +1942,7 @@
 <body>
 
     <!-- =========================================================
-         APLICACIÓN 1: CAJA PRINCIPAL (EXPANSIÓN PREDICTIVA 2->4->6->8 EN PÁG 1 Y PÁG 2)
+         APLICACIÓN 1: CAJA PRINCIPAL (EXPANSIÓN PREDICTIVA 2->4->6->8)
          ========================================================= -->
     <div id="app-caja" class="main-app-container active-app">
         <form id="formCaja" onsubmit="ejecutarAccionTecladoCaja(event)" action="javascript:void(0);">
@@ -1868,9 +1961,8 @@
                 </div>
 
                 <div class="caja-contenedor tema-recibo-bg" id="cajaSuperiorContenedor">
-                    <div class="bloque-watermark" id="wmSuperior" aria-hidden="true"></div>
                     <div class="contenedor-deslizable" id="swipeEfectivo" onscroll="handleScrollIndicators('swipeEfectivo', 'dot-sup-1', 'dot-sup-2')">
-                        <!-- PÁGINA 1: Hasta 8 cuadros (b1..b8) con expansión predictiva de 2 en 2 -->
+                        <!-- PÁGINA 1: Hasta 8 cuadros (b1..b8) -->
                         <div class="pagina-deslizable" id="pagSup1">
                             <div class="grid-2">
                                 <input type="text" id="b1" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Recibo">
@@ -1889,7 +1981,7 @@
                                 <input type="text" id="b8" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Recibo">
                             </div>
                         </div>
-                        <!-- PÁGINA 2: Parte de 2 cuadros (b9, b10) y expande de 2 en 2 hasta 8 (b9..b16) -->
+                        <!-- PÁGINA 2: Hasta 8 cuadros (b9..b16) -->
                         <div class="pagina-deslizable pagina-secundaria pagina-fuera-de-vista" id="pagSup2">
                             <div class="grid-2">
                                 <input type="text" id="b9" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Recibo">
@@ -1912,7 +2004,7 @@
                     </div>
                 </div>
 
-                <!-- BLOQUE INFERIOR -->
+                <!-- BLOQUE INFERIOR (EFECTIVO CON BILLETE REALISTA EN CUADRO VACÍO) -->
                 <div class="panel-total tema-recibo-header" id="panelModoSecundario" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="manejarToqueCabeceraCaja(event, 'inferior')" ondblclick="manejarDobleClickCabeceraCaja(event, 'inferior')">
                     <div class="panel-title-area">
                         <span id="lblTituloModo">EFECTIVO RECIBIDO</span>
@@ -1925,51 +2017,50 @@
                 </div>
 
                 <div class="caja-contenedor tema-recibo-bg" id="cajaInferiorContenedor">
-                    <div class="bloque-watermark" id="wmInferior" aria-hidden="true"></div>
                     <div class="contenedor-deslizable" id="swipeRecibo" onscroll="handleScrollIndicators('swipeRecibo', 'dot-inf-1', 'dot-inf-2')">
-                        <!-- PÁGINA 1: Hasta 8 cuadros (p1..p8) con expansión predictiva de 2 en 2 -->
+                        <!-- PÁGINA 1: Hasta 8 cuadros (p1..p8) -->
                         <div class="pagina-deslizable" id="pagInf1">
                             <div class="grid-2">
-                                <input type="text" id="p1" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p2" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p1" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p2" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <div class="fila-expandible" id="filaInf2">
-                                <input type="text" id="p3" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p4" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p3" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p4" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <div class="fila-expandible" id="filaInf3">
-                                <input type="text" id="p5" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p6" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p5" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p6" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <div class="fila-expandible" id="filaInf4">
-                                <input type="text" id="p7" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p8" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p7" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p8" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                         </div>
-                        <!-- PÁGINA 2: Parte de 2 cuadros (p9, p10) y expande de 2 en 2 hasta 8 (p9..p16) -->
+                        <!-- PÁGINA 2: Hasta 8 cuadros (p9..p16) -->
                         <div class="pagina-deslizable pagina-secundaria pagina-fuera-de-vista" id="pagInf2">
                             <div class="grid-2">
-                                <input type="text" id="p9" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p10" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p9" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p10" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <div class="fila-expandible" id="filaInfP2_2">
-                                <input type="text" id="p11" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p12" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p11" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p12" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <div class="fila-expandible" id="filaInfP2_3">
-                                <input type="text" id="p13" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p14" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p13" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p14" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <div class="fila-expandible" id="filaInfP2_4">
-                                <input type="text" id="p15" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
-                                <input type="text" id="p16" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder="Efectivo">
+                                <input type="text" id="p15" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
+                                <input type="text" id="p16" inputmode="decimal" enterkeyhint="send" onfocus="registrarFocoCaja(this)" oninput="handleInput(this)" placeholder=" ">
                             </div>
                             <span class="badge-pagina-dos">PÁG. 2</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- PANEL DE RESULTADO CAJA (Izquierda [M]: Movimientos · Derecha [CT]: Cierre · Mantener 0.52s: Anular) -->
+                <!-- PANEL DE RESULTADO CAJA (Izq [M]: Movimientos · Der [CT]: Cierre · Hold: Anular) -->
                 <div class="panel-resultado estado-esperando" id="panelFinal">
                     <span class="watermark-mc wm-left">M</span>
                     <span class="watermark-mc wm-right">CT</span>
@@ -1996,13 +2087,12 @@
     </div>
 
     <!-- =========================================================
-         APLICACIÓN 2: CIERRE DE CAJA BCP (CON 3 CUADROS INFERIORES DE BORRADO)
+         APLICACIÓN 2: CIERRE DE CAJA BCP (CON DOBLE CONFIRMACIÓN SEGURA)
          ========================================================= -->
     <div id="app-cierre" class="main-app-container">
         <form id="formCierre" onsubmit="ejecutarGuardadoCierreConEnter(event)" action="javascript:void(0);">
             <div class="cierre-wrapper">
 
-                <!-- 1. CABECERA SUPERIOR -->
                 <div class="top-bar-cierre" id="cabeceraCierre" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="manejarToqueCabeceraCierre(event)" ondblclick="borrarTodoEditadoEnCierrePantalla()">
                     <div class="top-bar-title">
                         <span>📋 CIERRE DE CAJA</span>
@@ -2010,7 +2100,6 @@
                     <button type="button" class="btn-config-cierre" onpointerdown="event.stopPropagation(); event.preventDefault();" onmousedown="event.stopPropagation(); event.preventDefault();" onclick="abrirModalAjustes()" ondblclick="event.stopPropagation()" title="Configuración">⚙️</button>
                 </div>
 
-                <!-- 2. CUADRO DE RESUMEN PRINCIPAL -->
                 <div class="summary-box">
                     <div class="summary-row row-efectivo" id="row-efectivo-principal" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="irAModoEfectivoCierre('tab-billetes')" title="Toca para contar Billetes y Monedas">
                         <span class="summary-label">
@@ -2039,7 +2128,6 @@
                     </div>
                 </div>
 
-                <!-- 3. FILA DE CAPITAL BASE EDITABLE DIRECTAMENTE EN LÍNEA -->
                 <div class="capital-row">
                     <span class="capital-label">Capital Base</span>
                     <div class="capital-inline-wrap">
@@ -2048,7 +2136,6 @@
                     </div>
                 </div>
 
-                <!-- 4. PANEL DE RESPUESTA DEL CIERRE (Izquierda [C]: Caja Principal · Derecha [M]: Movimientos) -->
                 <div class="panel-resultado estado-esperando" id="panelFinalCierre">
                     <span class="watermark-mc wm-left">C</span>
                     <span class="watermark-mc wm-right">M</span>
@@ -2056,7 +2143,6 @@
                     <span class="monto-final" id="montoFinalCierre">S/ 0.00</span>
                 </div>
 
-                <!-- 5. FAJOS ESPECIALES -->
                 <div class="fajos-section">
                     <div class="fajos-header-bar">
                         <span class="fajos-title">Fajos Especiales</span>
@@ -2091,7 +2177,6 @@
                     </div>
                 </div>
 
-                <!-- 6. TRES CUADROS INFERIORES DE BORRADO EN CIERRE (MISMO TAMAÑO QUE MODOS + COLORES DISTINTOS) -->
                 <div class="cierre-acciones-grid">
                     <button type="button" class="btn-accion-cierre" id="btn-cierre-ini" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="ejecutarBorradoDesdeCierre('ini')">
                         INI. CERO
@@ -2109,7 +2194,7 @@
     </div>
 
     <!-- =========================================================
-         APLICACIÓN 3: MODO BILLETES Y MONEDAS (1 CLIC EN PANEL AZUL = BORRA PESTAÑA ACTIVA · CHECK TECLADO = BORRA AMBAS)
+         APLICACIÓN 3: MODO BILLETES Y MONEDAS
          ========================================================= -->
     <div id="app-multiplicador" class="main-app-container">
         <form id="formMultiplicador" onsubmit="ejecutarAccionTecladoMulti(event)" action="javascript:void(0);">
@@ -2150,20 +2235,18 @@
     </div>
 
     <!-- =========================================================
-         APLICACIÓN 4: HOJAS BCP (NAVEGACIÓN 50/50 C | CT EN FRANJA NEGRA AMPLIADA)
+         APLICACIÓN 4: HOJAS BCP (CONEXIÓN SHEETS + EXCEL + HISTORIAL)
          ========================================================= -->
     <div id="app-hojas" class="main-app-container">
         <div class="hojas-wrapper">
 
-            <!-- BARRA SUPERIOR LIMPIA -->
             <div class="top-bar-hojas">
                 <div class="titulo-cabecera-hojas">MOVIMIENTOS Y CIERRE</div>
-                <button type="button" class="btn-top-excel" id="btnExportarExcelHojas" onclick="exportarHojasBcpXlsx()">
-                    <span>📥 EXCEL</span>
+                <button type="button" class="btn-top-excel" id="btnExportarExcelHojas" onclick="abrirModalSalidaSheets()">
+                    <span id="lblBtnSalidaSheets">📤 SHEETS</span>
                 </button>
             </div>
 
-            <!-- PESTAÑAS DE NAVEGACIÓN HOJA 1 Y HOJA 2 -->
             <div class="tabs-hojas-bar">
                 <button type="button" class="btn-tab-hoja active" id="tab-btn-hoja1" onclick="cambiarPestanaHojas(event, 1)">
                     <span>HOJA 1 · MOVIMIENTOS</span>
@@ -2174,12 +2257,10 @@
                 </button>
             </div>
 
-            <!-- CONTENEDOR DESLIZABLE HORIZONTAL (HOJA 1 ⇄ HOJA 2) -->
             <div class="hojas-slider" id="sliderHojasBcp" onscroll="handleScrollHojasBcp()">
 
                 <!-- PÁGINA 1: HOJA 1 - MOVIMIENTOS -->
                 <div class="hoja-page-view" id="vista-hoja-1">
-                    <!-- TARJETAS DE SALDO LIMPIAS (Doble toque Izq: Reinicia Efectivo Inicial · Doble toque Der: Borra Movimientos) -->
                     <div class="hoja1-saldos-grid">
                         <div class="card-saldo-hoja1" id="cardEfectivoInicialH1" ondblclick="ejecutarBorradoLocalHoja1('efectivo_inicial')">
                             <div class="lbl-saldo-hoja1">
@@ -2196,7 +2277,6 @@
                         </div>
                     </div>
 
-                    <!-- TABLA DE MOVIMIENTOS: FRANJA NEGRA CON DIVISIÓN 50/50 (IZQUIERDA [C]: CAJA · DERECHA [CT]: CIERRE) -->
                     <div class="tabla-movs-card" id="cardTablaMovimientosH1">
                         <div class="tabla-movs-header" id="franjaNegraMovimientosH1">
                             <span><span class="wm-dark-bar">C</span> OP</span>
@@ -2241,6 +2321,31 @@
                             </table>
                         </div>
 
+                        <!-- MICRO RESUMEN DE FLUJO DEL TURNO -->
+                        <div class="h2-card-bloque">
+                            <div class="h2-card-header" style="background:#0f172a;">
+                                <span>⚡ FLUJO DEL TURNO (HOJA 1)</span>
+                                <span id="h2-flujo-neto-badge" style="font-size:10px; font-weight:800;">Neto: S/ 0.00</span>
+                            </div>
+                            <div class="h2-flujo-grid">
+                                <div class="h2-flujo-box dep">
+                                    <div class="h2-flujo-lbl">Depósitos</div>
+                                    <div class="h2-flujo-val" id="h2-flujo-dep">S/ 0.00</div>
+                                    <div class="h2-flujo-ops" id="h2-flujo-dep-ops">0 ops</div>
+                                </div>
+                                <div class="h2-flujo-box ser">
+                                    <div class="h2-flujo-lbl">Servicios</div>
+                                    <div class="h2-flujo-val" id="h2-flujo-ser">S/ 0.00</div>
+                                    <div class="h2-flujo-ops" id="h2-flujo-ser-ops">0 ops</div>
+                                </div>
+                                <div class="h2-flujo-box ret">
+                                    <div class="h2-flujo-lbl">Retiros</div>
+                                    <div class="h2-flujo-val" id="h2-flujo-ret">S/ 0.00</div>
+                                    <div class="h2-flujo-ops" id="h2-flujo-ret-ops">0 ops</div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="h2-card-bloque">
                             <div class="h2-card-header">
                                 <span>💵🪙 DESGLOSE GENERAL DE BILLETES Y MONEDAS</span>
@@ -2266,7 +2371,59 @@
     </div>
 
     <!-- =========================================================
-         MODAL DE CONFIGURACIÓN LIMPIO (ENGRANAJE ⚙️)
+         MODAL DE CENTRO DE SALIDA Y CONEXIÓN GOOGLE SHEETS
+         ========================================================= -->
+    <div class="modal-config" id="modalSalidaSheets">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>📤 Conexión Google Sheets</h3>
+                <button type="button" class="btn-close-modal" onclick="cerrarModalSalidaSheets()">✕</button>
+            </div>
+
+            <div id="salidaResumenPendientes" style="font-size:11.5px; font-weight:800; color:#475569; margin-bottom:10px;">
+                Listo para sincronizar con BCP_Sistema_Agil_Maestro.
+            </div>
+
+            <button type="button" class="salida-accion-btn primario" id="btnEnviarDirectoSheets" onclick="enviarPaqueteDirectoASheets()">
+                <div>
+                    <span class="salida-btn-titulo">🚀 Enviar en Bloque a Google Sheets</span>
+                    <span class="salida-btn-sub">Inyecta Movimientos + Anulados + Cierre vía Apps Script</span>
+                </div>
+                <span style="font-size:18px;">➜</span>
+            </button>
+
+            <button type="button" class="salida-accion-btn verde" id="btnCopiarJsonSheets" onclick="copiarJsonParaBuzonSheets()">
+                <div>
+                    <span class="salida-btn-titulo">📋 Copiar JSON (Para Buzon_JSON)</span>
+                    <span class="salida-btn-sub">Respaldo offline exacto para pegar en celda B5</span>
+                </div>
+                <span style="font-size:16px;">⧉</span>
+            </button>
+
+            <button type="button" class="salida-accion-btn" id="btnCopiarTsvSheets" onclick="copiarTablaTsvSheets()">
+                <div>
+                    <span class="salida-btn-titulo">📊 Copiar Tabla TSV (Pegado Directo)</span>
+                    <span class="salida-btn-sub">Orden cronológico 01→N listo para pegar en cualquier hoja</span>
+                </div>
+                <span style="font-size:16px;">▤</span>
+            </button>
+
+            <button type="button" class="salida-accion-btn" id="btnDescargarXlsxModal" onclick="exportarHojasBcpXlsx()">
+                <div>
+                    <span class="salida-btn-titulo">📥 Descargar Archivo Excel (.XLSX)</span>
+                    <span class="salida-btn-sub">Archivo fechado con Hoja 1 y Hoja 2 listas para compartir</span>
+                </div>
+                <span style="font-size:16px;">⬇</span>
+            </button>
+
+            <div class="salida-status-bar" id="estadoEnvioSheets">
+                En espera de acción. Los duplicados se filtran automáticamente por ID único.
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL DE CONFIGURACIÓN GENERAL + INDEXEDDB (ENGRANAJE ⚙️)
          ========================================================= -->
     <div class="modal-config" id="modalAjustes">
         <div class="modal-card">
@@ -2287,7 +2444,16 @@
                 </label>
             </div>
 
-            <!-- 2. CAPITAL BASE ASIGNADO -->
+            <!-- 2. URL DE APPS SCRIPT (GOOGLE SHEETS MAESTRO) -->
+            <div class="bloque-base-config">
+                <label for="input-url-apps-script">🔗 URL Web App de Google Apps Script</label>
+                <div class="base-input-group">
+                    <input type="text" id="input-url-apps-script" class="input-url-modal" placeholder="https://script.google.com/macros/s/.../exec">
+                    <button type="button" class="btn-save-base" style="height:36px; padding:0 11px;" id="btnGuardarUrlScript" onclick="guardarUrlAppsScript()">OK</button>
+                </div>
+            </div>
+
+            <!-- 3. CAPITAL BASE ASIGNADO -->
             <div class="bloque-base-config">
                 <label for="input-base-config">💰 Capital Base / Remesa Asignada (S/)</label>
                 <div class="base-input-group">
@@ -2296,39 +2462,211 @@
                 </div>
             </div>
 
-            <!-- 3. FOTOS REALES DE BILLETES Y MONEDAS -->
+            <!-- 4. HISTORIAL PERMANENTE DE JORNADAS (INDEXEDDB) -->
+            <div class="bloque-base-config">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <label style="margin:0;">🗂️ Historial de Jornadas (Memoria Profunda)</label>
+                    <span id="badgeCountJornadas" style="font-size:10px; font-weight:900; background:#dbeafe; color:#1e3a8a; padding:1.5px 7px; border-radius:8px;">0</span>
+                </div>
+                <div id="listaHistorialJornadas" style="max-height:145px; overflow-y:auto;"></div>
+                <div style="display:flex; gap:6px; margin-top:7px;">
+                    <button type="button" class="btn-mini-j" style="flex:1; padding:6px;" onclick="exportarRespaldoTotalJson()">💾 Respaldo JSON</button>
+                    <label class="btn-mini-j" style="flex:1; padding:6px; text-align:center;">
+                        📂 Restaurar JSON
+                        <input type="file" id="inputImportarRespaldo" accept=".json,application/json" style="display:none;" onchange="importarRespaldoTotalJson(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- 5. FOTOS REALES DE BILLETES Y MONEDAS (GUARDADAS EN INDEXEDDB) -->
             <div style="font-size: 11px; font-weight: 900; color: var(--bcp-blue); text-transform: uppercase; margin-bottom: 4px; border-top: 1px solid var(--border-color); padding-top: 8px;">
-                📸 Fotos de Billetes y Monedas
+                📸 Fotos de Billetes y Monedas (IndexedDB)
             </div>
             <div id="listaSubidaBilletes"></div>
             <div id="listaSubidaMonedas" style="margin-top: 10px;"></div>
         </div>
     </div>
-
+<!-- === FIN PARTE 1 DE 3 (PEGA LA PARTE 2 JUSTO DEBAJO) === -->
     <script>
         /* ===============================================================
-           MOTOR 100% LOCAL DE CERO LATENCIA (HOJA 1 MOVIMIENTOS + HOJA 2 CIERRE)
+           MOTOR 100% LOCAL + CONEXIÓN GOOGLE SHEETS MAESTRO + INDEXEDDB
            =============================================================== */
+        const URL_APPS_SCRIPT_DEFAULT = 'https://script.google.com/macros/s/AKfycbxuTZ8I7yc9gv9Y1zRvfH11S0mAI7nKyonjCVo_u5ffQy0TnQpi-IBDeqpcdd7oSNIdFQ/exec';
+
         const STORAGE_KEY_EFECTIVO_INICIAL = 'bcp_hoja1_efectivo_inicial_v5';
         const STORAGE_KEY_MOVIMIENTOS_H1 = 'bcp_hoja1_movimientos_v5';
         const STORAGE_KEY_CIERRE_H2 = 'bcp_hoja2_cierre_v5';
+        const STORAGE_KEY_ANULADOS_SHEETS = 'bcp_hoja1_anulados_sheets_v6';
+        const STORAGE_KEY_URL_SCRIPT = 'bcp_url_apps_script_v6';
 
+        let urlAppsScriptActual = (localStorage.getItem(STORAGE_KEY_URL_SCRIPT) || URL_APPS_SCRIPT_DEFAULT).trim();
         let efectivoInicialHoja1 = parseFloat(localStorage.getItem(STORAGE_KEY_EFECTIVO_INICIAL)) || 0;
         let listaMovimientosHoja1 = [];
+        let listaAnuladosPendientesSheets = [];
         let datosCierreHoja2 = null;
         let hojaActivaActual = 1;
         let esTransicionClickHoja = false;
         let timerTransicionHoja = null;
         let timestampUltimoEnterCaja = 0;
 
-        const formatoSoles = (num) => Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const formatoEntero = (num) => Math.round(num).toLocaleString('en-US');
+        // Caché en memoria de fotos cargadas desde IndexedDB (cero latencia al renderizar)
+        const fotosCacheMemoria = {};
+
+        const redondear2 = (num) => {
+            const n = Number(num);
+            return isNaN(n) ? 0 : Math.round(n * 100) / 100;
+        };
+        const formatoSoles = (num) => Math.abs(Number(num) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const formatoEntero = (num) => Math.round(Number(num) || 0).toLocaleString('en-US');
         const formatoMonedaConPrefijo = (valor) => {
             const absStr = formatoSoles(valor);
             return valor < 0 ? "- S/ " + absStr : "S/ " + absStr;
         };
         const formatoCorrelativoOp = (n) => String(n).padStart(2, '0');
 
+        function obtenerFechaIsoHoy() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function obtenerSelloFechaHoraPeru() {
+            const ahora = new Date();
+            return ahora.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' +
+                ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
+        }
+
+        /* ===============================================================
+           MOTOR DE MEMORIA PROFUNDA: INDEXEDDB (FOTOS + HISTORIAL JORNADAS)
+           =============================================================== */
+        const IDB_NOMBRE = 'BCP_Sistema_Agil_DB';
+        const IDB_VERSION = 1;
+        let instanciaIDB = null;
+
+        function abrirBaseDatosIDB() {
+            return new Promise((resolve) => {
+                if (instanciaIDB) return resolve(instanciaIDB);
+                if (typeof indexedDB === 'undefined') return resolve(null);
+                try {
+                    const req = indexedDB.open(IDB_NOMBRE, IDB_VERSION);
+                    req.onupgradeneeded = (ev) => {
+                        const db = ev.target.result;
+                        if (!db.objectStoreNames.contains('fotos')) {
+                            db.createObjectStore('fotos', { keyPath: 'clave' });
+                        }
+                        if (!db.objectStoreNames.contains('jornadas')) {
+                            db.createObjectStore('jornadas', { keyPath: 'idJornada' });
+                        }
+                    };
+                    req.onsuccess = (ev) => {
+                        instanciaIDB = ev.target.result;
+                        resolve(instanciaIDB);
+                    };
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function idbGuardarRegistro(storeName, objeto) {
+            const db = await abrirBaseDatosIDB();
+            if (!db) return false;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(storeName, 'readwrite');
+                    tx.objectStore(storeName).put(objeto);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        async function idbLeerTodos(storeName) {
+            const db = await abrirBaseDatosIDB();
+            if (!db) return [];
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(storeName, 'readonly');
+                    const req = tx.objectStore(storeName).getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => resolve([]);
+                } catch (e) {
+                    resolve([]);
+                }
+            });
+        }
+
+        async function idbEliminarRegistro(storeName, clave) {
+            const db = await abrirBaseDatosIDB();
+            if (!db) return false;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(storeName, 'readwrite');
+                    tx.objectStore(storeName).delete(clave);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        // Migra automáticamente fotos antiguas de localStorage -> IndexedDB y libera espacio
+        async function cargarYMigrarFotosIDB() {
+            const clavesFotos = [
+                ...[200, 100, 50, 20, 10].map(d => `foto_billete_${d}`),
+                ...[5, 2, 1, 0.5, 0.2, 0.1].map(d => `foto_moneda_${d}`)
+            ];
+
+            const existentesIDB = await idbLeerTodos('fotos');
+            existentesIDB.forEach(item => {
+                if (item && item.clave && item.dataUrl) {
+                    fotosCacheMemoria[item.clave] = item.dataUrl;
+                }
+            });
+
+            for (const clave of clavesFotos) {
+                const legacy = localStorage.getItem(clave);
+                if (legacy) {
+                    fotosCacheMemoria[clave] = legacy;
+                    const ok = await idbGuardarRegistro('fotos', { clave, dataUrl: legacy });
+                    if (ok) {
+                        try { localStorage.removeItem(clave); } catch (e) {}
+                    }
+                }
+            }
+        }
+
+        async function archivarJornadaEnIDB(motivo = 'Cierre') {
+            if (listaMovimientosHoja1.length === 0 && !datosCierreHoja2) return;
+            const d2 = obtenerDatosConsolidadosHoja2();
+            const flujo = calcularResumenFlujoTurno(listaMovimientosHoja1);
+            const idBase = (datosCierreHoja2 && datosCierreHoja2.idCierre)
+                ? `JOR-${datosCierreHoja2.idCierre}`
+                : `JOR-${obtenerFechaIsoHoy()}-${Date.now()}`;
+
+            const registroJornada = {
+                idJornada: idBase,
+                timestamp: Date.now(),
+                fechaTexto: obtenerSelloFechaHoraPeru(),
+                motivo: motivo,
+                efectivoInicial: redondear2(efectivoInicialHoja1),
+                cantOps: listaMovimientosHoja1.length,
+                flujo: flujo,
+                movimientos: JSON.parse(JSON.stringify(listaMovimientosHoja1)),
+                cierre: JSON.parse(JSON.stringify(d2))
+            };
+            await idbGuardarRegistro('jornadas', registroJornada);
+        }
+
+        /* ===============================================================
+           CARGA Y GUARDADO RÁPIDO DEL TURNO ACTIVO (LOCALSTORAGE)
+           =============================================================== */
         function cargarDatosLocalesHojas() {
             try {
                 const rawMovs = localStorage.getItem(STORAGE_KEY_MOVIMIENTOS_H1);
@@ -2338,6 +2676,16 @@
                 }
             } catch (e) {
                 listaMovimientosHoja1 = [];
+            }
+
+            try {
+                const rawAnulados = localStorage.getItem(STORAGE_KEY_ANULADOS_SHEETS);
+                if (rawAnulados) {
+                    const parsedAn = JSON.parse(rawAnulados);
+                    if (Array.isArray(parsedAn)) listaAnuladosPendientesSheets = parsedAn;
+                }
+            } catch (e) {
+                listaAnuladosPendientesSheets = [];
             }
 
             try {
@@ -2354,17 +2702,23 @@
             try {
                 localStorage.setItem(STORAGE_KEY_MOVIMIENTOS_H1, JSON.stringify(listaMovimientosHoja1));
             } catch (e) {
-                console.warn('Error guardando Hoja 1 en localStorage:', e);
+                console.warn('Error guardando Hoja 1:', e);
             }
+            actualizarBadgeSalidaSheets();
+        }
+
+        function guardarAnuladosPendientesEnStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ANULADOS_SHEETS, JSON.stringify(listaAnuladosPendientesSheets));
+            } catch (e) {}
+            actualizarBadgeSalidaSheets();
         }
 
         function guardarEfectivoInicialHoja1EnStorage(monto) {
-            efectivoInicialHoja1 = Math.round((parseFloat(monto) || 0) * 100) / 100;
+            efectivoInicialHoja1 = redondear2(monto);
             try {
                 localStorage.setItem(STORAGE_KEY_EFECTIVO_INICIAL, efectivoInicialHoja1.toFixed(2));
-            } catch (e) {
-                console.warn('Error guardando Efectivo Inicial:', e);
-            }
+            } catch (e) {}
         }
 
         function guardarCierreHoja2EnStorage(objetoCierre) {
@@ -2375,9 +2729,7 @@
                 } else {
                     localStorage.setItem(STORAGE_KEY_CIERRE_H2, JSON.stringify(objetoCierre));
                 }
-            } catch (e) {
-                console.warn('Error guardando Hoja 2:', e);
-            }
+            } catch (e) {}
         }
 
         function obtenerEfectivoActualHoja1Centimos() {
@@ -2394,17 +2746,294 @@
             }
         }
 
+        function registrarAnulacionParaSheets(operacionEliminada) {
+            if (!operacionEliminada || !operacionEliminada.idUnico) return;
+            if (operacionEliminada.sincronizado === true) {
+                if (!listaAnuladosPendientesSheets.includes(operacionEliminada.idUnico)) {
+                    listaAnuladosPendientesSheets.push(operacionEliminada.idUnico);
+                    guardarAnuladosPendientesEnStorage();
+                }
+            }
+        }
+
         /* ===============================================================
-           RENDERIZADO DE HOJA 1 (CORRELATIVO 01..N + ETIQUETAS SEMÁNTICAS) Y HOJA 2
+           CÁLCULO DE FLUJO Y CONTRATO JSON MAESTRO (BCP_Sistema_Agil_Maestro)
+           =============================================================== */
+        function calcularResumenFlujoTurno(listaMovs) {
+            let centDep = 0, opsDep = 0;
+            let centSer = 0, opsSer = 0;
+            let centRet = 0, opsRet = 0;
+
+            (listaMovs || []).forEach(m => {
+                const det = String(m.detalle || '').toUpperCase();
+                const cent = Math.round((Number(m.monto) || 0) * 100);
+                if (det.includes('DEP')) {
+                    centDep += cent;
+                    opsDep++;
+                } else if (det.includes('RET') || cent < 0) {
+                    centRet += cent;
+                    opsRet++;
+                } else {
+                    centSer += cent;
+                    opsSer++;
+                }
+            });
+
+            return {
+                depositos: centDep / 100,
+                opsDepositos: opsDep,
+                servicios: centSer / 100,
+                opsServicios: opsSer,
+                retiros: centRet / 100,
+                opsRetiros: opsRet,
+                neto: (centDep + centSer + centRet) / 100
+            };
+        }
+
+        function construirPaqueteJsonMaestro(origenPersonalizado = null) {
+            const movsFuente = origenPersonalizado ? origenPersonalizado.movimientos : listaMovimientosHoja1;
+            const efIniFuente = origenPersonalizado ? origenPersonalizado.efectivoInicial : efectivoInicialHoja1;
+            const d2 = origenPersonalizado ? origenPersonalizado.cierre : obtenerDatosConsolidadosHoja2();
+            const flujo = calcularResumenFlujoTurno(movsFuente);
+
+            const movsOrdenados = (movsFuente || []).slice()
+                .sort((a, b) => (Number(a.numOp) || 0) - (Number(b.numOp) || 0))
+                .map((m, idx) => ({
+                    idUnico: m.idUnico || `OP-MIG-${idx + 1}`,
+                    numOp: Number(m.numOp) || (idx + 1),
+                    fecha: m.fecha || '',
+                    hora: m.hora || '',
+                    detalle: String(m.detalle || '').toUpperCase(),
+                    monto: redondear2(m.monto)
+                }));
+
+            const ahora = new Date();
+            const idCierreFinal = d2.idCierre || `CIERRE-${obtenerFechaIsoHoy().replace(/-/g, '')}-${String(ahora.getHours()).padStart(2, '0')}${String(ahora.getMinutes()).padStart(2, '0')}`;
+
+            return {
+                version: 'bcp-v6',
+                generadoEn: obtenerSelloFechaHoraPeru(),
+                efectivoInicial: redondear2(efIniFuente),
+                movimientos: movsOrdenados,
+                anulados: origenPersonalizado ? [] : listaAnuladosPendientesSheets.slice(),
+                cierre: {
+                    idCierre: idCierreFinal,
+                    guardadoExplicito: !!d2.guardadoExplicito,
+                    cierre_fecha_hora: d2.fechaHora || obtenerSelloFechaHoraPeru(),
+                    cierre_origen_efectivo: d2.origenEfectivo || 'Efectivo Actual (Movimientos)',
+                    cierre_efectivo_total: redondear2(d2.efectivoTotal),
+                    cierre_saldo_sistema: redondear2(d2.saldoSistema),
+                    cierre_capital_base: redondear2(d2.capitalBase),
+                    cierre_ops_depositos: flujo.opsDepositos,
+                    cierre_total_depositos: redondear2(flujo.depositos),
+                    cierre_ops_servicios: flujo.opsServicios,
+                    cierre_total_servicios: redondear2(flujo.servicios),
+                    cierre_ops_retiros: flujo.opsRetiros,
+                    cierre_total_retiros: redondear2(flujo.retiros),
+                    cierre_f1000: Number(d2.f1000) || 0,
+                    cierre_b200: Number(d2.b200) || 0,
+                    cierre_b100: Number(d2.b100) || 0,
+                    cierre_b50: Number(d2.b50) || 0,
+                    cierre_b20: Number(d2.b20) || 0,
+                    cierre_b10: Number(d2.b10) || 0,
+                    cierre_m5: Number(d2.m5) || 0,
+                    cierre_m2: Number(d2.m2) || 0,
+                    cierre_m1: Number(d2.m1) || 0,
+                    cierre_m050: Number(d2.m050) || 0,
+                    cierre_m020: Number(d2.m020) || 0,
+                    cierre_m010: Number(d2.m010) || 0
+                }
+            };
+        }
+
+        function contarPendientesParaSheets() {
+            const opsPend = listaMovimientosHoja1.filter(m => !m.sincronizado).length;
+            const anPend = listaAnuladosPendientesSheets.length;
+            return { opsPend, anPend, total: opsPend + anPend };
+        }
+
+        function actualizarBadgeSalidaSheets() {
+            const lbl = document.getElementById('lblBtnSalidaSheets');
+            if (!lbl) return;
+            const { total } = contarPendientesParaSheets();
+            lbl.innerText = total > 0 ? `📤 SHEETS · ${total}` : '📤 SHEETS';
+        }
+
+        function marcarTurnoComoSincronizado() {
+            listaMovimientosHoja1.forEach(m => { m.sincronizado = true; });
+            listaAnuladosPendientesSheets = [];
+            guardarMovimientosHoja1EnStorage();
+            guardarAnuladosPendientesEnStorage();
+            renderizarHoja1Movimientos();
+        }
+
+        async function copiarTextoPortapapelesSeguro(texto) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(texto);
+                    return true;
+                }
+            } catch (e) {}
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function abrirModalSalidaSheets() {
+            vibrarRapido(14);
+            const { opsPend, anPend } = contarPendientesParaSheets();
+            const resEl = document.getElementById('salidaResumenPendientes');
+            const stEl = document.getElementById('estadoEnvioSheets');
+            if (resEl) {
+                resEl.innerText = `Turno actual: ${listaMovimientosHoja1.length} ops (${opsPend} pendientes de subir${anPend > 0 ? `, ${anPend} anulaciones` : ''}).`;
+            }
+            if (stEl) {
+                stEl.className = 'salida-status-bar';
+                stEl.innerText = urlAppsScriptActual
+                    ? 'URL conectada lista. Envío en bloque con filtro anti-duplicados.'
+                    : 'Sin URL configurada (puedes usar Copiar JSON para Buzón o configurar la URL en ⚙️).';
+            }
+            document.getElementById('modalSalidaSheets').classList.add('active');
+        }
+
+        function cerrarModalSalidaSheets() {
+            document.getElementById('modalSalidaSheets').classList.remove('active');
+        }
+
+        async function enviarPaqueteDirectoASheets() {
+            const stEl = document.getElementById('estadoEnvioSheets');
+            const btn = document.getElementById('btnEnviarDirectoSheets');
+            const url = (urlAppsScriptActual || '').trim();
+
+            if (!url || !url.startsWith('http')) {
+                if (stEl) {
+                    stEl.className = 'salida-status-bar err';
+                    stEl.innerText = '❌ Configura primero la URL de Apps Script en ⚙️.';
+                }
+                return;
+            }
+
+            vibrarRapido(18);
+            if (btn) btn.disabled = true;
+            if (stEl) {
+                stEl.className = 'salida-status-bar';
+                stEl.innerText = '⏳ Enviando bloque único a BCP_Sistema_Agil_Maestro...';
+            }
+
+            const paquete = construirPaqueteJsonMaestro();
+
+            try {
+                // text/plain evita preflight CORS en Google Apps Script y permite leer respuesta JSON real
+                const resp = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(paquete),
+                    redirect: 'follow'
+                });
+
+                const textoResp = await resp.text();
+                let dataResp = null;
+                try { dataResp = JSON.parse(textoResp); } catch (e) {}
+
+                if (dataResp && dataResp.ok === true) {
+                    marcarTurnoComoSincronizado();
+                    vibrarRapido([20, 30, 20]);
+                    if (stEl) {
+                        stEl.className = 'salida-status-bar ok';
+                        stEl.innerText = `✓ Sincronizado: +${dataResp.nuevas || 0} ops, ${dataResp.duplicadas || 0} dup., ${dataResp.anuladas || 0} anuladas · ${dataResp.cierre || 'OK'}`;
+                    }
+                    const resEl = document.getElementById('salidaResumenPendientes');
+                    if (resEl) resEl.innerText = `Turno actual: ${listaMovimientosHoja1.length} ops (0 pendientes de subir).`;
+                } else if (dataResp && dataResp.ok === false) {
+                    if (stEl) {
+                        stEl.className = 'salida-status-bar err';
+                        stEl.innerText = `❌ Apps Script reportó: ${dataResp.error || 'Error interno'}`;
+                    }
+                } else {
+                    if (stEl) {
+                        stEl.className = 'salida-status-bar err';
+                        stEl.innerText = '⚠️ El enlace respondió sin JSON válido. Verifica que agregaste doPost(e) y creaste una "Nueva implementación" con acceso "Cualquier persona".';
+                    }
+                }
+            } catch (err) {
+                if (stEl) {
+                    stEl.className = 'salida-status-bar err';
+                    stEl.innerText = '⚠️ Sin conexión o bloqueado por red. Usa "Copiar JSON" abajo para pegarlo en Buzon_JSON sin perder nada.';
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function copiarJsonParaBuzonSheets(origenPersonalizado = null) {
+            vibrarRapido([16, 20]);
+            const paquete = construirPaqueteJsonMaestro(origenPersonalizado);
+            const jsonStr = JSON.stringify(paquete);
+            const ok = await copiarTextoPortapapelesSeguro(jsonStr);
+
+            if (ok && !origenPersonalizado) {
+                marcarTurnoComoSincronizado();
+            }
+
+            const stEl = document.getElementById('estadoEnvioSheets');
+            if (stEl && document.getElementById('modalSalidaSheets').classList.contains('active')) {
+                stEl.className = ok ? 'salida-status-bar ok' : 'salida-status-bar err';
+                stEl.innerText = ok
+                    ? `✓ JSON copiado (${paquete.movimientos.length} ops + Cierre). Pégalo en Buzon_JSON (B5) y marca E7.`
+                    : '❌ No se pudo copiar al portapapeles.';
+            }
+            return ok;
+        }
+
+        async function copiarTablaTsvSheets() {
+            vibrarRapido(16);
+            const ordenados = listaMovimientosHoja1.slice().sort((a, b) => (Number(a.numOp) || 0) - (Number(b.numOp) || 0));
+            const stEl = document.getElementById('estadoEnvioSheets');
+
+            if (ordenados.length === 0) {
+                if (stEl) {
+                    stEl.className = 'salida-status-bar err';
+                    stEl.innerText = '⚠️ No hay movimientos en Hoja 1 para copiar.';
+                }
+                return;
+            }
+
+            const lineas = ordenados.map((m, idx) => {
+                const numOp = formatoCorrelativoOp(m.numOp || (idx + 1));
+                const monto = redondear2(m.monto).toFixed(2);
+                return [numOp, m.fecha || '', m.hora || '', String(m.detalle || '').toUpperCase(), monto].join('\t');
+            });
+
+            const ok = await copiarTextoPortapapelesSeguro(lineas.join('\n'));
+            if (ok) marcarTurnoComoSincronizado();
+
+            if (stEl) {
+                stEl.className = ok ? 'salida-status-bar ok' : 'salida-status-bar err';
+                stEl.innerText = ok
+                    ? `✓ ${ordenados.length} filas TSV copiadas (01→${formatoCorrelativoOp(ordenados.length)}). Pega directo en tu hoja.`
+                    : '❌ No se pudo copiar la tabla TSV.';
+            }
+        }
+
+        /* ===============================================================
+           RENDERIZADO DE HOJA 1 Y HOJA 2 (CON FLUJO + ESTADO DE ENVÍO)
            =============================================================== */
         function obtenerClaseYTextoPillOperacion(detalleStr) {
             const det = String(detalleStr || 'OPERACIÓN').toUpperCase();
-            if (det.includes('DEP')) {
-                return { clase: 'pill-op-deposito', texto: 'DEPÓSITO' };
-            }
-            if (det.includes('RET')) {
-                return { clase: 'pill-op-retiro', texto: 'RETIRO' };
-            }
+            if (det.includes('DEP')) return { clase: 'pill-op-deposito', texto: 'DEPÓSITO' };
+            if (det.includes('RET')) return { clase: 'pill-op-retiro', texto: 'RETIRO' };
             return { clase: 'pill-op-servicio', texto: det };
         }
 
@@ -2426,6 +3055,7 @@
                     ? '00'
                     : formatoCorrelativoOp(listaMovimientosHoja1.length);
             }
+            actualizarBadgeSalidaSheets();
             if (!contenedorEl) return;
 
             if (listaMovimientosHoja1.length === 0) {
@@ -2441,12 +3071,13 @@
                 const esRetiro = montoVal < 0;
                 const signoMonto = esRetiro ? `- ${formatoSoles(montoVal)}` : formatoSoles(montoVal);
                 const pill = obtenerClaseYTextoPillOperacion(item.detalle);
+                const dotSync = item.sincronizado ? `<span class="dot-op-synced" title="Sincronizado con Sheets"></span>` : '';
 
                 htmlFilas += `
                     <div class="fila-mov-item ${esRetiro ? 'es-retiro' : ''}" data-idx="${i}">
                         <div><span class="mov-col-num">${numOpFormateado}</span></div>
                         <div class="mov-col-hora">${item.hora || '--:--'}</div>
-                        <div class="mov-col-detalle"><span class="pill-op-tipo ${pill.clase}">${pill.texto}</span></div>
+                        <div class="mov-col-detalle"><span class="pill-op-tipo ${pill.clase}">${pill.texto}</span>${dotSync}</div>
                         <div class="mov-col-monto">${signoMonto}</div>
                     </div>`;
             }
@@ -2457,6 +3088,7 @@
             if (idx < 0 || idx >= listaMovimientosHoja1.length) return;
             vibrarRapido([28, 35, 28]);
             const eliminada = listaMovimientosHoja1.splice(idx, 1)[0];
+            registrarAnulacionParaSheets(eliminada);
             recalcularCorrelativosMovimientos();
             guardarMovimientosHoja1EnStorage();
             actualizarVistasHojasYConexionCierre();
@@ -2475,13 +3107,14 @@
         function obtenerDatosConsolidadosHoja2() {
             if (datosCierreHoja2) return datosCierreHoja2;
 
-            const { centB, centM, centFajo, totalCentimos: centManual } = obtenerEfectivoFisicoCierreCentimos();
+            const { totalCentimos: centManual } = obtenerEfectivoFisicoCierreCentimos();
             const centMovimientos = obtenerEfectivoActualHoja1Centimos();
             const usaManual = (centManual !== 0);
             const efectivoFinalCentimos = usaManual ? centManual : centMovimientos;
             const { centimosSistema } = obtenerEstadoCampoSistema();
 
             return {
+                idCierre: null,
                 guardadoExplicito: false,
                 fechaHora: 'En tiempo real (Sin cierre)',
                 f1000: cantF1000 || 0,
@@ -2505,13 +3138,11 @@
 
         function renderizarHoja2CierreGeneral() {
             const d = obtenerDatosConsolidadosHoja2();
-            const sumaES = d.efectivoTotal + d.saldoSistema;
-            const dif = sumaES - d.capitalBase;
+            const sumaES = redondear2(d.efectivoTotal + d.saldoSistema);
+            const dif = redondear2(sumaES - d.capitalBase);
 
             const fhEl = document.getElementById('h2-fecha-hora');
-            if (fhEl) {
-                fhEl.innerText = d.fechaHora || 'Activo';
-            }
+            if (fhEl) fhEl.innerText = d.fechaHora || 'Activo';
             document.getElementById('h2-efectivo-total').innerText = formatoMonedaConPrefijo(d.efectivoTotal);
             document.getElementById('h2-saldo-sistema').innerText = formatoMonedaConPrefijo(d.saldoSistema);
             document.getElementById('h2-suma-es').innerText = formatoMonedaConPrefijo(sumaES);
@@ -2541,26 +3172,39 @@
                 valDif.innerText = '+ S/ ' + formatoSoles(dif);
             }
 
-            const subFajos = (d.f1000 || 0) * 1000;
+            // Micro resumen de flujo desde Hoja 1
+            const flujo = calcularResumenFlujoTurno(listaMovimientosHoja1);
+            const elDep = document.getElementById('h2-flujo-dep');
+            if (elDep) {
+                elDep.innerText = formatoMonedaConPrefijo(flujo.depositos);
+                document.getElementById('h2-flujo-dep-ops').innerText = `${flujo.opsDepositos} ops`;
+                document.getElementById('h2-flujo-ser').innerText = formatoMonedaConPrefijo(flujo.servicios);
+                document.getElementById('h2-flujo-ser-ops').innerText = `${flujo.opsServicios} ops`;
+                document.getElementById('h2-flujo-ret').innerText = formatoMonedaConPrefijo(flujo.retiros);
+                document.getElementById('h2-flujo-ret-ops').innerText = `${flujo.opsRetiros} ops`;
+                document.getElementById('h2-flujo-neto-badge').innerText = `Neto: ${formatoMonedaConPrefijo(flujo.neto)}`;
+            }
+
+            const subFajos = redondear2((d.f1000 || 0) * 1000);
             const filasBilletes = [
-                { lbl: 'Billete S/ 200', cant: d.b200 || 0, sub: (d.b200 || 0) * 200 },
-                { lbl: 'Billete S/ 100', cant: d.b100 || 0, sub: (d.b100 || 0) * 100 },
-                { lbl: 'Billete S/ 50',  cant: d.b50 || 0,  sub: (d.b50 || 0) * 50 },
-                { lbl: 'Billete S/ 20',  cant: d.b20 || 0,  sub: (d.b20 || 0) * 20 },
-                { lbl: 'Billete S/ 10',  cant: d.b10 || 0,  sub: (d.b10 || 0) * 10 }
+                { lbl: 'Billete S/ 200', cant: d.b200 || 0, sub: redondear2((d.b200 || 0) * 200) },
+                { lbl: 'Billete S/ 100', cant: d.b100 || 0, sub: redondear2((d.b100 || 0) * 100) },
+                { lbl: 'Billete S/ 50',  cant: d.b50 || 0,  sub: redondear2((d.b50 || 0) * 50) },
+                { lbl: 'Billete S/ 20',  cant: d.b20 || 0,  sub: redondear2((d.b20 || 0) * 20) },
+                { lbl: 'Billete S/ 10',  cant: d.b10 || 0,  sub: redondear2((d.b10 || 0) * 10) }
             ];
-            const totalBilletesSueltos = filasBilletes.reduce((acc, r) => acc + r.sub, 0);
+            const totalBilletesSueltos = redondear2(filasBilletes.reduce((acc, r) => acc + r.sub, 0));
 
             const filasMonedas = [
-                { lbl: 'Moneda S/ 5.00', cant: d.m5 || 0,   sub: (d.m5 || 0) * 5 },
-                { lbl: 'Moneda S/ 2.00', cant: d.m2 || 0,   sub: (d.m2 || 0) * 2 },
-                { lbl: 'Moneda S/ 1.00', cant: d.m1 || 0,   sub: (d.m1 || 0) * 1 },
-                { lbl: 'Moneda S/ 0.50', cant: d.m050 || 0, sub: (d.m050 || 0) * 0.5 },
-                { lbl: 'Moneda S/ 0.20', cant: d.m020 || 0, sub: (d.m020 || 0) * 0.2 },
-                { lbl: 'Moneda S/ 0.10', cant: d.m010 || 0, sub: (d.m010 || 0) * 0.1 }
+                { lbl: 'Moneda S/ 5.00', cant: d.m5 || 0,   sub: redondear2((d.m5 || 0) * 5) },
+                { lbl: 'Moneda S/ 2.00', cant: d.m2 || 0,   sub: redondear2((d.m2 || 0) * 2) },
+                { lbl: 'Moneda S/ 1.00', cant: d.m1 || 0,   sub: redondear2((d.m1 || 0) * 1) },
+                { lbl: 'Moneda S/ 0.50', cant: d.m050 || 0, sub: redondear2((d.m050 || 0) * 0.5) },
+                { lbl: 'Moneda S/ 0.20', cant: d.m020 || 0, sub: redondear2((d.m020 || 0) * 0.2) },
+                { lbl: 'Moneda S/ 0.10', cant: d.m010 || 0, sub: redondear2((d.m010 || 0) * 0.1) }
             ];
-            const totalMonedasSueltas = filasMonedas.reduce((acc, r) => acc + r.sub, 0);
-            const totalConteoFisico = subFajos + totalBilletesSueltos + totalMonedasSueltas;
+            const totalMonedasSueltas = redondear2(filasMonedas.reduce((acc, r) => acc + r.sub, 0));
+            const totalConteoFisico = redondear2(subFajos + totalBilletesSueltos + totalMonedasSueltas);
 
             let tbodyHtml = `
                 <tr class="h2-fila-subtotal-grupo">
@@ -2615,7 +3259,7 @@
         }
 
         /* ===============================================================
-           CONTROL DE LA PANTALLA "HOJAS BCP" Y NAVEGACIÓN DIRECTA (C | M | CT)
+           CONTROL DE LA PANTALLA "HOJAS BCP" Y NAVEGACIÓN (C | M | CT)
            =============================================================== */
         function abrirPantallaHojas(numHoja = 1) {
             vibrarRapido(14);
@@ -2695,7 +3339,7 @@
 
         let timestampUltimoBorradoH1 = 0;
 
-        function ejecutarBorradoLocalHoja1(tipoBorrado) {
+        async function ejecutarBorradoLocalHoja1(tipoBorrado) {
             const ahora = Date.now();
             if (ahora - timestampUltimoBorradoH1 < 280) return;
             timestampUltimoBorradoH1 = ahora;
@@ -2703,18 +3347,21 @@
             vibrarRapido([20, 30, 20]);
 
             if (tipoBorrado === 'solo_movimientos') {
+                await archivarJornadaEnIDB('Limpieza Turno');
                 listaMovimientosHoja1 = [];
+                listaAnuladosPendientesSheets = [];
                 guardarMovimientosHoja1EnStorage();
+                guardarAnuladosPendientesEnStorage();
                 actualizarVistasHojasYConexionCierre();
 
                 const lblAct = document.getElementById('lblTituloEfActualH1');
                 if (lblAct) {
-                    lblAct.innerText = '✓ MOVIMIENTOS LIMPIOS';
+                    lblAct.innerText = '✓ ARCHIVADO Y LIMPIO';
                     lblAct.style.color = '#15803d';
                     setTimeout(() => {
                         lblAct.innerText = 'EFECTIVO ACTUAL';
                         lblAct.style.color = '';
-                    }, 850);
+                    }, 950);
                 }
             } else if (tipoBorrado === 'efectivo_inicial') {
                 guardarEfectivoInicialHoja1EnStorage(0);
@@ -2748,7 +3395,7 @@
         }
 
         /* ===============================================================
-           EXPORTACIÓN A .XLSX BINARIO REAL (OPENXML + CRC32 + WEB SHARE API)
+           EXPORTACIÓN A .XLSX BINARIO REAL (CRONOLÓGICO + FECHADO + EXACTITUD)
            =============================================================== */
         const TABLA_CRC32 = (() => {
             const t = new Uint32Array(256);
@@ -2884,7 +3531,7 @@
                     const ref = `${colLetraExcel(cIdx + 1)}${numFila}`;
                     const st = celda.s !== undefined ? ` s="${celda.s}"` : '';
                     if (celda.t === 'n') {
-                        const numVal = Number(celda.v) || 0;
+                        const numVal = redondear2(celda.v);
                         sheetDataXml += `<c r="${ref}"${st}><v>${numVal}</v></c>`;
                     } else {
                         sheetDataXml += `<c r="${ref}" t="inlineStr"${st}><is><t>${escaparXml(celda.v)}</t></is></c>`;
@@ -2901,8 +3548,11 @@ ${sheetDataXml}
 </worksheet>`;
         }
 
-        function generarBlobXlsxReal() {
-            const efActual = obtenerEfectivoActualHoja1Centimos() / 100;
+        function generarBlobXlsxReal(origenPersonalizado = null) {
+            const movsFuente = origenPersonalizado ? origenPersonalizado.movimientos : listaMovimientosHoja1;
+            const efIni = redondear2(origenPersonalizado ? origenPersonalizado.efectivoInicial : efectivoInicialHoja1);
+            const flujo = calcularResumenFlujoTurno(movsFuente);
+            const efActual = redondear2(efIni + flujo.neto);
 
             const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
@@ -2948,15 +3598,16 @@ ${sheetDataXml}
 
             const filasH1 = [
                 [{ v: 'HOJA 1 - MOVIMIENTOS AGENTE BCP', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }],
-                [{ v: 'EFECTIVO INICIAL (S/)', s: 6 }, { t: 'n', v: efectivoInicialHoja1, s: 3 }, null, { v: 'EFECTIVO ACTUAL (S/)', s: 6 }, { t: 'n', v: efActual, s: efActual < 0 ? 4 : 3 }],
+                [{ v: 'EFECTIVO INICIAL (S/)', s: 6 }, { t: 'n', v: efIni, s: 3 }, null, { v: 'EFECTIVO ACTUAL (S/)', s: 6 }, { t: 'n', v: efActual, s: efActual < 0 ? 4 : 3 }],
                 [],
                 [{ v: 'OP', s: 1 }, { v: 'FECHA', s: 1 }, { v: 'HORA', s: 1 }, { v: 'OPERACIÓN / DETALLE', s: 1 }, { v: 'MONTO (S/)', s: 1 }]
             ];
 
-            for (let i = listaMovimientosHoja1.length - 1; i >= 0; i--) {
-                const m = listaMovimientosHoja1[i];
-                const numOpStr = formatoCorrelativoOp(m.numOp || (i + 1));
-                const valMonto = Number(m.monto) || 0;
+            // Orden cronológico 01 -> N
+            const ordenados = (movsFuente || []).slice().sort((a, b) => (Number(a.numOp) || 0) - (Number(b.numOp) || 0));
+            ordenados.forEach((m, idx) => {
+                const numOpStr = formatoCorrelativoOp(m.numOp || (idx + 1));
+                const valMonto = redondear2(m.monto);
                 const esNeg = valMonto < 0;
                 filasH1.push([
                     { v: numOpStr, s: 2 },
@@ -2965,11 +3616,11 @@ ${sheetDataXml}
                     { v: m.detalle || '', s: esNeg ? 5 : 2 },
                     { t: 'n', v: valMonto, s: esNeg ? 4 : 3 }
                 ]);
-            }
+            });
 
-            const d2 = obtenerDatosConsolidadosHoja2();
-            const sumaES = d2.efectivoTotal + d2.saldoSistema;
-            const dif = sumaES - d2.capitalBase;
+            const d2 = origenPersonalizado ? origenPersonalizado.cierre : obtenerDatosConsolidadosHoja2();
+            const sumaES = redondear2((d2.efectivoTotal || 0) + (d2.saldoSistema || 0));
+            const dif = redondear2(sumaES - (d2.capitalBase || 0));
 
             const filasH2 = [
                 [{ v: 'HOJA 2 - CIERRE GENERAL AGENTE BCP', s: 1 }, { v: '', s: 1 }, { v: d2.fechaHora || '', s: 1 }],
@@ -2980,26 +3631,31 @@ ${sheetDataXml}
                 [{ v: 'Capital Base Asignado', s: 2 }, { v: 'Remesa Base', s: 0 }, { t: 'n', v: d2.capitalBase, s: 3 }],
                 [{ v: 'Diferencia Final de Cierre', s: 2 }, { v: Math.abs(dif) <= 0.05 ? 'CUADRE EXACTO' : (dif < 0 ? 'FALTANTE' : 'SOBRANTE'), s: dif < -0.05 ? 5 : 2 }, { t: 'n', v: dif, s: dif < -0.05 ? 4 : 3 }],
                 [],
+                [{ v: 'FLUJO DEL TURNO', s: 6 }, { v: 'OPERACIONES', s: 6 }, { v: 'TOTAL (S/)', s: 6 }],
+                [{ v: 'Depósitos', s: 0 }, { v: `${flujo.opsDepositos} ops`, s: 2 }, { t: 'n', v: flujo.depositos, s: 3 }],
+                [{ v: 'Pago de Servicios', s: 0 }, { v: `${flujo.opsServicios} ops`, s: 2 }, { t: 'n', v: flujo.servicios, s: 3 }],
+                [{ v: 'Retiros', s: 0 }, { v: `${flujo.opsRetiros} ops`, s: 5 }, { t: 'n', v: flujo.retiros, s: 4 }],
+                [],
                 [{ v: 'DENOMINACIÓN (CONTEO GENERAL)', s: 1 }, { v: 'CANTIDAD', s: 1 }, { v: 'SUBTOTAL (S/)', s: 1 }],
-                [{ v: 'Fajos Especiales de S/ 1,000', s: 6 }, { t: 'n', v: d2.f1000 || 0, s: 2 }, { t: 'n', v: (d2.f1000 || 0) * 1000, s: 3 }],
-                [{ v: 'Billete S/ 200', s: 0 }, { t: 'n', v: d2.b200 || 0, s: 2 }, { t: 'n', v: (d2.b200 || 0) * 200, s: 3 }],
-                [{ v: 'Billete S/ 100', s: 0 }, { t: 'n', v: d2.b100 || 0, s: 2 }, { t: 'n', v: (d2.b100 || 0) * 100, s: 3 }],
-                [{ v: 'Billete S/ 50', s: 0 },  { t: 'n', v: d2.b50 || 0, s: 2 },  { t: 'n', v: (d2.b50 || 0) * 50, s: 3 }],
-                [{ v: 'Billete S/ 20', s: 0 },  { t: 'n', v: d2.b20 || 0, s: 2 },  { t: 'n', v: (d2.b20 || 0) * 20, s: 3 }],
-                [{ v: 'Billete S/ 10', s: 0 },  { t: 'n', v: d2.b10 || 0, s: 2 },  { t: 'n', v: (d2.b10 || 0) * 10, s: 3 }],
-                [{ v: 'Moneda S/ 5.00', s: 0 }, { t: 'n', v: d2.m5 || 0, s: 2 },   { t: 'n', v: (d2.m5 || 0) * 5, s: 3 }],
-                [{ v: 'Moneda S/ 2.00', s: 0 }, { t: 'n', v: d2.m2 || 0, s: 2 },   { t: 'n', v: (d2.m2 || 0) * 2, s: 3 }],
-                [{ v: 'Moneda S/ 1.00', s: 0 }, { t: 'n', v: d2.m1 || 0, s: 2 },   { t: 'n', v: (d2.m1 || 0) * 1, s: 3 }],
-                [{ v: 'Moneda S/ 0.50', s: 0 }, { t: 'n', v: d2.m050 || 0, s: 2 }, { t: 'n', v: (d2.m050 || 0) * 0.5, s: 3 }],
-                [{ v: 'Moneda S/ 0.20', s: 0 }, { t: 'n', v: d2.m020 || 0, s: 2 }, { t: 'n', v: (d2.m020 || 0) * 0.2, s: 3 }],
-                [{ v: 'Moneda S/ 0.10', s: 0 }, { t: 'n', v: d2.m010 || 0, s: 2 }, { t: 'n', v: (d2.m010 || 0) * 0.1, s: 3 }]
+                [{ v: 'Fajos Especiales de S/ 1,000', s: 6 }, { t: 'n', v: d2.f1000 || 0, s: 2 }, { t: 'n', v: redondear2((d2.f1000 || 0) * 1000), s: 3 }],
+                [{ v: 'Billete S/ 200', s: 0 }, { t: 'n', v: d2.b200 || 0, s: 2 }, { t: 'n', v: redondear2((d2.b200 || 0) * 200), s: 3 }],
+                [{ v: 'Billete S/ 100', s: 0 }, { t: 'n', v: d2.b100 || 0, s: 2 }, { t: 'n', v: redondear2((d2.b100 || 0) * 100), s: 3 }],
+                [{ v: 'Billete S/ 50', s: 0 },  { t: 'n', v: d2.b50 || 0, s: 2 },  { t: 'n', v: redondear2((d2.b50 || 0) * 50), s: 3 }],
+                [{ v: 'Billete S/ 20', s: 0 },  { t: 'n', v: d2.b20 || 0, s: 2 },  { t: 'n', v: redondear2((d2.b20 || 0) * 20), s: 3 }],
+                [{ v: 'Billete S/ 10', s: 0 },  { t: 'n', v: d2.b10 || 0, s: 2 },  { t: 'n', v: redondear2((d2.b10 || 0) * 10), s: 3 }],
+                [{ v: 'Moneda S/ 5.00', s: 0 }, { t: 'n', v: d2.m5 || 0, s: 2 },   { t: 'n', v: redondear2((d2.m5 || 0) * 5), s: 3 }],
+                [{ v: 'Moneda S/ 2.00', s: 0 }, { t: 'n', v: d2.m2 || 0, s: 2 },   { t: 'n', v: redondear2((d2.m2 || 0) * 2), s: 3 }],
+                [{ v: 'Moneda S/ 1.00', s: 0 }, { t: 'n', v: d2.m1 || 0, s: 2 },   { t: 'n', v: redondear2((d2.m1 || 0) * 1), s: 3 }],
+                [{ v: 'Moneda S/ 0.50', s: 0 }, { t: 'n', v: d2.m050 || 0, s: 2 }, { t: 'n', v: redondear2((d2.m050 || 0) * 0.5), s: 3 }],
+                [{ v: 'Moneda S/ 0.20', s: 0 }, { t: 'n', v: d2.m020 || 0, s: 2 }, { t: 'n', v: redondear2((d2.m020 || 0) * 0.2), s: 3 }],
+                [{ v: 'Moneda S/ 0.10', s: 0 }, { t: 'n', v: d2.m010 || 0, s: 2 }, { t: 'n', v: redondear2((d2.m010 || 0) * 0.1), s: 3 }]
             ];
 
             const sheet1Xml = construirXmlHojaExcel(filasH1, [10, 14, 14, 26, 18]);
             const sheet2Xml = construirXmlHojaExcel(filasH2, [32, 22, 18]);
 
             const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/content-types">
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
     <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
     <Default Extension="xml" ContentType="application/xml"/>
     <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
@@ -3043,10 +3699,10 @@ ${sheetDataXml}
             });
         }
 
-        async function exportarHojasBcpXlsx() {
+        async function exportarHojasBcpXlsx(origenPersonalizado = null, nombrePersonalizado = null) {
             vibrarRapido([18, 25, 18]);
-            const blob = generarBlobXlsxReal();
-            const nombreArchivo = 'BCP_Caja_y_Cierre.xlsx';
+            const blob = generarBlobXlsxReal(origenPersonalizado);
+            const nombreArchivo = nombrePersonalizado || `BCP_Caja_Cierre_${obtenerFechaIsoHoy()}.xlsx`;
 
             if (window.AndroidExport && typeof window.AndroidExport.compartirExcelBase64 === 'function') {
                 const reader = new FileReader();
@@ -3082,8 +3738,9 @@ ${sheetDataXml}
                 }
             } catch (errShare) {}
         }
+        /* === FIN PARTE 2 DE 3 (PEGA LA PARTE 3 JUSTO DEBAJO) === */
         /* ===============================================================
-           VARIABLES GENERALES DE OPERACIÓN (16 CUADROS POR BLOQUE: PÁG 1 = 8, PÁG 2 = 8)
+           VARIABLES GENERALES DE OPERACIÓN (16 CUADROS POR BLOQUE)
            =============================================================== */
         const TOTAL_CUADROS_POR_BLOQUE = 16;
 
@@ -3121,6 +3778,11 @@ ${sheetDataXml}
         let ultimoInputCierreActivo = 'input-sistema';
         let ultimoEstadoResultadoCierre = '';
         let timerConfirmacionCierre = null;
+
+        // Estado de doble toque seguro para los 3 botones de borrado en Cierre
+        const botonesCierreArmados = { ini: false, act: false, ct: false };
+        const timersArmadoCierre = { ini: null, act: null, ct: null };
+        const labelsOriginalesCierre = { ini: 'INI. CERO', act: 'BORRAR ACT.', ct: 'LIMPIAR CT' };
 
         const denominacionesBilletes = [200, 100, 50, 20, 10];
         const denominacionesMonedas = [5.00, 2.00, 1.00, 0.50, 0.20, 0.10];
@@ -3221,9 +3883,7 @@ ${sheetDataXml}
                     const elSis = document.getElementById('input-sistema');
                     if (elSis) elSis.value = est.inputSistema;
                 }
-                if (esMigracionLegacy) {
-                    guardarEstadoEnStorage();
-                }
+                if (esMigracionLegacy) guardarEstadoEnStorage();
             } catch (e) {
                 console.warn('Error restaurando estado:', e);
             }
@@ -3300,9 +3960,7 @@ ${sheetDataXml}
         }
 
         function mantenerPosicionEstatica() {
-            if (window.scrollY !== 0 || window.scrollX !== 0) {
-                window.scrollTo(0, 0);
-            }
+            if (window.scrollY !== 0 || window.scrollX !== 0) window.scrollTo(0, 0);
         }
         window.addEventListener('scroll', mantenerPosicionEstatica, { passive: true });
         document.addEventListener('focusin', () => window.scrollTo(0, 0));
@@ -3319,12 +3977,8 @@ ${sheetDataXml}
             let timerHold = null;
 
             el.addEventListener('pointerdown', (e) => {
-                if (opciones.ignorarSelector && e.target.closest(opciones.ignorarSelector)) {
-                    return;
-                }
-                if (opciones.prevenirPerdidaFoco) {
-                    e.preventDefault();
-                }
+                if (opciones.ignorarSelector && e.target.closest(opciones.ignorarSelector)) return;
+                if (opciones.prevenirPerdidaFoco) e.preventDefault();
                 startX = e.clientX;
                 startY = e.clientY;
                 accionEjecutada = false;
@@ -3349,9 +4003,7 @@ ${sheetDataXml}
 
             el.addEventListener('pointerup', (e) => {
                 clearTimeout(timerHold);
-                if (opciones.ignorarSelector && e.target.closest(opciones.ignorarSelector)) {
-                    return;
-                }
+                if (opciones.ignorarSelector && e.target.closest(opciones.ignorarSelector)) return;
                 if (accionEjecutada) return;
 
                 const dx = Math.abs(e.clientX - startX);
@@ -3375,7 +4027,6 @@ ${sheetDataXml}
         }
 
         function inicializarConectividad5050() {
-            // 1. Panel de Resultados de CAJA PRINCIPAL: Izquierda [M] = Movimientos · Derecha [CT] = Cierre · Hold = Anular
             configurarPanelInteractivo5050('panelFinal', {
                 prevenirPerdidaFoco: true,
                 tiempoHoldMs: 520,
@@ -3384,7 +4035,6 @@ ${sheetDataXml}
                 onLongPress: () => ejecutarBotonAnularUltimaOperacion()
             });
 
-            // 2. Panel de Resultados de CIERRE DE CAJA: Izquierda [C] = Caja Principal · Derecha [M] = Movimientos · Hold = Limpiar CT
             configurarPanelInteractivo5050('panelFinalCierre', {
                 prevenirPerdidaFoco: true,
                 tiempoHoldMs: 520,
@@ -3393,21 +4043,18 @@ ${sheetDataXml}
                 onLongPress: () => borrarTodoEditadoEnCierrePantalla()
             });
 
-            // 3. Franja Negra Ampliada en MOVIMIENTOS (Hoja 1): Izquierda [C] = Caja Principal · Derecha [CT] = Cierre de Caja
             configurarPanelInteractivo5050('franjaNegraMovimientosH1', {
                 prevenirPerdidaFoco: false,
                 onTapLeft: () => irDirectoACajaPrincipal(),
                 onTapRight: () => irDirectoACierreDeCaja()
             });
 
-            // 4. Franja Negra en Conteo General (Hoja 2): Izquierda [C] = Caja Principal · Derecha [CT] = Cierre de Caja
             configurarPanelInteractivo5050('franjaNegraConteoH2', {
                 prevenirPerdidaFoco: false,
                 onTapLeft: () => irDirectoACajaPrincipal(),
                 onTapRight: () => irDirectoACierreDeCaja()
             });
 
-            // 5. Pulsación larga sobre cualquier fila de operación en Hoja 1 para anular esa fila específica
             configurarPanelInteractivo5050('contenedorFilasMovimientos', {
                 prevenirPerdidaFoco: false,
                 tiempoHoldMs: 500,
@@ -3421,13 +4068,10 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           BORRADO QUIRÚRGICO POR DOBLE TOQUE EN CABECERAS DE CAJA Y CIERRE
+           BORRADO QUIRÚRGICO POR DOBLE TOQUE EN CABECERAS DE CAJA
            =============================================================== */
         function manejarToqueCabeceraCaja(event, ubicacion) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             const ahora = Date.now();
             if (ahora - ultimoToqueCabeceraMs[ubicacion] < 320) {
                 ultimoToqueCabeceraMs[ubicacion] = 0;
@@ -3438,10 +4082,7 @@ ${sheetDataXml}
         }
 
         function manejarDobleClickCabeceraCaja(event, ubicacion) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             ejecutarBorradoPorCabeceraCaja(ubicacion);
         }
 
@@ -3451,7 +4092,6 @@ ${sheetDataXml}
             timestampUltimoBorradoCabecera = ahora;
 
             const esPanelMeta = (ubicacion === 'superior');
-
             const badge = document.getElementById('badgeOperacion');
 
             if (esPanelMeta) {
@@ -3466,9 +4106,7 @@ ${sheetDataXml}
                 vibrarRapido([14, 20]);
                 limpiarSoloPanelEfectivoCaja('inferior');
                 if (badge) badge.innerText = "🧹 EFECTIVO LIMPIO (META INTACTA)";
-                setTimeout(() => {
-                    actualizarEstiloVisualModo();
-                }, 650);
+                setTimeout(() => actualizarEstiloVisualModo(), 650);
             }
         }
 
@@ -3530,6 +4168,7 @@ ${sheetDataXml}
 
             if (listaMovimientosHoja1.length > 0) {
                 const eliminada = listaMovimientosHoja1.pop();
+                registrarAnulacionParaSheets(eliminada);
                 recalcularCorrelativosMovimientos();
                 guardarMovimientosHoja1EnStorage();
                 actualizarVistasHojasYConexionCierre();
@@ -3572,12 +4211,8 @@ ${sheetDataXml}
 
         function obtenerTotalMultiplicadorCajaCentimos() {
             let total = 0;
-            denominacionesBilletes.forEach(d => {
-                total += Math.round(d * 100) * (billetesCaja[d] || 0);
-            });
-            denominacionesMonedas.forEach(d => {
-                total += Math.round(d * 100) * (monedasCaja[d] || 0);
-            });
+            denominacionesBilletes.forEach(d => total += Math.round(d * 100) * (billetesCaja[d] || 0));
+            denominacionesMonedas.forEach(d => total += Math.round(d * 100) * (monedasCaja[d] || 0));
             return total;
         }
 
@@ -3636,23 +4271,12 @@ ${sheetDataXml}
         }
 
         function salirDeMultiplicadorDirecto(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             alternarConMultiplicador();
         }
 
-        /* ===============================================================
-           DIFERENCIACIÓN MULTIPLICADOR:
-           1) 1 CLIC EN PANEL AZUL = BORRA SOLO LA PESTAÑA ACTIVA (BILLETES O MONEDAS)
-           2) BOTÓN CHECK (>) DEL TECLADO = BORRA AMBAS PESTAÑAS (BILLETES + MONEDAS)
-           =============================================================== */
         function borrarPestanaActivaMultiplicador(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             vibrarRapido([16, 22]);
 
             const esMonedasActiva = document.getElementById('tab-btn-monedas').classList.contains('active');
@@ -3660,7 +4284,6 @@ ${sheetDataXml}
             const mapaM = (contextoPrincipal === 'caja') ? monedasCaja : monedasCierre;
 
             if (!esMonedasActiva) {
-                // Borra únicamente el panel de BILLETES conservando las Monedas intactas
                 denominacionesBilletes.forEach(d => {
                     mapaB[d] = 0;
                     const inp = document.getElementById(`input-b-${d}`);
@@ -3671,7 +4294,6 @@ ${sheetDataXml}
                 guardarEstadoEnStorage();
                 enfocarSiguienteInputVisible('tab-billetes');
             } else {
-                // Borra únicamente el panel de MONEDAS conservando los Billetes intactos
                 denominacionesMonedas.forEach(d => {
                     mapaM[d] = 0;
                     const inp = document.getElementById(`input-m-${d}`);
@@ -3684,7 +4306,6 @@ ${sheetDataXml}
             }
         }
 
-        // Borrado general de AMBAS pestañas (Billetes + Monedas) al presionar el botón Check (>) del teclado numérico
         function borrarAmbasPestanasMultiplicadorConCheck() {
             vibrarRapido([20, 30, 20]);
             const mapaB = (contextoPrincipal === 'caja') ? billetesCaja : billetesCierre;
@@ -3702,9 +4323,7 @@ ${sheetDataXml}
             });
 
             calculateAllCounter();
-            if (contextoPrincipal === 'cierre') {
-                renderizarHoja2CierreGeneral();
-            }
+            if (contextoPrincipal === 'cierre') renderizarHoja2CierreGeneral();
             guardarEstadoEnStorage();
 
             const esMonedasActiva = document.getElementById('tab-btn-monedas').classList.contains('active');
@@ -3735,9 +4354,7 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           EXPANSIÓN PREDICTIVA UNIFICADA EN PÁG. 1 Y PÁG. 2 (CERO ESPACIO VACÍO)
-           - META Y EFECTIVO: Parten siempre de 2 cuadros (2 -> 4 -> 6 -> 8)
-             en todos los modos (Depósito, Servicio y Retiro), tanto en Pág. 1 como en Pág. 2
+           EXPANSIÓN PREDICTIVA UNIFICADA (2 -> 4 -> 6 -> 8 EN PÁG 1 Y PÁG 2)
            =============================================================== */
         function parseValorCentimosDeTexto(str) {
             if (!str) return 0;
@@ -3747,8 +4364,7 @@ ${sheetDataXml}
         }
 
         function obtenerOperacionPendienteDeModo(modo) {
-            let centSup = 0;
-            let centInf = 0;
+            let centSup = 0, centInf = 0;
             for (let i = 1; i <= TOTAL_CUADROS_POR_BLOQUE; i++) {
                 centSup += parseValorCentimosDeTexto(datosSuperior[modo]['b' + i]);
                 centInf += parseValorCentimosDeTexto(datosInferior[modo]['p' + i]);
@@ -3771,11 +4387,7 @@ ${sheetDataXml}
         }
 
         function actualizarIndicadoresColaEnBotonesModo() {
-            const mapBtn = {
-                deposito: 'btn-modo-deposito',
-                recibo: 'btn-modo-servicio',
-                retiro: 'btn-modo-retiro'
-            };
+            const mapBtn = { deposito: 'btn-modo-deposito', recibo: 'btn-modo-servicio', retiro: 'btn-modo-retiro' };
             ['deposito', 'recibo', 'retiro'].forEach(m => {
                 const btn = document.getElementById(mapBtn[m]);
                 if (!btn) return;
@@ -3790,14 +4402,10 @@ ${sheetDataXml}
         }
 
         function actualizarExpansionInteligenteBloques() {
-            // Unificación estructural en los 3 modos: Superior (Meta) e Inferior (Efectivo) parten SIEMPRE de 2 cuadros.
-            const esSupEfectivo = false;
-            const esInfEfectivo = false;
-
-            // --- BLOQUE SUPERIOR PÁGINA 1 (b1..b8) ---
+            // Superior Pág 1
             const sup1a2Llenos = ['b1', 'b2'].every(tieneTextoInput);
             const sup3a8ConDato = ['b3', 'b4', 'b5', 'b6', 'b7', 'b8'].some(tieneTextoInput);
-            const actFilaSup2 = esSupEfectivo || sup1a2Llenos || sup3a8ConDato;
+            const actFilaSup2 = sup1a2Llenos || sup3a8ConDato;
 
             const sup1a4Llenos = actFilaSup2 && ['b1', 'b2', 'b3', 'b4'].every(tieneTextoInput);
             const sup5a8ConDato = ['b5', 'b6', 'b7', 'b8'].some(tieneTextoInput);
@@ -3811,10 +4419,10 @@ ${sheetDataXml}
             document.getElementById('filaSup3').classList.toggle('activa', actFilaSup3);
             document.getElementById('filaSup4').classList.toggle('activa', actFilaSup4);
 
-            // --- BLOQUE SUPERIOR PÁGINA 2 (b9..b16: parte de 2 cuadros) ---
+            // Superior Pág 2
             const sup9a10Llenos = ['b9', 'b10'].every(tieneTextoInput);
             const sup11a16ConDato = ['b11', 'b12', 'b13', 'b14', 'b15', 'b16'].some(tieneTextoInput);
-            const actFilaSupP2_2 = esSupEfectivo || sup9a10Llenos || sup11a16ConDato;
+            const actFilaSupP2_2 = sup9a10Llenos || sup11a16ConDato;
 
             const sup9a12Llenos = actFilaSupP2_2 && ['b9', 'b10', 'b11', 'b12'].every(tieneTextoInput);
             const sup13a16ConDato = ['b13', 'b14', 'b15', 'b16'].some(tieneTextoInput);
@@ -3828,10 +4436,10 @@ ${sheetDataXml}
             document.getElementById('filaSupP2_3').classList.toggle('activa', actFilaSupP2_3);
             document.getElementById('filaSupP2_4').classList.toggle('activa', actFilaSupP2_4);
 
-            // --- BLOQUE INFERIOR PÁGINA 1 (p1..p8: parte de 2 cuadros) ---
+            // Inferior Pág 1
             const inf1a2Llenos = ['p1', 'p2'].every(tieneTextoInput);
             const inf3a8ConDato = ['p3', 'p4', 'p5', 'p6', 'p7', 'p8'].some(tieneTextoInput);
-            const actFilaInf2 = esInfEfectivo || inf1a2Llenos || inf3a8ConDato;
+            const actFilaInf2 = inf1a2Llenos || inf3a8ConDato;
 
             const inf1a4Llenos = actFilaInf2 && ['p1', 'p2', 'p3', 'p4'].every(tieneTextoInput);
             const inf5a8ConDato = ['p5', 'p6', 'p7', 'p8'].some(tieneTextoInput);
@@ -3845,10 +4453,10 @@ ${sheetDataXml}
             document.getElementById('filaInf3').classList.toggle('activa', actFilaInf3);
             document.getElementById('filaInf4').classList.toggle('activa', actFilaInf4);
 
-            // --- BLOQUE INFERIOR PÁGINA 2 (p9..p16: parte de 2 cuadros) ---
+            // Inferior Pág 2
             const inf9a10Llenos = ['p9', 'p10'].every(tieneTextoInput);
             const inf11a16ConDato = ['p11', 'p12', 'p13', 'p14', 'p15', 'p16'].some(tieneTextoInput);
-            const actFilaInfP2_2 = esInfEfectivo || inf9a10Llenos || inf11a16ConDato;
+            const actFilaInfP2_2 = inf9a10Llenos || inf11a16ConDato;
 
             const inf9a12Llenos = actFilaInfP2_2 && ['p9', 'p10', 'p11', 'p12'].every(tieneTextoInput);
             const inf13a16ConDato = ['p13', 'p14', 'p15', 'p16'].some(tieneTextoInput);
@@ -3862,7 +4470,7 @@ ${sheetDataXml}
             document.getElementById('filaInfP2_3').classList.toggle('activa', actFilaInfP2_3);
             document.getElementById('filaInfP2_4').classList.toggle('activa', actFilaInfP2_4);
 
-            // --- AISLAMIENTO DE ALTURA POR PÁGINA ACTIVA (CERO HUECOS ENTRE PÁG. 1 Y PÁG. 2) ---
+            // Aislamiento de altura entre Pág 1 y Pág 2
             const swipeSup = document.getElementById('swipeEfectivo');
             const swipeInf = document.getElementById('swipeRecibo');
             const enPag2Sup = swipeSup && swipeSup.clientWidth > 0 && (swipeSup.scrollLeft > swipeSup.clientWidth / 2);
@@ -3945,13 +4553,6 @@ ${sheetDataXml}
             actualizarIndicadoresColaEnBotonesModo();
         }
 
-        const WATERMARK_SVGS = {
-            efectivo: `<svg viewBox="0 0 128 82" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="8" width="96" height="50" rx="8" fill="currentColor" fill-opacity="0.14" stroke-opacity="0.6"/><rect x="10" y="16" width="96" height="50" rx="8" fill="currentColor" fill-opacity="0.18" stroke-opacity="0.8"/><rect x="4" y="24" width="96" height="50" rx="8" fill="currentColor" fill-opacity="0.22"/><circle cx="52" cy="49" r="13"/><path d="M52 40v18M48.5 45.2c0-1.9 1.5-3.1 3.5-3.1s3.5 1.1 3.5 2.8c0 1.8-1.4 2.6-3.5 3.2-2.1.6-3.5 1.4-3.5 3.2 0 1.8 1.5 2.9 3.5 2.9s3.5-1.1 3.5-2.9"/><path d="M16 36v26M88 36v26"/></svg>`,
-            recibo: `<svg viewBox="0 0 88 96" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 10h56a4 4 0 0 1 4 4v72l-10-6-10 6-12-6-12 6-10-6-10 6V14a4 4 0 0 1 4-4Z" fill="currentColor" fill-opacity="0.20"/><line x1="26" y1="28" x2="62" y2="28"/><line x1="26" y1="42" x2="62" y2="42"/><line x1="26" y1="56" x2="48" y2="56"/><line x1="56" y1="56" x2="62" y2="56"/><line x1="26" y1="68" x2="40" y2="68"/></svg>`,
-            deposito: `<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 58v16a10 10 0 0 0 10 10h44a10 10 0 0 0 10-10V58" fill="currentColor" fill-opacity="0.20"/><path d="M48 12v46"/><path d="M30 40l18 18 18-18"/><line x1="28" y1="72" x2="68" y2="72" stroke-opacity="0.8"/></svg>`,
-            retiro: `<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M16 58v16a10 10 0 0 0 10 10h44a10 10 0 0 0 10-10V58" fill="currentColor" fill-opacity="0.20"/><path d="M48 64V18"/><path d="M30 36l18-18 18 18"/><line x1="28" y1="72" x2="68" y2="72" stroke-opacity="0.8"/></svg>`
-        };
-
         function actualizarEstiloVisualModo() {
             const panelSecundario = document.getElementById('panelModoSecundario');
             const tituloSecundario = document.getElementById('lblTituloModo');
@@ -3960,8 +4561,6 @@ ${sheetDataXml}
             const cajaSup = document.getElementById('cajaSuperiorContenedor');
             const cajaInf = document.getElementById('cajaInferiorContenedor');
             const badge = document.getElementById('badgeOperacion');
-            const wmSup = document.getElementById('wmSuperior');
-            const wmInf = document.getElementById('wmInferior');
 
             panelSuperior.className = 'panel-total';
             panelSecundario.className = 'panel-total';
@@ -3983,7 +4582,6 @@ ${sheetDataXml}
                 cajaInf.classList.add('tema-recibo-bg');
                 badge.innerText = 'PAGO DE SERVICIOS / RECIBO';
                 document.getElementById('btn-modo-servicio').classList.add('active-modo');
-                if (wmSup) wmSup.innerHTML = WATERMARK_SVGS.recibo;
                 placeholderSuperior = 'Recibo';
             } else if (modoOperacion === 'retiro') {
                 panelSuperior.classList.add('tema-retiro-header');
@@ -3994,7 +4592,6 @@ ${sheetDataXml}
                 cajaInf.classList.add('tema-retiro-bg');
                 badge.innerText = 'RETIRO EN EFECTIVO';
                 document.getElementById('btn-modo-retiro').classList.add('active-modo');
-                if (wmSup) wmSup.innerHTML = WATERMARK_SVGS.retiro;
                 placeholderSuperior = 'Retiro';
             } else if (modoOperacion === 'deposito') {
                 panelSuperior.classList.add('tema-deposito-header');
@@ -4005,18 +4602,15 @@ ${sheetDataXml}
                 cajaInf.classList.add('tema-deposito-bg');
                 badge.innerText = 'DEPÓSITO EN CUENTA';
                 document.getElementById('btn-modo-deposito').classList.add('active-modo');
-                if (wmSup) wmSup.innerHTML = WATERMARK_SVGS.deposito;
                 placeholderSuperior = 'Depósito';
             }
 
-            if (wmInf && !wmInf.innerHTML) {
-                wmInf.innerHTML = WATERMARK_SVGS.efectivo;
-            }
+            // Bloque superior: texto claro; Bloque inferior: espacio único " " para mostrar billete realista CSS
             for (let i = 1; i <= TOTAL_CUADROS_POR_BLOQUE; i++) {
                 const elB = document.getElementById('b' + i);
                 if (elB) elB.placeholder = placeholderSuperior;
                 const elP = document.getElementById('p' + i);
-                if (elP) elP.placeholder = 'Efectivo';
+                if (elP) elP.placeholder = ' ';
             }
             actualizarIndicadoresColaEnBotonesModo();
         }
@@ -4038,10 +4632,7 @@ ${sheetDataXml}
         }
 
         function seleccionarModoDirecto(event, nuevoModo) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             vibrarRapido();
             if (modoOperacion === nuevoModo) {
                 enfocarSiguienteInputVisible('app-caja');
@@ -4070,13 +4661,9 @@ ${sheetDataXml}
             if (cuadroVinculado) {
                 const el = document.getElementById(cuadroVinculado);
                 if (el) {
-                    if (modoOperacion === 'deposito') {
-                        el.classList.add('active-sync-deposito');
-                    } else if (modoOperacion === 'retiro') {
-                        el.classList.add('active-sync-retiro');
-                    } else {
-                        el.classList.add('active-sync');
-                    }
+                    if (modoOperacion === 'deposito') el.classList.add('active-sync-deposito');
+                    else if (modoOperacion === 'retiro') el.classList.add('active-sync-retiro');
+                    else el.classList.add('active-sync');
                     el.readOnly = true;
                 }
             }
@@ -4084,8 +4671,7 @@ ${sheetDataXml}
 
         const getValCentimos = (id) => {
             const el = document.getElementById(id);
-            if (!el) return 0;
-            return parseValorCentimosDeTexto(el.value);
+            return el ? parseValorCentimosDeTexto(el.value) : 0;
         };
 
         function formatInput(input) {
@@ -4246,15 +4832,10 @@ ${sheetDataXml}
         }
 
         function ejecutarAccionTecladoCaja(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
+            if (e) { e.preventDefault(); e.stopPropagation(); }
 
             const ahoraMs = Date.now();
-            if (ahoraMs - timestampUltimoEnterCaja < 250) {
-                return false;
-            }
+            if (ahoraMs - timestampUltimoEnterCaja < 250) return false;
             timestampUltimoEnterCaja = ahoraMs;
 
             guardarValoresModoActual();
@@ -4273,15 +4854,16 @@ ${sheetDataXml}
                 const fechaStr = ahora.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
                 const horaStr = ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
-                operacionesEncontradas.forEach(op => {
+                operacionesEncontradas.forEach((op, idx) => {
                     const siguienteNum = listaMovimientosHoja1.length + 1;
                     listaMovimientosHoja1.push({
-                        idUnico: `OP-${Date.now()}-${siguienteNum}`,
+                        idUnico: `OP-${Date.now()}-${siguienteNum}-${idx}`,
                         numOp: siguienteNum,
                         fecha: fechaStr,
                         hora: horaStr,
                         detalle: op.detalle,
-                        monto: op.monto
+                        monto: redondear2(op.monto),
+                        sincronizado: false
                     });
                 });
 
@@ -4346,13 +4928,10 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           LÓGICA DE CIERRE DE CAJA + 3 CUADROS INFERIORES DE BORRADO
+           LÓGICA DE CIERRE DE CAJA + DOBLE TOQUE SEGURO EN LOS 3 BOTONES
            =============================================================== */
         function manejarToqueCabeceraCierre(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             const ahora = Date.now();
             if (ahora - ultimoToqueCabeceraCierreMs < 320) {
                 ultimoToqueCabeceraCierreMs = 0;
@@ -4362,7 +4941,38 @@ ${sheetDataXml}
             }
         }
 
-        function ejecutarBorradoDesdeCierre(tipo) {
+        function desarmarBotonCierre(tipo) {
+            botonesCierreArmados[tipo] = false;
+            clearTimeout(timersArmadoCierre[tipo]);
+            const idBtn = tipo === 'ini' ? 'btn-cierre-ini' : (tipo === 'act' ? 'btn-cierre-act' : 'btn-cierre-todo');
+            const btn = document.getElementById(idBtn);
+            if (btn) {
+                btn.classList.remove('armado');
+                if (!btn.classList.contains('confirmado')) {
+                    btn.innerText = labelsOriginalesCierre[tipo];
+                }
+            }
+        }
+
+        async function ejecutarBorradoDesdeCierre(tipo, saltarConfirmacion = false) {
+            const idBtn = tipo === 'ini' ? 'btn-cierre-ini' : (tipo === 'act' ? 'btn-cierre-act' : 'btn-cierre-todo');
+            const btn = document.getElementById(idBtn);
+
+            // Primer toque arma confirmación segura en el mismo botón (2.6s)
+            if (!saltarConfirmacion && !botonesCierreArmados[tipo]) {
+                ['ini', 'act', 'ct'].forEach(t => { if (t !== tipo) desarmarBotonCierre(t); });
+                botonesCierreArmados[tipo] = true;
+                vibrarRapido(18);
+                if (btn) {
+                    btn.classList.add('armado');
+                    btn.innerText = '¿CONFIRMAR?';
+                }
+                clearTimeout(timersArmadoCierre[tipo]);
+                timersArmadoCierre[tipo] = setTimeout(() => desarmarBotonCierre(tipo), 2600);
+                return;
+            }
+
+            desarmarBotonCierre(tipo);
             vibrarRapido([18, 28, 18]);
             clearTimeout(timerConfirmacionCierre);
             const panelCierre = document.getElementById('panelFinalCierre');
@@ -4371,48 +4981,39 @@ ${sheetDataXml}
                 guardarEfectivoInicialHoja1EnStorage(0);
                 actualizarVistasHojasYConexionCierre();
 
-                const btn = document.getElementById('btn-cierre-ini');
                 if (btn) {
                     btn.classList.add('confirmado');
                     btn.innerText = '✓ INI. 0.00';
-                    setTimeout(() => {
-                        btn.classList.remove('confirmado');
-                        btn.innerText = 'INI. CERO';
-                    }, 700);
+                    setTimeout(() => { btn.classList.remove('confirmado'); btn.innerText = labelsOriginalesCierre.ini; }, 750);
                 }
                 if (panelCierre) {
                     panelCierre.className = "panel-resultado estado-anulado";
                     setResultadoPanel('textoFinalCierre', 'montoFinalCierre', 'exacto', "✓ EFECTIVO INICIAL REINICIADO", "S/ 0.00");
                 }
             } else if (tipo === 'act') {
+                await archivarJornadaEnIDB('Limpieza Cierre');
                 listaMovimientosHoja1 = [];
+                listaAnuladosPendientesSheets = [];
                 guardarMovimientosHoja1EnStorage();
+                guardarAnuladosPendientesEnStorage();
                 actualizarVistasHojasYConexionCierre();
 
-                const btn = document.getElementById('btn-cierre-act');
                 if (btn) {
                     btn.classList.add('confirmado');
-                    btn.innerText = '✓ ACT. LIMPIO';
-                    setTimeout(() => {
-                        btn.classList.remove('confirmado');
-                        btn.innerText = 'BORRAR ACT.';
-                    }, 700);
+                    btn.innerText = '✓ ARCHIVADO';
+                    setTimeout(() => { btn.classList.remove('confirmado'); btn.innerText = labelsOriginalesCierre.act; }, 800);
                 }
                 if (panelCierre) {
                     panelCierre.className = "panel-resultado estado-vuelto";
-                    setResultadoPanel('textoFinalCierre', 'montoFinalCierre', 'exacto', "✓ MOVIMIENTOS BORRADOS", formatoMonedaConPrefijo(efectivoInicialHoja1));
+                    setResultadoPanel('textoFinalCierre', 'montoFinalCierre', 'exacto', "✓ GUARDADO EN HISTORIAL Y LIMPIO", formatoMonedaConPrefijo(efectivoInicialHoja1));
                 }
             } else if (tipo === 'ct') {
                 limpiarTodoElCierre();
 
-                const btn = document.getElementById('btn-cierre-todo');
                 if (btn) {
                     btn.classList.add('confirmado');
                     btn.innerText = '✓ CT LIMPIO';
-                    setTimeout(() => {
-                        btn.classList.remove('confirmado');
-                        btn.innerText = 'LIMPIAR CT';
-                    }, 700);
+                    setTimeout(() => { btn.classList.remove('confirmado'); btn.innerText = labelsOriginalesCierre.ct; }, 750);
                 }
                 if (panelCierre) {
                     panelCierre.className = "panel-resultado estado-exacto";
@@ -4424,7 +5025,7 @@ ${sheetDataXml}
                 timerConfirmacionCierre = null;
                 calcularCuadreCierre();
                 enfocarSiguienteInputVisible('app-cierre');
-            }, 700);
+            }, 850);
         }
 
         function handleInputSistema(input) {
@@ -4449,10 +5050,7 @@ ${sheetDataXml}
         }
 
         function gestionarStepFajo(event, delta) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             vibrarRapido();
             const inputEl = document.getElementById('f1000');
             let val = (parseInt(inputEl.value) || 0) + delta;
@@ -4514,28 +5112,19 @@ ${sheetDataXml}
             const totalBilletesYMonedas = (centB + centM) / 100;
             const totalManualSoles = centManualTotal / 100;
             const totalMovimientosSoles = centMovimientosActual / 100;
-
             const hayConteoManualActivo = (centManualTotal !== 0);
 
             const displayEfectivoVivo = document.getElementById('display-efectivo');
             const hintVivo = document.getElementById('badgeResumenBilletesMonedas');
-            if (displayEfectivoVivo) {
-                displayEfectivoVivo.innerText = formatoMonedaConPrefijo(totalMovimientosSoles);
-            }
-            if (hintVivo) {
-                hintVivo.innerText = `Movimientos ⇄`;
-            }
+            if (displayEfectivoVivo) displayEfectivoVivo.innerText = formatoMonedaConPrefijo(totalMovimientosSoles);
+            if (hintVivo) hintVivo.innerText = `Movimientos ⇄`;
 
             const filaManualEl = document.getElementById('row-efectivo-manual-cierre');
             const displayManualEl = document.getElementById('display-efectivo-manual');
             const hintManualEl = document.getElementById('badgeResumenManualCierre');
 
-            if (filaManualEl) {
-                filaManualEl.classList.toggle('activa', hayConteoManualActivo);
-            }
-            if (displayManualEl && hayConteoManualActivo) {
-                displayManualEl.innerText = formatoMonedaConPrefijo(totalManualSoles);
-            }
+            if (filaManualEl) filaManualEl.classList.toggle('activa', hayConteoManualActivo);
+            if (displayManualEl && hayConteoManualActivo) displayManualEl.innerText = formatoMonedaConPrefijo(totalManualSoles);
             if (hintManualEl && hayConteoManualActivo) {
                 hintManualEl.innerText = (centB !== 0 || centM !== 0)
                     ? `B+M: S/ ${formatoSoles(totalBilletesYMonedas)} ⇄`
@@ -4544,9 +5133,7 @@ ${sheetDataXml}
 
             const centimosEfectivoParaSuma = hayConteoManualActivo ? centManualTotal : centMovimientosActual;
             const lblFormula = document.getElementById('lbl-formula-es');
-            if (lblFormula) {
-                lblFormula.innerText = hayConteoManualActivo ? 'E. CONTADO + S' : 'E + S';
-            }
+            if (lblFormula) lblFormula.innerText = hayConteoManualActivo ? 'E. CONTADO + S' : 'E + S';
 
             const elBaseInline = document.getElementById('input-base-inline');
             if (elBaseInline && document.activeElement !== elBaseInline) {
@@ -4554,7 +5141,6 @@ ${sheetDataXml}
             }
 
             const { centimosSistema, tieneSistema } = obtenerEstadoCampoSistema();
-
             const centimosSumaES = centimosEfectivoParaSuma + centimosSistema;
             const sumaTotalES = centimosSumaES / 100;
             document.getElementById('display-suma').innerText = formatoMonedaConPrefijo(sumaTotalES);
@@ -4623,14 +5209,11 @@ ${sheetDataXml}
             const ahora = Date.now();
             if (ahora - timestampUltimoBorradoCierre < 280) return;
             timestampUltimoBorradoCierre = ahora;
-            ejecutarBorradoDesdeCierre('ct');
+            ejecutarBorradoDesdeCierre('ct', true);
         }
 
-        function ejecutarGuardadoCierreConEnter(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
+        async function ejecutarGuardadoCierreConEnter(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
 
             const { totalCentimos: centManualTotal } = obtenerEfectivoFisicoCierreCentimos();
             const centMovimientosActual = obtenerEfectivoActualHoja1Centimos();
@@ -4638,7 +5221,6 @@ ${sheetDataXml}
 
             const efectivoUsadoCentimos = hayConteoManualActivo ? centManualTotal : centMovimientosActual;
             const efectivoUsadoSoles = efectivoUsadoCentimos / 100;
-
             const { numSistema, tieneSistema } = obtenerEstadoCampoSistema();
 
             if (efectivoUsadoCentimos === 0 && !tieneSistema) {
@@ -4651,10 +5233,15 @@ ${sheetDataXml}
 
             if (tieneSistema) {
                 const ahora = new Date();
-                const selloFechaHora = ahora.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' +
-                    ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
+                const selloFechaHora = obtenerSelloFechaHoraPeru();
+                const fechaCompacta = obtenerFechaIsoHoy().replace(/-/g, '');
+                // Reutiliza el mismo idCierre si corriges el cierre del mismo turno
+                const idCierreReutilizable = (datosCierreHoja2 && datosCierreHoja2.idCierre && datosCierreHoja2.idCierre.includes(fechaCompacta))
+                    ? datosCierreHoja2.idCierre
+                    : `CIERRE-${fechaCompacta}-${String(ahora.getHours()).padStart(2, '0')}${String(ahora.getMinutes()).padStart(2, '0')}`;
 
                 const paqueteCierreH2 = {
+                    idCierre: idCierreReutilizable,
                     guardadoExplicito: true,
                     fechaHora: selloFechaHora,
                     f1000: cantF1000 || 0,
@@ -4669,15 +5256,16 @@ ${sheetDataXml}
                     m050: monedasCierre[0.5] || 0,
                     m020: monedasCierre[0.2] || 0,
                     m010: monedasCierre[0.1] || 0,
-                    efectivoTotal: efectivoUsadoSoles,
-                    saldoSistema: numSistema,
-                    capitalBase: capitalBaseActual,
+                    efectivoTotal: redondear2(efectivoUsadoSoles),
+                    saldoSistema: redondear2(numSistema),
+                    capitalBase: redondear2(capitalBaseActual),
                     origenEfectivo: hayConteoManualActivo ? 'Conteo Físico Manual' : 'Efectivo Actual (Movimientos)'
                 };
 
                 vibrarRapido([18, 25, 18]);
                 guardarCierreHoja2EnStorage(paqueteCierreH2);
                 renderizarHoja2CierreGeneral();
+                await archivarJornadaEnIDB('Cierre Guardado');
 
                 panelCierre.className = "panel-resultado estado-exacto";
                 setResultadoPanel('textoFinalCierre', 'montoFinalCierre', 'exacto', "✓ CIERRE GUARDADO EN HOJA 2", formatoMonedaConPrefijo(efectivoUsadoSoles + numSistema));
@@ -4685,9 +5273,7 @@ ${sheetDataXml}
                 const montoInicialFijado = centManualTotal / 100;
                 guardarEfectivoInicialHoja1EnStorage(montoInicialFijado);
 
-                if (!guardarMovimientosActivo) {
-                    cambiarEstadoGuardadoMovimientos(true);
-                }
+                if (!guardarMovimientosActivo) cambiarEstadoGuardadoMovimientos(true);
 
                 cantF1000 = 0;
                 document.getElementById('f1000').value = '';
@@ -4715,7 +5301,7 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           RENDERIZADO Y LÓGICA DEL MULTIPLICADOR (BILLETES Y MONEDAS)
+           RENDERIZADO Y LÓGICA DEL MULTIPLICADOR (FOTOS DESDE INDEXEDDB)
            =============================================================== */
         const coloresBilletes = {
             200: { c1: '#4c1d95', c2: '#7c3aed', acc: '#ddd6fe' },
@@ -4778,8 +5364,10 @@ ${sheetDataXml}
         }
 
         function obtenerSrcFoto(tipo, denom) {
-            const guardada = localStorage.getItem(`foto_${tipo}_${denom}`);
-            if (guardada) return guardada;
+            const clave = `foto_${tipo}_${denom}`;
+            if (fotosCacheMemoria[clave]) return fotosCacheMemoria[clave];
+            const guardadaLegacy = localStorage.getItem(clave);
+            if (guardadaLegacy) return guardadaLegacy;
             if (tipo === 'billete') return `img/billete-${denom}.jpg`;
             const nombreMoneda = denom === 5 ? '5' : denom === 2 ? '2' : denom === 1 ? '1' : denom === 0.5 ? '050' : denom === 0.2 ? '020' : '010';
             return `img/moneda-${nombreMoneda}.jpg`;
@@ -4788,6 +5376,7 @@ ${sheetDataXml}
         function manejarErrorFoto(imgElement, tipo, denom) {
             imgElement.style.display = 'none';
             const contenedor = imgElement.parentElement;
+            if (contenedor.querySelector('.fallback-badge')) return;
             const badge = document.createElement('div');
             badge.className = 'fallback-badge';
             if (tipo === 'billete') {
@@ -4850,10 +5439,7 @@ ${sheetDataXml}
         }
 
         function gestionarStep(event, type, denom, delta) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             vibrarRapido();
             const inputEl = document.getElementById(`input-${type === 'billete' ? 'b' : 'm'}-${denom}`);
             let val = (parseInt(inputEl.value) || 0) + delta;
@@ -4882,9 +5468,7 @@ ${sheetDataXml}
             else mapaM[denom] = val;
 
             calculateAllCounter();
-            if (contextoPrincipal === 'cierre') {
-                renderizarHoja2CierreGeneral();
-            }
+            if (contextoPrincipal === 'cierre') renderizarHoja2CierreGeneral();
             guardarEstadoEnStorage();
         }
 
@@ -4934,17 +5518,13 @@ ${sheetDataXml}
             const badgeMonedas = document.getElementById('badgeTotalMonedas');
             badgeBilletes.innerText = `S/ ${formatoEntero(totalBilletesVal)}`;
             badgeMonedas.innerText = `S/ ${(totalMonedasVal < 0 ? '-' : '') + formatoSoles(totalMonedasVal)}`;
-
             badgeBilletes.classList.toggle('badge-con-monto', centimosBilletes !== 0);
             badgeMonedas.classList.toggle('badge-con-monto', centimosMonedas !== 0);
 
             if (contextoPrincipal === 'caja') {
                 if (granTotalNumerico > 0) {
-                    const pref = 'p';
                     const listaOpciones = [];
-                    for (let i = 1; i <= TOTAL_CUADROS_POR_BLOQUE; i++) {
-                        listaOpciones.push(pref + i);
-                    }
+                    for (let i = 1; i <= TOTAL_CUADROS_POR_BLOQUE; i++) listaOpciones.push('p' + i);
 
                     if (!cuadroVinculado || !listaOpciones.includes(cuadroVinculado)) {
                         if (cuadroVinculado) {
@@ -4968,9 +5548,7 @@ ${sheetDataXml}
                     let targetInput = document.getElementById(cuadroVinculado);
                     targetInput.value = granTotalNumerico.toFixed(2);
                     formatInput(targetInput);
-
                     datosInferior[modoOperacion][cuadroVinculado] = targetInput.value;
-
                     reaplicarEstiloSincronizacion();
                 } else if (cuadroVinculado) {
                     let targetInput = document.getElementById(cuadroVinculado);
@@ -4990,28 +5568,19 @@ ${sheetDataXml}
             }
         }
 
-        // Al presionar el botón Check (>) del teclado numérico dentro del Multiplicador: borra AMBAS pestañas (Billetes y Monedas)
         function ejecutarAccionTecladoMulti(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
+            if (e) { e.preventDefault(); e.stopPropagation(); }
             borrarAmbasPestanasMultiplicadorConCheck();
             return false;
         }
 
         function actualizarVisibilidadEngranajeMonedas(esMonedas) {
             const btn = document.getElementById('btnAjustesMonedas');
-            if (btn) {
-                btn.classList.toggle('oculto-en-billetes', !esMonedas);
-            }
+            if (btn) btn.classList.toggle('oculto-en-billetes', !esMonedas);
         }
 
         function gestionarPestanaMultiplicador(event, tabId, forzarEntrada = false) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             const slider = document.getElementById('sliderMultiplicador');
             if (!slider) return;
 
@@ -5054,8 +5623,13 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           FOCO INTELIGENTE (SE MANTIENE EN OPERACIONES Y SE APAGA EN HOJAS BCP)
+           FOCO INTELIGENTE Y TECLAS ESPECIALES (- MULTIPLICADOR, , DOBLE 00)
            =============================================================== */
+        function hayAlgunModalAbierto() {
+            return document.getElementById('modalAjustes').classList.contains('active') ||
+                   document.getElementById('modalSalidaSheets').classList.contains('active');
+        }
+
         function enfocarInputActivoActual() {
             if (document.getElementById('app-hojas').classList.contains('active-app')) {
                 if (document.activeElement) document.activeElement.blur();
@@ -5083,8 +5657,7 @@ ${sheetDataXml}
                         return;
                     }
                 }
-                let selector = `#swipeEfectivo input:not([readonly])`;
-                let inputsPrioridad = document.querySelectorAll(selector);
+                let inputsPrioridad = document.querySelectorAll(`#swipeEfectivo input:not([readonly])`);
                 for (let i = 0; i < inputsPrioridad.length; i++) {
                     if (inputsPrioridad[i].offsetParent !== null && (inputsPrioridad[i].value === '' || inputsPrioridad[i].value === '0')) {
                         inputsPrioridad[i].focus({ preventScroll: true });
@@ -5103,10 +5676,7 @@ ${sheetDataXml}
 
             if (containerId === 'app-cierre') {
                 const recordado = document.getElementById(ultimoInputCierreActivo);
-                if (recordado) {
-                    recordado.focus({ preventScroll: true });
-                    return;
-                }
+                if (recordado) { recordado.focus({ preventScroll: true }); return; }
                 document.getElementById('input-sistema').focus({ preventScroll: true });
                 return;
             }
@@ -5126,18 +5696,13 @@ ${sheetDataXml}
 
             if (input.id === 'f1000' || input.classList.contains('input-qty')) {
                 let actual = input.value.replace(/[^0-9-]/g, '');
-                if (actual === '' || actual === '0' || actual === '-') {
-                    input.value = '';
-                } else {
-                    input.value = actual + '00';
-                }
+                input.value = (actual === '' || actual === '0' || actual === '-') ? '' : actual + '00';
                 if (input.id === 'f1000') {
                     updateFajo(input.value);
                 } else {
                     const esBillete = input.id.startsWith('input-b-');
-                    const tipo = esBillete ? 'billete' : 'moneda';
                     const denom = parseFloat(input.id.replace(esBillete ? 'input-b-' : 'input-m-', ''));
-                    updateQty(tipo, denom, input.value);
+                    updateQty(esBillete ? 'billete' : 'moneda', denom, input.value);
                 }
                 vibrarRapido();
                 return;
@@ -5172,12 +5737,11 @@ ${sheetDataXml}
         }
 
         function procesarTeclasEspeciales(e) {
-            if (document.getElementById('modalAjustes').classList.contains('active')) return;
+            if (hayAlgunModalAbierto()) return;
             if (document.getElementById('app-hojas').classList.contains('active-app')) return;
 
             if (e.key === '-' || e.key === 'Minus' || e.code === 'NumpadSubtract' || e.code === 'Minus') {
-                e.preventDefault();
-                e.stopPropagation();
+                e.preventDefault(); e.stopPropagation();
                 alternarConMultiplicador();
                 return;
             }
@@ -5185,21 +5749,19 @@ ${sheetDataXml}
             if (e.key === ',' || e.code === 'Comma') {
                 const el = document.activeElement;
                 if (el && el.tagName === 'INPUT' && !el.readOnly) {
-                    e.preventDefault();
-                    e.stopPropagation();
+                    e.preventDefault(); e.stopPropagation();
                     insertarDobleCero(el);
                     return;
                 }
             }
 
             const esEnterOAccion = (
-                e.key === 'Enter' || e.keyCode === 13 || e.which === 13 || 
+                e.key === 'Enter' || e.keyCode === 13 || e.which === 13 ||
                 e.code === 'Enter' || e.code === 'NumpadEnter' || e.key === 'ArrowRight'
             );
 
             if (esEnterOAccion) {
-                e.preventDefault();
-                e.stopPropagation();
+                e.preventDefault(); e.stopPropagation();
                 if (document.getElementById('app-caja').classList.contains('active-app')) {
                     ejecutarAccionTecladoCaja(e);
                 } else if (document.getElementById('app-cierre').classList.contains('active-app')) {
@@ -5212,30 +5774,25 @@ ${sheetDataXml}
 
         document.addEventListener('keydown', procesarTeclasEspeciales, true);
         document.addEventListener('beforeinput', (e) => {
-            if (document.getElementById('modalAjustes').classList.contains('active')) return;
+            if (hayAlgunModalAbierto()) return;
             if (document.getElementById('app-hojas').classList.contains('active-app')) return;
             if (e.data === '-') {
-                e.preventDefault();
-                e.stopPropagation();
+                e.preventDefault(); e.stopPropagation();
                 alternarConMultiplicador();
             } else if (e.data === ',') {
                 const el = document.activeElement;
                 if (el && el.tagName === 'INPUT' && !el.readOnly) {
-                    e.preventDefault();
-                    e.stopPropagation();
+                    e.preventDefault(); e.stopPropagation();
                     insertarDobleCero(el);
                 }
             }
         }, true);
 
         /* ===============================================================
-           MODAL DE CONFIGURACIÓN LIMPIO (SWITCH + CAPITAL BASE + FOTOS)
+           MODAL DE CONFIGURACIÓN + HISTORIAL INDEXEDDB + RESPALDO JSON
            =============================================================== */
         function abrirModalAjustesDesdeMulti(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
+            if (event) { event.preventDefault(); event.stopPropagation(); }
             abrirModalAjustes();
         }
 
@@ -5260,13 +5817,170 @@ ${sheetDataXml}
             actualizarIndicadorSwitchVisual();
         }
 
+        function guardarUrlAppsScript() {
+            const inp = document.getElementById('input-url-apps-script');
+            const btn = document.getElementById('btnGuardarUrlScript');
+            if (!inp) return;
+            const nuevaUrl = inp.value.trim();
+            urlAppsScriptActual = nuevaUrl || URL_APPS_SCRIPT_DEFAULT;
+            localStorage.setItem(STORAGE_KEY_URL_SCRIPT, urlAppsScriptActual);
+            vibrarRapido(20);
+            if (btn) {
+                btn.innerText = '✓';
+                btn.style.backgroundColor = '#16a34a';
+                setTimeout(() => {
+                    btn.innerText = 'OK';
+                    btn.style.backgroundColor = 'var(--bcp-orange)';
+                }, 700);
+            }
+        }
+
+        async function renderizarHistorialJornadasModal() {
+            const cont = document.getElementById('listaHistorialJornadas');
+            const badge = document.getElementById('badgeCountJornadas');
+            if (!cont) return;
+
+            const jornadas = await idbLeerTodos('jornadas');
+            jornadas.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+            if (badge) badge.innerText = String(jornadas.length);
+
+            if (jornadas.length === 0) {
+                cont.innerHTML = `<div style="font-size:11px; color:#64748b; font-weight:700; padding:6px 2px;">Aún no hay jornadas archivadas. Se guardan automáticamente al cerrar o limpiar el turno.</div>`;
+                return;
+            }
+
+            let html = '';
+            jornadas.slice(0, 25).forEach(j => {
+                const efTot = (j.cierre && typeof j.cierre.efectivoTotal === 'number') ? formatoMonedaConPrefijo(j.cierre.efectivoTotal) : 'S/ 0.00';
+                const idEsc = String(j.idJornada).replace(/'/g, "\\'");
+                html += `
+                    <div class="jornada-item">
+                        <div class="jornada-meta">
+                            <div class="jornada-fecha">${j.fechaTexto || j.idJornada}</div>
+                            <div class="jornada-sub">${j.cantOps || 0} ops · Ef: ${efTot} · ${j.motivo || 'Turno'}</div>
+                        </div>
+                        <div class="jornada-btns">
+                            <button type="button" class="btn-mini-j" onclick="copiarJornadaHistorica('${idEsc}')" title="Copiar JSON">JSON</button>
+                            <button type="button" class="btn-mini-j" onclick="descargarXlsxJornadaHistorica('${idEsc}')" title="Descargar Excel">XLSX</button>
+                            <button type="button" class="btn-mini-j del" onclick="eliminarJornadaHistorica('${idEsc}')" title="Borrar">✕</button>
+                        </div>
+                    </div>`;
+            });
+            cont.innerHTML = html;
+        }
+
+        async function copiarJornadaHistorica(idJornada) {
+            const jornadas = await idbLeerTodos('jornadas');
+            const j = jornadas.find(item => item.idJornada === idJornada);
+            if (!j) return;
+            const ok = await copiarJsonParaBuzonSheets(j);
+            if (ok) alert('JSON de la jornada copiado. Pégalo en Buzon_JSON (B5) para restaurarlo en Sheets.');
+        }
+
+        async function descargarXlsxJornadaHistorica(idJornada) {
+            const jornadas = await idbLeerTodos('jornadas');
+            const j = jornadas.find(item => item.idJornada === idJornada);
+            if (!j) return;
+            const nombreLimpio = `BCP_Historial_${String(j.idJornada).replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`;
+            exportarHojasBcpXlsx(j, nombreLimpio);
+        }
+
+        async function eliminarJornadaHistorica(idJornada) {
+            vibrarRapido(16);
+            await idbEliminarRegistro('jornadas', idJornada);
+            renderizarHistorialJornadasModal();
+        }
+
+        async function exportarRespaldoTotalJson() {
+            vibrarRapido([16, 20]);
+            const jornadas = await idbLeerTodos('jornadas');
+            const fotos = await idbLeerTodos('fotos');
+            const respaldo = {
+                version: 'bcp-backup-v6',
+                exportadoEn: obtenerSelloFechaHoraPeru(),
+                capitalBase: capitalBaseActual,
+                urlAppsScript: urlAppsScriptActual,
+                efectivoInicial: efectivoInicialHoja1,
+                movimientos: listaMovimientosHoja1,
+                cierre: datosCierreHoja2,
+                jornadas: jornadas,
+                fotos: fotos
+            };
+            const blob = new Blob([JSON.stringify(respaldo)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BCP_Respaldo_Total_${obtenerFechaIsoHoy()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }
+
+        function importarRespaldoTotalJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const data = JSON.parse(String(e.target.result || '{}'));
+                    if (typeof data.capitalBase === 'number' && data.capitalBase > 0) {
+                        capitalBaseActual = data.capitalBase;
+                        localStorage.setItem('bcp_capital_base', capitalBaseActual.toFixed(2));
+                    }
+                    if (data.urlAppsScript) {
+                        urlAppsScriptActual = String(data.urlAppsScript).trim();
+                        localStorage.setItem(STORAGE_KEY_URL_SCRIPT, urlAppsScriptActual);
+                    }
+                    if (typeof data.efectivoInicial === 'number') {
+                        guardarEfectivoInicialHoja1EnStorage(data.efectivoInicial);
+                    }
+                    if (Array.isArray(data.movimientos)) {
+                        listaMovimientosHoja1 = data.movimientos;
+                        guardarMovimientosHoja1EnStorage();
+                    }
+                    if (data.cierre !== undefined) {
+                        guardarCierreHoja2EnStorage(data.cierre);
+                    }
+                    if (Array.isArray(data.jornadas)) {
+                        for (const j of data.jornadas) {
+                            if (j && j.idJornada) await idbGuardarRegistro('jornadas', j);
+                        }
+                    }
+                    if (Array.isArray(data.fotos)) {
+                        for (const f of data.fotos) {
+                            if (f && f.clave && f.dataUrl) {
+                                fotosCacheMemoria[f.clave] = f.dataUrl;
+                                await idbGuardarRegistro('fotos', f);
+                            }
+                        }
+                    }
+                    renderizarListasVisuales();
+                    sincronizarInputsMultiplicadorSegunContexto();
+                    actualizarVistasHojasYConexionCierre();
+                    abrirModalAjustes();
+                    alert('✓ Respaldo restaurado correctamente.');
+                } catch (err) {
+                    alert('❌ El archivo seleccionado no es un respaldo JSON válido.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
         function abrirModalAjustes() {
             vibrarRapido();
             actualizarIndicadorSwitchVisual();
 
+            const inpUrl = document.getElementById('input-url-apps-script');
+            if (inpUrl) inpUrl.value = urlAppsScriptActual;
+
             const inputBaseModal = document.getElementById('input-base-config');
             inputBaseModal.value = capitalBaseActual.toFixed(2);
             formatInput(inputBaseModal);
+
+            renderizarHistorialJornadasModal();
 
             const listB = document.getElementById('listaSubidaBilletes');
             const listM = document.getElementById('listaSubidaMonedas');
@@ -5274,7 +5988,7 @@ ${sheetDataXml}
             listM.innerHTML = '';
 
             denominacionesBilletes.forEach(d => {
-                const yaTiene = !!localStorage.getItem(`foto_billete_${d}`);
+                const yaTiene = !!fotosCacheMemoria[`foto_billete_${d}`];
                 listB.innerHTML += `
                     <div class="fila-upload">
                         <span>💵 Billete S/ ${d} ${yaTiene ? '✓' : ''}</span>
@@ -5286,7 +6000,7 @@ ${sheetDataXml}
             });
 
             denominacionesMonedas.forEach(d => {
-                const yaTiene = !!localStorage.getItem(`foto_moneda_${d}`);
+                const yaTiene = !!fotosCacheMemoria[`foto_moneda_${d}`];
                 listM.innerHTML += `
                     <div class="fila-upload">
                         <span>🪙 Moneda S/ ${d.toFixed(2)} ${yaTiene ? '✓' : ''}</span>
@@ -5332,7 +6046,7 @@ ${sheetDataXml}
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
-                img.onload = function() {
+                img.onload = async function() {
                     const canvas = document.createElement('canvas');
                     let maxW = (tipo === 'billete') ? 340 : 160;
                     let scale = maxW / img.width;
@@ -5341,14 +6055,17 @@ ${sheetDataXml}
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                     const optimizada = canvas.toDataURL('image/jpeg', 0.85);
-                    try {
-                        localStorage.setItem(`foto_${tipo}_${denom}`, optimizada);
-                        renderizarListasVisuales();
-                        sincronizarInputsMultiplicadorSegunContexto();
-                        abrirModalAjustes();
-                    } catch(err) {
-                        alert('Memoria llena en el navegador móvil.');
+                    const clave = `foto_${tipo}_${denom}`;
+                    fotosCacheMemoria[clave] = optimizada;
+                    const ok = await idbGuardarRegistro('fotos', { clave, dataUrl: optimizada });
+                    if (!ok) {
+                        try { localStorage.setItem(clave, optimizada); } catch (err) {
+                            alert('No se pudo guardar la imagen en el navegador.');
+                        }
                     }
+                    renderizarListasVisuales();
+                    sincronizarInputsMultiplicadorSegunContexto();
+                    abrirModalAjustes();
                 };
                 img.src = e.target.result;
             };
@@ -5356,7 +6073,7 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           INICIALIZACIÓN GENERAL
+           INICIALIZACIÓN GENERAL (CERO LATENCIA + CARGA INDEXEDDB)
            =============================================================== */
         cargarDatosLocalesHojas();
         renderizarListasVisuales();
@@ -5369,6 +6086,13 @@ ${sheetDataXml}
         sincronizarInputsMultiplicadorSegunContexto();
         calcularTodoCaja();
         actualizarVistasHojasYConexionCierre();
+
+        cargarYMigrarFotosIDB().then(() => {
+            if (Object.keys(fotosCacheMemoria).length > 0) {
+                renderizarListasVisuales();
+                sincronizarInputsMultiplicadorSegunContexto();
+            }
+        });
 
         window.onload = () => {
             if (contextoPrincipal === 'cierre') {
