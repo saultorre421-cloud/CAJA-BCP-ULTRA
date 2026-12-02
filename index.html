@@ -161,7 +161,7 @@
         .tema-retiro-header { background: #e11d48 !important; color: var(--retiro-header-text) !important; }
 
         /* =========================================
-           CAJAS DE ENTRADA NUMÉRICA + BILLETE REALISTA EN EFECTIVO
+           CAJAS DE ENTRADA + BILLETE GRIS ONDEANTE DISCRETO
            ========================================= */
         .caja-contenedor {
             padding: 4px 5px 5px 5px;
@@ -246,7 +246,7 @@
 
         .caja-contenedor input {
             width: 100%;
-            height: 38px;
+            height: 40px;
             font-size: clamp(21px, 6.2vw, 26px);
             font-weight: 900;
             border: 2px solid #94a3b8;
@@ -257,6 +257,10 @@
             background-color: #ffffff;
             box-shadow: 0 1px 2px rgba(0,0,0,0.04);
             transition: height 0.12s ease, border-color 0.12s ease;
+        }
+        .caja-wrapper.densidad-compacta .caja-contenedor input {
+            height: 36px;
+            font-size: clamp(20px, 5.8vw, 24px);
         }
         .caja-contenedor input:not(:placeholder-shown) { border-color: #334155; }
         .caja-contenedor input:focus {
@@ -271,15 +275,15 @@
             font-weight: 700;
         }
 
-        /* BILLETE REALISTA INTEGRADO EN CUADROS VACÍOS DE EFECTIVO (DESAPARECE AL DIGITAR) */
+        /* BILLETE GRIS ONDEANTE TIPO BANDERA (DISCRETO, MISMA GAMA QUE PLACEHOLDER SUPERIOR) */
         #cajaInferiorContenedor input:placeholder-shown:not(.active-sync):not(.active-sync-deposito):not(.active-sync-retiro) {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 56'%3E%3Cdefs%3E%3ClinearGradient id='bgB' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669' stop-opacity='0.22'/%3E%3Cstop offset='50%25' stop-color='%2310b981' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%23047857' stop-opacity='0.24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='120' height='52' rx='6' fill='url(%23bgB)' stroke='%23047857' stroke-opacity='0.44' stroke-width='2'/%3E%3Crect x='6.5' y='6.5' width='111' height='43' rx='3.5' fill='none' stroke='%23065f46' stroke-opacity='0.34' stroke-width='1.1' stroke-dasharray='3 1.5'/%3E%3Crect x='34' y='3' width='4' height='50' fill='%23047857' fill-opacity='0.15'/%3E%3Cpath d='M11 16c6-4 12-4 18 0M11 40c6 4 12 4 18 0M95 16c6-4 12-4 18 0M95 40c6 4 12 4 18 0' fill='none' stroke='%23065f46' stroke-opacity='0.30' stroke-width='1.2' stroke-linecap='round'/%3E%3Cellipse cx='62' cy='28' rx='18' ry='15' fill='%23ffffff' fill-opacity='0.52' stroke='%23047857' stroke-opacity='0.42' stroke-width='1.5'/%3E%3Cellipse cx='62' cy='28' rx='14' ry='11.5' fill='none' stroke='%23059669' stroke-opacity='0.30' stroke-width='1' stroke-dasharray='2 1.5'/%3E%3Ctext x='62' y='33.5' text-anchor='middle' font-family='Arial,sans-serif' font-size='15.5' font-weight='900' fill='%23065f46' fill-opacity='0.52'%3ES/%3C/text%3E%3Ccircle cx='18' cy='28' r='4.2' fill='none' stroke='%23047857' stroke-opacity='0.34' stroke-width='1.3'/%3E%3Ccircle cx='106' cy='28' r='4.2' fill='none' stroke='%23047857' stroke-opacity='0.34' stroke-width='1.3'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 56'%3E%3Cdefs%3E%3ClinearGradient id='gGris' x1='0' y1='0' x2='1' y2='0.6'%3E%3Cstop offset='0%25' stop-color='%2394a3b8' stop-opacity='0.14'/%3E%3Cstop offset='48%25' stop-color='%23cbd5e1' stop-opacity='0.07'/%3E%3Cstop offset='100%25' stop-color='%2364748b' stop-opacity='0.16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 11 Q38 3 66 10 T125 9 L125 45 Q94 53 66 46 T7 47 Z' fill='url(%23gGris)' stroke='%2394a3b8' stroke-opacity='0.52' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M12 15 Q39 8.5 66 14.5 T120 13.5 L120 41 Q93 47.5 66 41.5 T12 42.5 Z' fill='none' stroke='%2394a3b8' stroke-opacity='0.34' stroke-width='1.1' stroke-dasharray='3 1.8'/%3E%3Cpath d='M38 7.5 Q40 27 38 48.5' fill='none' stroke='%2394a3b8' stroke-opacity='0.22' stroke-width='2.6'/%3E%3Cellipse cx='66' cy='28' rx='17' ry='13.5' transform='rotate(-4 66 28)' fill='%23ffffff' fill-opacity='0.48' stroke='%2394a3b8' stroke-opacity='0.46' stroke-width='1.4'/%3E%3Ctext x='66' y='33' text-anchor='middle' transform='rotate(-4 66 28)' font-family='Arial,sans-serif' font-size='14.5' font-weight='900' fill='%2364748b' fill-opacity='0.50'%3ES/%3C/text%3E%3Ccircle cx='22' cy='28.5' r='3.5' fill='none' stroke='%2394a3b8' stroke-opacity='0.36' stroke-width='1.2'/%3E%3Ccircle cx='110' cy='27.5' r='3.5' fill='none' stroke='%2394a3b8' stroke-opacity='0.36' stroke-width='1.2'/%3E%3C/svg%3E");
             background-position: center;
             background-repeat: no-repeat;
-            background-size: auto 74%;
+            background-size: auto 76%;
         }
         #cajaInferiorContenedor input:placeholder-shown:focus:not(.active-sync):not(.active-sync-deposito):not(.active-sync-retiro) {
-            background-size: auto 70%;
+            background-size: auto 72%;
         }
 
         .caja-contenedor input.active-sync {
@@ -314,10 +318,10 @@
         }
 
         /* ===============================================================
-           CUADRO DE RESULTADOS
+           CUADRO DE RESULTADOS (TAMAÑO ESTÁNDAR FIJO - SIN CRECER)
            =============================================================== */
         .panel-resultado {
-            padding: 0 6px 5px 6px;
+            padding: 0 6px 6px 6px;
             border-radius: 10px;
             text-align: center;
             font-weight: bold;
@@ -330,7 +334,6 @@
             user-select: none;
             cursor: pointer;
             touch-action: manipulation;
-            transition: padding 0.12s ease, margin 0.12s ease;
         }
 
         .watermark-mc {
@@ -365,7 +368,7 @@
         }
 
         .texto-final-expresivo {
-            font-size: clamp(16px, 4.7vw, 21px);
+            font-size: clamp(16px, 4.7vw, 20.5px);
             font-weight: 900;
             letter-spacing: 0.5px;
             line-height: 1.15;
@@ -379,7 +382,6 @@
             gap: 7px;
             text-align: center;
             width: 100%;
-            transition: font-size 0.12s ease, padding 0.12s ease, margin 0.12s ease;
         }
         #panelFinalCierre .texto-final-expresivo { margin-top: 13px; }
 
@@ -397,60 +399,11 @@
             display: block;
             width: 100%;
             text-align: center;
-            font-size: clamp(42px, 12vw, 58px);
+            font-size: clamp(43px, 12vw, 56px);
             font-weight: 900;
             margin-top: 1px;
-            line-height: 0.95;
-            letter-spacing: -2px;
-            transition: font-size 0.12s ease, line-height 0.12s ease, margin 0.12s ease;
-        }
-
-        .caja-wrapper.densidad-filas-2 .caja-contenedor input,
-        .caja-wrapper.densidad-filas-3 .caja-contenedor input {
-            height: 43px;
-            font-size: clamp(22px, 6.6vw, 28px);
-        }
-        .caja-wrapper.densidad-filas-2 #panelFinal,
-        .caja-wrapper.densidad-filas-3 #panelFinal {
-            padding: 2px 8px 12px 8px;
-            margin-bottom: 5px;
-        }
-        .caja-wrapper.densidad-filas-2 #panelFinal .badge-operacion,
-        .caja-wrapper.densidad-filas-3 #panelFinal .badge-operacion {
-            font-size: 10px;
-            padding: 2px 12px;
-            margin-bottom: 5px;
-        }
-        .caja-wrapper.densidad-filas-2 #panelFinal .texto-final-expresivo,
-        .caja-wrapper.densidad-filas-3 #panelFinal .texto-final-expresivo {
-            font-size: clamp(17.5px, 5vw, 22px);
-            padding: 6px 10px;
-            margin: 3px auto 5px auto;
-        }
-        .caja-wrapper.densidad-filas-2 #panelFinal .monto-final,
-        .caja-wrapper.densidad-filas-3 #panelFinal .monto-final {
-            font-size: clamp(50px, 14vw, 66px);
-            line-height: 0.98;
-            margin-top: 3px;
-        }
-
-        .caja-wrapper.densidad-filas-4 .caja-contenedor input {
-            height: 43px;
-            font-size: clamp(22px, 6.6vw, 28px);
-        }
-        .caja-wrapper.densidad-filas-4 #panelFinal {
-            padding: 1px 7px 8px 7px;
-            margin-bottom: 4px;
-        }
-        .caja-wrapper.densidad-filas-4 #panelFinal .texto-final-expresivo {
-            font-size: clamp(16.8px, 4.8vw, 21.5px);
-            padding: 5px 10px;
-            margin: 2px auto 3px auto;
-        }
-        .caja-wrapper.densidad-filas-4 #panelFinal .monto-final {
-            font-size: clamp(46px, 13vw, 62px);
             line-height: 0.96;
-            margin-top: 2px;
+            letter-spacing: -2px;
         }
 
         /* ESTADOS DE ALTO CONTRASTE */
@@ -478,9 +431,9 @@
         .estado-anulado .texto-final-expresivo { background-color: #312e81 !important; color: #ffffff !important; }
 
         /* SELECTOR DE 3 MODOS */
-        .selector-modos-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 0; }
+        .selector-modos-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 4px; }
         .btn-modo-operacion {
-            height: 43px;
+            height: 41px;
             border-radius: 7px;
             font-size: 13px;
             font-weight: 900;
@@ -514,6 +467,218 @@
         #btn-modo-servicio.active-modo { background: #eab308 !important; color: #000000 !important; border-color: #ca8a04 !important; }
         #btn-modo-retiro { background-color: #fff1f2; color: #e11d48; border-color: #fecdd3; }
         #btn-modo-retiro.active-modo { background: #e11d48 !important; color: #ffffff !important; border-color: #be123c !important; }
+
+        /* ===============================================================
+           MÓDULO PREDICTIVO DE DOCUMENTO / DATO RÁPIDO (DISCRETO -> EXPANDIBLE)
+           =============================================================== */
+        .doc-predictivo-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 0 6px;
+            position: relative;
+            transition: background-color 0.14s ease, border-color 0.14s ease, padding 0.14s ease, box-shadow 0.14s ease;
+        }
+        .doc-predictivo-box.doc-activo {
+            background: #ffffff;
+            border-color: var(--bcp-blue);
+            padding: 0 7px 5px 7px;
+            box-shadow: 0 2px 8px rgba(0, 42, 141, 0.10);
+        }
+        .doc-predictivo-box.doc-valido {
+            border-color: #16a34a;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.14);
+        }
+        .doc-predictivo-box.doc-usado {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            opacity: 0.88;
+        }
+
+        .doc-badge-wrap {
+            display: none;
+            text-align: center;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .doc-predictivo-box.doc-activo .doc-badge-wrap {
+            display: block;
+        }
+        .doc-badge-tipo {
+            display: inline-block;
+            padding: 1.5px 10px;
+            border-radius: 0 0 6px 6px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            background: #e2e8f0;
+            color: #475569;
+            line-height: 1.2;
+        }
+        .doc-badge-tipo.tipo-cel { background: #dcfce7; color: #166534; }
+        .doc-badge-tipo.tipo-dni { background: #dbeafe; color: #1e3a8a; }
+        .doc-badge-tipo.tipo-ruc { background: #f3e8ff; color: #6b21a8; }
+        .doc-badge-tipo.tipo-cta { background: #e0f2fe; color: #075985; }
+        .doc-badge-tipo.tipo-cci { background: #ffedd5; color: #9a3412; }
+        .doc-badge-tipo.tipo-buscar { background: #0f172a; color: #ffffff; }
+
+        .doc-input-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 30px;
+        }
+        .doc-predictivo-box.doc-activo .doc-input-row {
+            min-height: 36px;
+        }
+
+        .doc-input-campo {
+            flex: 1;
+            min-width: 0;
+            height: 28px;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            outline: none;
+            letter-spacing: 0.4px;
+            transition: height 0.14s ease, font-size 0.14s ease;
+        }
+        .doc-input-campo::placeholder {
+            color: #94a3b8;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .doc-predictivo-box.doc-activo .doc-input-campo {
+            height: 34px;
+            font-size: clamp(20px, 6vw, 25px);
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .doc-predictivo-box.doc-activo .doc-input-campo.doc-escala-media {
+            font-size: clamp(17px, 4.9vw, 21px);
+            letter-spacing: 0.5px;
+        }
+        .doc-predictivo-box.doc-activo .doc-input-campo.doc-escala-larga {
+            font-size: clamp(14.5px, 4.1vw, 17.5px);
+            letter-spacing: 0.2px;
+        }
+        .doc-predictivo-box.doc-activo .doc-input-campo.doc-modo-texto {
+            font-size: 15px;
+            letter-spacing: 0.2px;
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        .doc-mini-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .doc-mini-btn:active { transform: scale(0.92); }
+        .doc-mini-btn.btn-guardar-cli {
+            background: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+            display: none;
+        }
+        .doc-mini-btn.btn-guardar-cli.visible { display: inline-flex; }
+        .doc-mini-btn.btn-limpiar-doc {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #b91c1c;
+            display: none;
+        }
+        .doc-mini-btn.btn-limpiar-doc.visible { display: inline-flex; }
+        .doc-mini-btn.btn-lupa-activa {
+            background: var(--bcp-blue);
+            border-color: var(--bcp-blue);
+            color: #ffffff;
+        }
+
+        .doc-cliente-cinta {
+            display: none;
+            margin-top: 3px;
+            padding-top: 4px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .doc-cliente-cinta.visible { display: block; }
+        .doc-cli-linea {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            flex-wrap: nowrap;
+        }
+        .doc-cli-nombre {
+            color: var(--bcp-blue);
+            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            flex: 1;
+        }
+        .doc-cli-chips {
+            display: inline-flex;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        .doc-chip-dato {
+            border: 1px solid #93c5fd;
+            background: #eff6ff;
+            color: #1e3a8a;
+            border-radius: 5px;
+            padding: 2px 5px;
+            font-size: 9.5px;
+            font-weight: 900;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .doc-chip-dato.chip-activo {
+            background: var(--bcp-blue);
+            color: #ffffff;
+            border-color: var(--bcp-blue);
+        }
+        .doc-sugerencias-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            max-height: 92px;
+            overflow-y: auto;
+        }
+        .doc-sug-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 6px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            cursor: pointer;
+            gap: 6px;
+        }
+        .doc-sug-item:active { background: #dbeafe; }
+        .doc-sug-nom { font-size: 11px; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .doc-sug-meta { font-size: 10px; font-weight: 800; color: var(--bcp-blue); flex-shrink: 0; }
 
         /* =========================================================
            PANTALLA 2: CIERRE DE CAJA
@@ -1078,7 +1243,7 @@
         #containerMonedas .item-subtotal { font-size: clamp(23px, 6.4vw, 29px); letter-spacing: -0.6px; }
 
         /* =========================================================
-           PANTALLA 4: HOJAS BCP (MOVIMIENTOS + CIERRE GENERAL)
+           PANTALLA 4: HOJAS BCP (MOVIMIENTOS + CIERRE + CLIENTES)
            ========================================================= */
         .hojas-wrapper {
             background-color: #eef2f6;
@@ -1141,20 +1306,20 @@
         }
         .btn-tab-hoja {
             flex: 1;
-            padding: 7px 6px;
+            padding: 7px 4px;
             background: none;
             border: none;
             border-bottom: 3px solid transparent;
-            font-size: 11.5px;
+            font-size: 10.5px;
             font-weight: 900;
             color: #64748b;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 4px;
         }
         .btn-tab-hoja.active {
             color: var(--bcp-blue);
@@ -1162,13 +1327,13 @@
             border-bottom-color: var(--bcp-orange);
         }
         .badge-contador-op {
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 900;
             background: var(--bcp-blue);
             color: #ffffff;
-            padding: 1.5px 7px;
+            padding: 1px 6px;
             border-radius: 8px;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
 
         .hojas-slider {
@@ -1318,7 +1483,7 @@
             letter-spacing: 0.2px;
         }
         .mov-col-hora { font-size: 11px; font-weight: 800; color: #64748b; letter-spacing: -0.2px; }
-        .mov-col-detalle { padding-right: 4px; display: flex; align-items: center; gap: 4px; }
+        .mov-col-detalle { padding-right: 4px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
         .pill-op-tipo {
             display: inline-block;
             padding: 2.5px 8px;
@@ -1333,6 +1498,7 @@
         .pill-op-servicio { background-color: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
         .pill-op-retiro { background-color: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
         .dot-op-synced { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; flex-shrink: 0; }
+        .badge-op-ref { font-size: 9.5px; font-weight: 800; color: #475569; }
         .mov-col-monto { font-size: 15px; font-weight: 900; text-align: right; color: #0f172a; letter-spacing: -0.3px; }
         .fila-mov-item.es-retiro .mov-col-monto { color: #dc2626; }
         .estado-vacio-movs { padding: 42px 16px; text-align: center; color: #64748b; font-size: 13px; font-weight: 800; }
@@ -1407,8 +1573,91 @@
         .h2-fila-subtotal-grupo { background: #f8fafc; border-top: 1.5px solid #cbd5e1; border-bottom: 1.5px solid #cbd5e1; }
         .h2-fila-subtotal-grupo td { font-weight: 900 !important; color: var(--bcp-blue) !important; }
 
+        /* HOJA 3: DIRECTORIO DE CLIENTES INDEPENDIENTE */
+        .clientes-toolbar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .input-buscar-cli {
+            flex: 1;
+            height: 36px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+        }
+        .input-buscar-cli:focus { border-color: var(--bcp-blue); }
+        .btn-nuevo-cli {
+            height: 36px;
+            padding: 0 12px;
+            border: none;
+            border-radius: 9px;
+            background: var(--bcp-blue);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-nuevo-cli:active { transform: scale(0.95); }
+        .tabla-cli-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 36px;
+            padding: 0 10px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cli-card-row {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .cli-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .cli-row-nombre { font-size: 13px; font-weight: 900; color: #0f172a; }
+        .cli-row-datos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .cli-tag-info {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+        .cli-tag-info.cel { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+        .cli-tag-info.dni { background: #eff6ff; color: #1e3a8a; border-color: #bfdbfe; }
+        .cli-tag-info.ruc { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+        .cli-tag-info.cta { background: #f0f9ff; color: #075985; border-color: #bae6fd; }
+
         /* =========================================================
-           MODALES (CONEXIÓN SHEETS + AJUSTES GENERALES)
+           MODALES (SHEETS + CLIENTE RÁPIDO + AJUSTES GENERALES)
            ========================================================= */
         .modal-config {
             display: none;
@@ -1452,6 +1701,28 @@
             cursor: pointer;
             color: #475569;
         }
+
+        .campo-modal-cli { margin-bottom: 8px; }
+        .campo-modal-cli label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 900;
+            color: var(--bcp-blue);
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .campo-modal-cli input {
+            width: 100%;
+            height: 38px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0 10px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            outline: none;
+        }
+        .campo-modal-cli input:focus { border-color: var(--bcp-orange); }
 
         .switch-hero-card {
             background: #f8fafc;
@@ -1604,7 +1875,7 @@
          ========================================================= -->
     <div id="app-caja" class="main-app-container active-app">
         <form id="formCaja" onsubmit="ejecutarAccionTecladoCaja(event)" action="javascript:void(0);">
-            <div class="caja-wrapper densidad-filas-2" id="cajaWrapperPrincipal">
+            <div class="caja-wrapper" id="cajaWrapperPrincipal">
 
                 <div class="panel-total tema-recibo-header" id="panelSuperior" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="manejarToqueCabeceraCaja(event, 'superior')" ondblclick="manejarDobleClickCabeceraCaja(event, 'superior')">
                     <div class="panel-title-area">
@@ -1730,6 +2001,32 @@
                     <button type="button" class="btn-modo-operacion" id="btn-modo-retiro" onpointerdown="event.preventDefault()" onmousedown="event.preventDefault()" onclick="seleccionarModoDirecto(event, 'retiro')">
                         RETIRO
                     </button>
+                </div>
+
+                <!-- MÓDULO PREDICTIVO DE DOCUMENTO (DISCRETO EN REPOSO / EXPANDE SOLO AL USARSE) -->
+                <div class="doc-predictivo-box" id="moduloDocRapido">
+                    <div class="doc-badge-wrap">
+                        <span class="doc-badge-tipo" id="badgeTipoDoc">DOCUMENTO / DATO RÁPIDO</span>
+                    </div>
+                    <div class="doc-input-row">
+                        <input
+                            type="text"
+                            id="inputDocPredictivo"
+                            class="doc-input-campo"
+                            inputmode="decimal"
+                            enterkeyhint="done"
+                            autocomplete="off"
+                            spellcheck="false"
+                            placeholder="DNI · Celular · RUC · Cuenta BCP"
+                            onfocus="activarModuloDocPredictivo()"
+                            onblur="evaluarColapsoModuloDoc()"
+                            oninput="manejarInputDocPredictivo(this)"
+                        >
+                        <button type="button" class="doc-mini-btn btn-guardar-cli" id="btnDocGuardar" onpointerdown="event.preventDefault()" onclick="abrirModalClienteDesdeDoc()" title="Guardar cliente">+</button>
+                        <button type="button" class="doc-mini-btn btn-limpiar-doc" id="btnDocLimpiar" onpointerdown="event.preventDefault()" onclick="limpiarModuloDocPredictivo(true)" title="Limpiar">✕</button>
+                        <button type="button" class="doc-mini-btn" id="btnDocLupa" onpointerdown="event.preventDefault()" onclick="alternarBusquedaNombreDoc()" title="Buscar cliente por nombre">🔍</button>
+                    </div>
+                    <div class="doc-cliente-cinta" id="docClienteCinta"></div>
                 </div>
 
             </div>
@@ -1884,13 +2181,13 @@
     </div>
 
     <!-- =========================================================
-         APLICACIÓN 4: HOJAS BCP
+         APLICACIÓN 4: HOJAS BCP (MOVIMIENTOS + CIERRE + CLIENTES)
          ========================================================= -->
     <div id="app-hojas" class="main-app-container">
         <div class="hojas-wrapper">
 
             <div class="top-bar-hojas">
-                <div class="titulo-cabecera-hojas">MOVIMIENTOS Y CIERRE</div>
+                <div class="titulo-cabecera-hojas">MOVIMIENTOS · CIERRE · CLIENTES</div>
                 <button type="button" class="btn-top-excel" id="btnExportarExcelHojas" onclick="abrirModalSalidaSheets()">
                     <span id="lblBtnSalidaSheets">📤 SHEETS</span>
                 </button>
@@ -1898,16 +2195,21 @@
 
             <div class="tabs-hojas-bar">
                 <button type="button" class="btn-tab-hoja active" id="tab-btn-hoja1" onclick="cambiarPestanaHojas(event, 1)">
-                    <span>HOJA 1 · MOVIMIENTOS</span>
+                    <span>MOVIMIENTOS</span>
                     <span class="badge-contador-op" id="badgeCantMovimientos">00</span>
                 </button>
                 <button type="button" class="btn-tab-hoja" id="tab-btn-hoja2" onclick="cambiarPestanaHojas(event, 2)">
-                    <span>HOJA 2 · CIERRE GENERAL</span>
+                    <span>CIERRE</span>
+                </button>
+                <button type="button" class="btn-tab-hoja" id="tab-btn-hoja3" onclick="cambiarPestanaHojas(event, 3)">
+                    <span>CLIENTES</span>
+                    <span class="badge-contador-op" id="badgeCantClientes" style="background:#0d9488;">0</span>
                 </button>
             </div>
 
             <div class="hojas-slider" id="sliderHojasBcp" onscroll="handleScrollHojasBcp()">
 
+                <!-- HOJA 1: MOVIMIENTOS -->
                 <div class="hoja-page-view" id="vista-hoja-1">
                     <div class="hoja1-saldos-grid">
                         <div class="card-saldo-hoja1" id="cardEfectivoInicialH1" ondblclick="ejecutarBorradoLocalHoja1('efectivo_inicial')">
@@ -1936,6 +2238,7 @@
                     </div>
                 </div>
 
+                <!-- HOJA 2: CIERRE GENERAL -->
                 <div class="hoja-page-view" id="vista-hoja-2">
                     <div class="hoja2-scroll-body" id="cuerpoInteractivoHoja2">
 
@@ -2011,12 +2314,27 @@
                     </div>
                 </div>
 
+                <!-- HOJA 3: DIRECTORIO DE CLIENTES INDEPENDIENTE -->
+                <div class="hoja-page-view" id="vista-hoja-3">
+                    <div class="clientes-toolbar">
+                        <input type="text" id="inputBuscarClienteH3" class="input-buscar-cli" placeholder="🔍 Buscar nombre, DNI, celular, RUC o cuenta..." oninput="renderizarHoja3Clientes()">
+                        <button type="button" class="btn-nuevo-cli" onclick="abrirModalClienteRapido(null)">+ Nuevo</button>
+                    </div>
+                    <div class="tabla-movs-card">
+                        <div class="tabla-cli-header" id="franjaNegraClientesH3">
+                            <span><span class="wm-dark-bar">C</span> CARTERA DE CLIENTES</span>
+                            <span>TOCA PARA EDITAR <span class="wm-dark-bar">CT</span></span>
+                        </div>
+                        <div class="tabla-movs-body" id="contenedorListaClientesH3"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
     <!-- =========================================================
-         MODAL DE CONEXIÓN GOOGLE SHEETS (CON PRUEBA DIRECTA DE URL)
+         MODAL DE CONEXIÓN GOOGLE SHEETS (CON SINCRONIZACIÓN DE CLIENTES)
          ========================================================= -->
     <div class="modal-config" id="modalSalidaSheets">
         <div class="modal-card">
@@ -2032,15 +2350,23 @@
             <button type="button" class="salida-accion-btn primario" id="btnEnviarDirectoSheets" onclick="enviarPaqueteDirectoASheets()">
                 <div>
                     <span class="salida-btn-titulo">🚀 Enviar en Bloque a Google Sheets</span>
-                    <span class="salida-btn-sub">Inyecta Movimientos + Anulados + Cierre directo</span>
+                    <span class="salida-btn-sub">Inyecta Movimientos + Anulados + Cierre + Clientes</span>
                 </div>
                 <span style="font-size:18px;">➜</span>
+            </button>
+
+            <button type="button" class="salida-accion-btn prueba" id="btnTraerClientesSheets" onclick="traerClientesDesdeSheets()">
+                <div>
+                    <span class="salida-btn-titulo">⬇️ Traer Clientes desde Google Sheets</span>
+                    <span class="salida-btn-sub">Recupera tu cartera de clientes al celular</span>
+                </div>
+                <span style="font-size:16px;">👤</span>
             </button>
 
             <button type="button" class="salida-accion-btn prueba" id="btnProbarUrlSheets" onclick="probarConexionUrlSheets()">
                 <div>
                     <span class="salida-btn-titulo">🔌 Probar Conexión de la URL</span>
-                    <span class="salida-btn-sub">Verifica en 1 seg si tu Apps Script está activo y público</span>
+                    <span class="salida-btn-sub">Verifica en 1 seg si tu Apps Script está activo</span>
                 </div>
                 <span style="font-size:16px;">⚡</span>
             </button>
@@ -2071,6 +2397,46 @@
 
             <div class="salida-status-bar" id="estadoEnvioSheets">
                 En espera de acción.
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL DE FICHA DE CLIENTE (GUARDAR / EDITAR)
+         ========================================================= -->
+    <div class="modal-config" id="modalClienteRapido">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="tituloModalCliente">👤 Guardar Cliente</h3>
+                <button type="button" class="btn-close-modal" onclick="cerrarModalClienteRapido()">✕</button>
+            </div>
+
+            <input type="hidden" id="cliIdEdit" value="">
+
+            <div class="campo-modal-cli">
+                <label for="cliNombre">Nombre o Razón Social</label>
+                <input type="text" id="cliNombre" placeholder="Ej. Carlos Quispe / Bodega Real" autocomplete="off">
+            </div>
+            <div class="campo-modal-cli">
+                <label for="cliDni">DNI (8 dígitos o 9 con verificador)</label>
+                <input type="text" id="cliDni" inputmode="numeric" placeholder="Ej. 45829104">
+            </div>
+            <div class="campo-modal-cli">
+                <label for="cliCel">Celular (9 dígitos)</label>
+                <input type="text" id="cliCel" inputmode="numeric" placeholder="Ej. 984512309">
+            </div>
+            <div class="campo-modal-cli">
+                <label for="cliRuc">RUC (11 dígitos · 10 / 20)</label>
+                <input type="text" id="cliRuc" inputmode="numeric" placeholder="Ej. 20601234567">
+            </div>
+            <div class="campo-modal-cli">
+                <label for="cliCuenta">Cuenta BCP (13-14 díg.) o CCI (20 díg.)</label>
+                <input type="text" id="cliCuenta" inputmode="numeric" placeholder="Ej. 21512345678089">
+            </div>
+
+            <div style="display:flex; gap:6px; margin-top:10px;">
+                <button type="button" class="btn-save-base" style="flex:1; background:#002A8D;" onclick="guardarFichaClienteModal()">💾 Guardar</button>
+                <button type="button" class="btn-save-base" id="btnEliminarClienteModal" style="background:#dc2626; display:none;" onclick="eliminarFichaClienteModal()">🗑️</button>
             </div>
         </div>
     </div>
@@ -2140,7 +2506,7 @@
 <!-- === FIN PARTE 1 DE 3 (PEGA LA PARTE 2 JUSTO DEBAJO) === -->
     <script>
         /* ===============================================================
-           MOTOR LOCAL + CONEXIÓN GOOGLE SHEETS (100% DESDE AJUSTES ⚙️)
+           MOTOR LOCAL + CONEXIÓN GOOGLE SHEETS + DIRECTORIO DE CLIENTES
            =============================================================== */
         const STORAGE_KEY_EFECTIVO_INICIAL = 'bcp_hoja1_efectivo_inicial_v5';
         const STORAGE_KEY_MOVIMIENTOS_H1 = 'bcp_hoja1_movimientos_v5';
@@ -2158,6 +2524,14 @@
         let esTransicionClickHoja = false;
         let timerTransicionHoja = null;
         let timestampUltimoEnterCaja = 0;
+
+        // Directorio independiente de clientes (IndexedDB) + estado del visor predictivo
+        let listaClientesLocal = [];
+        let modoBusquedaNombreDoc = false;
+        let clienteReconocidoActual = null;
+        let docDigitosActuales = '';
+        let docTipoActual = '';
+        let docFueUsadoEnOp = false;
 
         const fotosCacheMemoria = {};
 
@@ -2187,11 +2561,20 @@
                 ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
         }
 
+        function escaparHtmlSeguro(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         /* ===============================================================
-           MOTOR DE MEMORIA PROFUNDA: INDEXEDDB (FOTOS + HISTORIAL JORNADAS)
+           MOTOR DE MEMORIA PROFUNDA: INDEXEDDB V2 (FOTOS + JORNADAS + CLIENTES)
            =============================================================== */
         const IDB_NOMBRE = 'BCP_Sistema_Agil_DB';
-        const IDB_VERSION = 1;
+        const IDB_VERSION = 2;
         let instanciaIDB = null;
 
         function abrirBaseDatosIDB() {
@@ -2207,6 +2590,9 @@
                         }
                         if (!db.objectStoreNames.contains('jornadas')) {
                             db.createObjectStore('jornadas', { keyPath: 'idJornada' });
+                        }
+                        if (!db.objectStoreNames.contains('clientes')) {
+                            db.createObjectStore('clientes', { keyPath: 'idCliente' });
                         }
                     };
                     req.onsuccess = (ev) => {
@@ -2290,6 +2676,14 @@
             }
         }
 
+        async function cargarClientesDesdeIDB() {
+            const filas = await idbLeerTodos('clientes');
+            listaClientesLocal = Array.isArray(filas) ? filas : [];
+            listaClientesLocal.sort((a, b) => String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'));
+            renderizarHoja3Clientes();
+            actualizarBadgeSalidaSheets();
+        }
+
         async function archivarJornadaEnIDB(motivo = 'Cierre') {
             if (listaMovimientosHoja1.length === 0 && !datosCierreHoja2) return;
             const d2 = obtenerDatosConsolidadosHoja2();
@@ -2310,6 +2704,636 @@
                 cierre: JSON.parse(JSON.stringify(d2))
             };
             await idbGuardarRegistro('jornadas', registroJornada);
+        }
+
+        /* ===============================================================
+           MOTOR PREDICTIVO DE DOCUMENTO (CEL / DNI / DNI+V / RUC / CTA BCP / CCI)
+           =============================================================== */
+        function soloDigitosDoc(str) {
+            return String(str || '').replace(/[^0-9]/g, '').slice(0, 20);
+        }
+
+        function predecirYFormatearDocumento(digitosRaw) {
+            const d = soloDigitosDoc(digitosRaw);
+            const len = d.length;
+
+            if (len === 0) {
+                return {
+                    digitos: '',
+                    formateado: '',
+                    tipoClave: '',
+                    etiqueta: 'DOCUMENTO / DATO RÁPIDO',
+                    claseBadge: '',
+                    valido: false,
+                    escala: ''
+                };
+            }
+
+            // 1) CELULAR PERÚ: empieza con 9 y hasta 9 dígitos
+            if (d.startsWith('9') && len <= 9) {
+                const p1 = d.slice(0, 3);
+                const p2 = d.slice(3, 6);
+                const p3 = d.slice(6, 9);
+                const form = [p1, p2, p3].filter(Boolean).join(' ');
+                return {
+                    digitos: d,
+                    formateado: form,
+                    tipoClave: 'CEL',
+                    etiqueta: len === 9 ? 'CELULAR · 9 DÍGITOS ✓' : `CELULAR (${len}/9)`,
+                    claseBadge: 'tipo-cel',
+                    valido: len === 9,
+                    escala: ''
+                };
+            }
+
+            // 2) DNI (8 dígitos) o DNI + VERIFICADOR (9 dígitos) cuando NO empieza con 9
+            if (!d.startsWith('9') && len <= 9) {
+                if (len <= 8) {
+                    const form = len > 4 ? `${d.slice(0, 4)} ${d.slice(4)}` : d;
+                    return {
+                        digitos: d,
+                        formateado: form,
+                        tipoClave: 'DNI',
+                        etiqueta: len === 8 ? 'DNI · 8 DÍGITOS ✓' : `DNI (${len}/8)`,
+                        claseBadge: 'tipo-dni',
+                        valido: len === 8,
+                        escala: ''
+                    };
+                } else {
+                    const form = `${d.slice(0, 4)} ${d.slice(4, 8)} - ${d.slice(8)}`;
+                    return {
+                        digitos: d,
+                        formateado: form,
+                        tipoClave: 'DNI',
+                        etiqueta: 'DNI + DÍGITO VERIFICADOR ✓',
+                        claseBadge: 'tipo-dni',
+                        valido: true,
+                        escala: ''
+                    };
+                }
+            }
+
+            // 3) RUC (10 a 11 dígitos empezando en 10, 20, 15 o 17)
+            if ((len === 10 || len === 11) && /^(10|20|15|17)/.test(d)) {
+                const pref = d.slice(0, 2);
+                const medio = d.slice(2, 10);
+                const verif = d.slice(10, 11);
+                const form = verif ? `${pref} ${medio} ${verif}` : `${pref} ${medio}`;
+                const descRuc = pref === '20'
+                    ? 'RUC 20 · EMPRESA'
+                    : (pref === '10' ? 'RUC 10 · NATURAL' : `RUC ${pref}`);
+                return {
+                    digitos: d,
+                    formateado: form,
+                    tipoClave: 'RUC',
+                    etiqueta: len === 11 ? `${descRuc} ✓` : `${descRuc} (${len}/11)`,
+                    claseBadge: 'tipo-ruc',
+                    valido: len === 11,
+                    escala: 'doc-escala-media'
+                };
+            }
+
+            // 4) CUENTA BCP (10 a 14 dígitos, estándar 13 Cta. Cte. / 14 Ahorros)
+            if (len <= 14) {
+                let form = d;
+                if (len <= 13) {
+                    // Formato 3 - 7 - 1 - 2
+                    const a = d.slice(0, 3);
+                    const b = d.slice(3, 10);
+                    const c = d.slice(10, 11);
+                    const e = d.slice(11, 13);
+                    form = [a, b, c, e].filter(Boolean).join('-');
+                } else {
+                    // Formato 3 - 8 - 1 - 2 (Ahorros BCP 14 dígitos)
+                    const a = d.slice(0, 3);
+                    const b = d.slice(3, 11);
+                    const c = d.slice(11, 12);
+                    const e = d.slice(12, 14);
+                    form = [a, b, c, e].filter(Boolean).join('-');
+                }
+                const esValida = (len === 13 || len === 14);
+                return {
+                    digitos: d,
+                    formateado: form,
+                    tipoClave: 'CTA',
+                    etiqueta: esValida ? `CUENTA BCP · ${len} DÍG. ✓` : `CUENTA BCP (${len}/14)`,
+                    claseBadge: 'tipo-cta',
+                    valido: esValida,
+                    escala: 'doc-escala-media'
+                };
+            }
+
+            // 5) CCI INTERBANCARIO (15 a 20 dígitos)
+            const c1 = d.slice(0, 3);
+            const c2 = d.slice(3, 6);
+            const c3 = d.slice(6, 18);
+            const c4 = d.slice(18, 20);
+            const formCci = [c1, c2, c3, c4].filter(Boolean).join('-');
+            return {
+                digitos: d,
+                formateado: formCci,
+                tipoClave: 'CTA',
+                etiqueta: len === 20 ? 'CCI INTERBANCARIO · 20 DÍG. ✓' : `CCI (${len}/20)`,
+                claseBadge: 'tipo-cci',
+                valido: len === 20,
+                escala: 'doc-escala-larga'
+            };
+        }
+
+        function buscarClientePorDigitos(digitos) {
+            const d = soloDigitosDoc(digitos);
+            if (d.length < 4 || listaClientesLocal.length === 0) return null;
+
+            const dniDesdeRuc10 = (d.length === 11 && d.startsWith('10')) ? d.slice(2, 10) : '';
+
+            // 1. Coincidencia exacta primero (incluye cruce RUC 10 <-> DNI)
+            for (let i = 0; i < listaClientesLocal.length; i++) {
+                const c = listaClientesLocal[i];
+                const dni = soloDigitosDoc(c.dni);
+                const dni8 = dni.slice(0, 8);
+                const cel = soloDigitosDoc(c.celular);
+                const ruc = soloDigitosDoc(c.ruc);
+                const cta = soloDigitosDoc(c.cuenta);
+
+                if (
+                    (dni && (dni === d || (d.length >= 8 && dni8 === d.slice(0, 8)))) ||
+                    (cel && cel === d) ||
+                    (ruc && ruc === d) ||
+                    (cta && cta === d) ||
+                    (dniDesdeRuc10 && dni8 === dniDesdeRuc10) ||
+                    (ruc && ruc.startsWith('10') && ruc.length === 11 && d.length >= 8 && ruc.slice(2, 10) === d.slice(0, 8))
+                ) {
+                    return c;
+                }
+            }
+
+            // 2. Coincidencia parcial por prefijo (>= 5 dígitos)
+            if (d.length >= 5) {
+                for (let i = 0; i < listaClientesLocal.length; i++) {
+                    const c = listaClientesLocal[i];
+                    const campos = [soloDigitosDoc(c.dni), soloDigitosDoc(c.celular), soloDigitosDoc(c.ruc), soloDigitosDoc(c.cuenta)];
+                    if (campos.some(val => val && val.startsWith(d))) {
+                        return c;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function activarModuloDocPredictivo() {
+            const box = document.getElementById('moduloDocRapido');
+            if (!box) return;
+            box.classList.add('doc-activo');
+            box.classList.remove('doc-usado');
+            if (docFueUsadoEnOp && !modoBusquedaNombreDoc) {
+                docFueUsadoEnOp = false;
+            }
+        }
+
+        function evaluarColapsoModuloDoc() {
+            setTimeout(() => {
+                const box = document.getElementById('moduloDocRapido');
+                const inp = document.getElementById('inputDocPredictivo');
+                if (!box || !inp) return;
+                if (document.activeElement === inp) return;
+
+                if (inp.value.trim() === '' && !modoBusquedaNombreDoc) {
+                    box.classList.remove('doc-activo', 'doc-valido', 'doc-usado');
+                    const cinta = document.getElementById('docClienteCinta');
+                    if (cinta) {
+                        cinta.classList.remove('visible');
+                        cinta.innerHTML = '';
+                    }
+                }
+            }, 140);
+        }
+
+        function alternarBusquedaNombreDoc() {
+            const inp = document.getElementById('inputDocPredictivo');
+            const btnLupa = document.getElementById('btnDocLupa');
+            const badge = document.getElementById('badgeTipoDoc');
+            const box = document.getElementById('moduloDocRapido');
+            if (!inp || !box) return;
+
+            vibrarRapido(12);
+            modoBusquedaNombreDoc = !modoBusquedaNombreDoc;
+
+            if (modoBusquedaNombreDoc) {
+                box.classList.add('doc-activo');
+                box.classList.remove('doc-valido', 'doc-usado');
+                inp.setAttribute('inputmode', 'text');
+                inp.placeholder = 'Escribe nombre del cliente...';
+                inp.value = '';
+                inp.classList.remove('doc-escala-media', 'doc-escala-larga');
+                inp.classList.add('doc-modo-texto');
+                if (btnLupa) btnLupa.classList.add('btn-lupa-activa');
+                if (badge) {
+                    badge.className = 'doc-badge-tipo tipo-buscar';
+                    badge.innerText = 'BUSCAR CLIENTE POR NOMBRE';
+                }
+                document.getElementById('btnDocLimpiar').classList.add('visible');
+                document.getElementById('btnDocGuardar').classList.remove('visible');
+                renderizarSugerenciasNombreDoc('');
+                inp.focus({ preventScroll: true });
+            } else {
+                salirDeModoBusquedaNombreDoc(true);
+            }
+        }
+
+        function salirDeModoBusquedaNombreDoc(enfocarInput = false) {
+            const inp = document.getElementById('inputDocPredictivo');
+            const btnLupa = document.getElementById('btnDocLupa');
+            modoBusquedaNombreDoc = false;
+            if (btnLupa) btnLupa.classList.remove('btn-lupa-activa');
+            if (inp) {
+                inp.setAttribute('inputmode', 'decimal');
+                inp.placeholder = 'DNI · Celular · RUC · Cuenta BCP';
+                inp.classList.remove('doc-modo-texto');
+                if (docDigitosActuales) {
+                    const info = predecirYFormatearDocumento(docDigitosActuales);
+                    inp.value = info.formateado;
+                    aplicarVisualInfoDoc(info);
+                } else {
+                    inp.value = '';
+                    limpiarModuloDocPredictivo(false);
+                }
+                if (enfocarInput) inp.focus({ preventScroll: true });
+            }
+        }
+
+        function renderizarSugerenciasNombreDoc(texto) {
+            const cinta = document.getElementById('docClienteCinta');
+            if (!cinta) return;
+            const q = String(texto || '').trim().toLowerCase();
+
+            const coincidencias = listaClientesLocal.filter(c => {
+                if (!q) return true;
+                return String(c.nombre || '').toLowerCase().includes(q) ||
+                       String(c.dni || '').includes(q) ||
+                       String(c.celular || '').includes(q) ||
+                       String(c.ruc || '').includes(q) ||
+                       String(c.cuenta || '').includes(q);
+            }).slice(0, 6);
+
+            if (coincidencias.length === 0) {
+                cinta.innerHTML = `<div style="font-size:10.5px; color:#64748b; padding:3px 2px;">Sin coincidencias en tu base de clientes.</div>`;
+                cinta.classList.add('visible');
+                return;
+            }
+
+            let html = '<div class="doc-sugerencias-lista">';
+            coincidencias.forEach(c => {
+                const datoPrincipal = c.celular || c.dni || c.ruc || c.cuenta || '';
+                const idEsc = String(c.idCliente).replace(/'/g, "\\'");
+                html += `
+                    <div class="doc-sug-item" onpointerdown="event.preventDefault()" onclick="seleccionarClienteSugeridoDoc('${idEsc}')">
+                        <span class="doc-sug-nom">👤 ${escaparHtmlSeguro(c.nombre || 'Sin nombre')}</span>
+                        <span class="doc-sug-meta">${escaparHtmlSeguro(datoPrincipal)}</span>
+                    </div>`;
+            });
+            html += '</div>';
+            cinta.innerHTML = html;
+            cinta.classList.add('visible');
+        }
+
+        function seleccionarClienteSugeridoDoc(idCliente) {
+            const cli = listaClientesLocal.find(c => c.idCliente === idCliente);
+            if (!cli) return;
+            vibrarRapido(14);
+            const datoInicial = cli.celular || cli.dni || cli.ruc || cli.cuenta || '';
+            modoBusquedaNombreDoc = false;
+            const btnLupa = document.getElementById('btnDocLupa');
+            if (btnLupa) btnLupa.classList.remove('btn-lupa-activa');
+            const inp = document.getElementById('inputDocPredictivo');
+            if (inp) {
+                inp.setAttribute('inputmode', 'decimal');
+                inp.placeholder = 'DNI · Celular · RUC · Cuenta BCP';
+                inp.classList.remove('doc-modo-texto');
+            }
+            cargarDatoEnVisorDoc(datoInicial, cli);
+        }
+
+        function cargarDatoEnVisorDoc(valorDigitos, clienteObj = null) {
+            const inp = document.getElementById('inputDocPredictivo');
+            const box = document.getElementById('moduloDocRapido');
+            if (!inp || !box) return;
+
+            const info = predecirYFormatearDocumento(valorDigitos);
+            docDigitosActuales = info.digitos;
+            docTipoActual = info.tipoClave;
+            docFueUsadoEnOp = false;
+            clienteReconocidoActual = clienteObj || buscarClientePorDigitos(info.digitos);
+
+            box.classList.add('doc-activo');
+            box.classList.remove('doc-usado');
+            inp.value = info.formateado;
+            aplicarVisualInfoDoc(info);
+            renderizarCintaClienteReconocido();
+        }
+
+        function aplicarVisualInfoDoc(info) {
+            const box = document.getElementById('moduloDocRapido');
+            const inp = document.getElementById('inputDocPredictivo');
+            const badge = document.getElementById('badgeTipoDoc');
+            const btnGuardar = document.getElementById('btnDocGuardar');
+            const btnLimpiar = document.getElementById('btnDocLimpiar');
+            if (!box || !inp || !badge) return;
+
+            inp.classList.remove('doc-escala-media', 'doc-escala-larga');
+            if (info.escala) inp.classList.add(info.escala);
+
+            badge.className = `doc-badge-tipo ${info.claseBadge || ''}`;
+            badge.innerText = info.etiqueta;
+
+            box.classList.toggle('doc-valido', !!info.valido);
+            if (btnLimpiar) btnLimpiar.classList.toggle('visible', info.digitos.length > 0);
+            if (btnGuardar) btnGuardar.classList.toggle('visible', !!info.valido && !clienteReconocidoActual);
+        }
+
+        function renderizarCintaClienteReconocido() {
+            const cinta = document.getElementById('docClienteCinta');
+            if (!cinta) return;
+
+            if (!clienteReconocidoActual) {
+                cinta.classList.remove('visible');
+                cinta.innerHTML = '';
+                return;
+            }
+
+            const c = clienteReconocidoActual;
+            const idEsc = String(c.idCliente).replace(/'/g, "\\'");
+            const chips = [];
+            const dAct = soloDigitosDoc(docDigitosActuales);
+
+            if (c.dni) {
+                const activo = dAct === soloDigitosDoc(c.dni) ? 'chip-activo' : '';
+                chips.push(`<button type="button" class="doc-chip-dato ${activo}" onpointerdown="event.preventDefault()" onclick="cargarDatoEnVisorDoc('${soloDigitosDoc(c.dni)}', clienteReconocidoActual)">DNI</button>`);
+            }
+            if (c.celular) {
+                const activo = dAct === soloDigitosDoc(c.celular) ? 'chip-activo' : '';
+                chips.push(`<button type="button" class="doc-chip-dato ${activo}" onpointerdown="event.preventDefault()" onclick="cargarDatoEnVisorDoc('${soloDigitosDoc(c.celular)}', clienteReconocidoActual)">CEL</button>`);
+            }
+            if (c.ruc) {
+                const activo = dAct === soloDigitosDoc(c.ruc) ? 'chip-activo' : '';
+                chips.push(`<button type="button" class="doc-chip-dato ${activo}" onpointerdown="event.preventDefault()" onclick="cargarDatoEnVisorDoc('${soloDigitosDoc(c.ruc)}', clienteReconocidoActual)">RUC</button>`);
+            }
+            if (c.cuenta) {
+                const activo = dAct === soloDigitosDoc(c.cuenta) ? 'chip-activo' : '';
+                chips.push(`<button type="button" class="doc-chip-dato ${activo}" onpointerdown="event.preventDefault()" onclick="cargarDatoEnVisorDoc('${soloDigitosDoc(c.cuenta)}', clienteReconocidoActual)">CTA</button>`);
+            }
+            chips.push(`<button type="button" class="doc-chip-dato" onpointerdown="event.preventDefault()" onclick="abrirModalClienteRapido('${idEsc}')" title="Editar cliente">✎</button>`);
+
+            cinta.innerHTML = `
+                <div class="doc-cli-linea">
+                    <span class="doc-cli-nombre">👤 ${escaparHtmlSeguro(c.nombre || 'Cliente')}</span>
+                    <div class="doc-cli-chips">${chips.join('')}</div>
+                </div>`;
+            cinta.classList.add('visible');
+        }
+
+        function manejarInputDocPredictivo(input) {
+            const box = document.getElementById('moduloDocRapido');
+            if (box) {
+                box.classList.add('doc-activo');
+                box.classList.remove('doc-usado');
+            }
+            docFueUsadoEnOp = false;
+
+            if (modoBusquedaNombreDoc) {
+                renderizarSugerenciasNombreDoc(input.value);
+                return;
+            }
+
+            const info = predecirYFormatearDocumento(input.value);
+            docDigitosActuales = info.digitos;
+            docTipoActual = info.tipoClave;
+            input.value = info.formateado;
+
+            clienteReconocidoActual = buscarClientePorDigitos(info.digitos);
+            aplicarVisualInfoDoc(info);
+            renderizarCintaClienteReconocido();
+        }
+
+        function limpiarModuloDocPredictivo(volverFocoCaja = false) {
+            const box = document.getElementById('moduloDocRapido');
+            const inp = document.getElementById('inputDocPredictivo');
+            const badge = document.getElementById('badgeTipoDoc');
+            const btnLupa = document.getElementById('btnDocLupa');
+            const btnGuardar = document.getElementById('btnDocGuardar');
+            const btnLimpiar = document.getElementById('btnDocLimpiar');
+            const cinta = document.getElementById('docClienteCinta');
+
+            vibrarRapido(10);
+            modoBusquedaNombreDoc = false;
+            clienteReconocidoActual = null;
+            docDigitosActuales = '';
+            docTipoActual = '';
+            docFueUsadoEnOp = false;
+
+            if (btnLupa) btnLupa.classList.remove('btn-lupa-activa');
+            if (btnGuardar) btnGuardar.classList.remove('visible');
+            if (btnLimpiar) btnLimpiar.classList.remove('visible');
+            if (inp) {
+                inp.value = '';
+                inp.setAttribute('inputmode', 'decimal');
+                inp.placeholder = 'DNI · Celular · RUC · Cuenta BCP';
+                inp.classList.remove('doc-escala-media', 'doc-escala-larga', 'doc-modo-texto');
+            }
+            if (badge) {
+                badge.className = 'doc-badge-tipo';
+                badge.innerText = 'DOCUMENTO / DATO RÁPIDO';
+            }
+            if (cinta) {
+                cinta.classList.remove('visible');
+                cinta.innerHTML = '';
+            }
+            if (box) box.classList.remove('doc-activo', 'doc-valido', 'doc-usado');
+
+            if (volverFocoCaja) enfocarSiguienteInputVisible('app-caja');
+        }
+
+        function obtenerReferenciaActivaParaMovimiento() {
+            if (!docDigitosActuales && !clienteReconocidoActual) return '';
+
+            let refTexto = '';
+            if (clienteReconocidoActual) {
+                const nom = String(clienteReconocidoActual.nombre || '').trim();
+                refTexto = docDigitosActuales ? `${nom} · ${docDigitosActuales}` : nom;
+
+                // Actualizar estadísticas del cliente en segundo plano
+                clienteReconocidoActual.ultimaVisita = obtenerSelloFechaHoraPeru();
+                clienteReconocidoActual.totalOps = (Number(clienteReconocidoActual.totalOps) || 0) + 1;
+                clienteReconocidoActual.sincronizado = false;
+                idbGuardarRegistro('clientes', clienteReconocidoActual);
+                renderizarHoja3Clientes();
+            } else if (docDigitosActuales) {
+                refTexto = docTipoActual ? `${docTipoActual} ${docDigitosActuales}` : docDigitosActuales;
+            }
+
+            // Atenúa discretamente el visor para indicar que ya se asoció, sin borrarlo si el cliente hace otra op
+            docFueUsadoEnOp = true;
+            const box = document.getElementById('moduloDocRapido');
+            if (box && docDigitosActuales) box.classList.add('doc-usado');
+
+            return refTexto;
+        }
+
+        /* ===============================================================
+           MODAL DE FICHA DE CLIENTE + HOJA 3 (DIRECTORIO INDEPENDIENTE)
+           =============================================================== */
+        function abrirModalClienteDesdeDoc() {
+            const info = predecirYFormatearDocumento(docDigitosActuales);
+            abrirModalClienteRapido(null, info);
+        }
+
+        function abrirModalClienteRapido(idCliente = null, precargaInfo = null) {
+            vibrarRapido(12);
+            const titulo = document.getElementById('tituloModalCliente');
+            const btnDel = document.getElementById('btnEliminarClienteModal');
+            const inpId = document.getElementById('cliIdEdit');
+            const inpNom = document.getElementById('cliNombre');
+            const inpDni = document.getElementById('cliDni');
+            const inpCel = document.getElementById('cliCel');
+            const inpRuc = document.getElementById('cliRuc');
+            const inpCta = document.getElementById('cliCuenta');
+
+            if (idCliente) {
+                const c = listaClientesLocal.find(item => item.idCliente === idCliente);
+                if (!c) return;
+                titulo.innerText = '✏️ Editar Cliente';
+                inpId.value = c.idCliente;
+                inpNom.value = c.nombre || '';
+                inpDni.value = c.dni || '';
+                inpCel.value = c.celular || '';
+                inpRuc.value = c.ruc || '';
+                inpCta.value = c.cuenta || '';
+                if (btnDel) btnDel.style.display = 'inline-block';
+            } else {
+                titulo.innerText = '👤 Nuevo Cliente';
+                inpId.value = '';
+                inpNom.value = '';
+                inpDni.value = '';
+                inpCel.value = '';
+                inpRuc.value = '';
+                inpCta.value = '';
+                if (btnDel) btnDel.style.display = 'none';
+
+                if (precargaInfo && precargaInfo.digitos) {
+                    if (precargaInfo.tipoClave === 'DNI') inpDni.value = precargaInfo.digitos;
+                    else if (precargaInfo.tipoClave === 'CEL') inpCel.value = precargaInfo.digitos;
+                    else if (precargaInfo.tipoClave === 'RUC') {
+                        inpRuc.value = precargaInfo.digitos;
+                        if (precargaInfo.digitos.startsWith('10') && precargaInfo.digitos.length === 11) {
+                            inpDni.value = precargaInfo.digitos.slice(2, 10);
+                        }
+                    } else if (precargaInfo.tipoClave === 'CTA') inpCta.value = precargaInfo.digitos;
+                }
+            }
+
+            document.getElementById('modalClienteRapido').classList.add('active');
+            setTimeout(() => inpNom.focus(), 60);
+        }
+
+        function cerrarModalClienteRapido() {
+            document.getElementById('modalClienteRapido').classList.remove('active');
+            enfocarInputActivoActual();
+        }
+
+        async function guardarFichaClienteModal() {
+            const idEdit = document.getElementById('cliIdEdit').value.trim();
+            const nombre = document.getElementById('cliNombre').value.trim();
+            const dni = soloDigitosDoc(document.getElementById('cliDni').value).slice(0, 9);
+            const celular = soloDigitosDoc(document.getElementById('cliCel').value).slice(0, 9);
+            const ruc = soloDigitosDoc(document.getElementById('cliRuc').value).slice(0, 11);
+            const cuenta = soloDigitosDoc(document.getElementById('cliCuenta').value).slice(0, 20);
+
+            if (!nombre && !dni && !celular && !ruc && !cuenta) {
+                alert('Ingresa al menos un nombre o un documento.');
+                return;
+            }
+
+            const existente = idEdit ? listaClientesLocal.find(c => c.idCliente === idEdit) : null;
+            const registro = {
+                idCliente: idEdit || `CLI-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`,
+                nombre: nombre || (dni ? `Cliente ${dni}` : (celular ? `Cliente ${celular}` : 'Cliente BCP')),
+                dni: dni,
+                celular: celular,
+                ruc: ruc,
+                cuenta: cuenta,
+                ultimaVisita: existente ? (existente.ultimaVisita || obtenerSelloFechaHoraPeru()) : obtenerSelloFechaHoraPeru(),
+                totalOps: existente ? (Number(existente.totalOps) || 0) : 0,
+                sincronizado: false
+            };
+
+            await idbGuardarRegistro('clientes', registro);
+            await cargarClientesDesdeIDB();
+
+            if (docDigitosActuales) {
+                clienteReconocidoActual = buscarClientePorDigitos(docDigitosActuales) || registro;
+                aplicarVisualInfoDoc(predecirYFormatearDocumento(docDigitosActuales));
+                renderizarCintaClienteReconocido();
+            }
+
+            vibrarRapido([16, 22]);
+            cerrarModalClienteRapido();
+        }
+
+        async function eliminarFichaClienteModal() {
+            const idEdit = document.getElementById('cliIdEdit').value.trim();
+            if (!idEdit) return;
+            await idbEliminarRegistro('clientes', idEdit);
+            if (clienteReconocidoActual && clienteReconocidoActual.idCliente === idEdit) {
+                clienteReconocidoActual = null;
+                renderizarCintaClienteReconocido();
+            }
+            await cargarClientesDesdeIDB();
+            vibrarRapido(20);
+            cerrarModalClienteRapido();
+        }
+
+        function renderizarHoja3Clientes() {
+            const badge = document.getElementById('badgeCantClientes');
+            const cont = document.getElementById('contenedorListaClientesH3');
+            const inpBus = document.getElementById('inputBuscarClienteH3');
+
+            if (badge) badge.innerText = String(listaClientesLocal.length);
+            if (!cont) return;
+
+            const q = inpBus ? inpBus.value.trim().toLowerCase() : '';
+            const filtrados = listaClientesLocal.filter(c => {
+                if (!q) return true;
+                return String(c.nombre || '').toLowerCase().includes(q) ||
+                       String(c.dni || '').includes(q) ||
+                       String(c.celular || '').includes(q) ||
+                       String(c.ruc || '').includes(q) ||
+                       String(c.cuenta || '').includes(q);
+            });
+
+            if (filtrados.length === 0) {
+                cont.innerHTML = `<div class="estado-vacio-movs">${listaClientesLocal.length === 0 ? 'Sin clientes guardados aún.<br><span style="font-size:11px; color:#94a3b8;">Guárdalos con "+" desde el visor rápido o pulsa "+ Nuevo".</span>' : 'Sin resultados para tu búsqueda.'}</div>`;
+                return;
+            }
+
+            let html = '';
+            filtrados.forEach(c => {
+                const idEsc = String(c.idCliente).replace(/'/g, "\\'");
+                const tags = [];
+                if (c.dni) tags.push(`<span class="cli-tag-info dni">DNI: ${escaparHtmlSeguro(c.dni)}</span>`);
+                if (c.celular) tags.push(`<span class="cli-tag-info cel">CEL: ${escaparHtmlSeguro(c.celular)}</span>`);
+                if (c.ruc) tags.push(`<span class="cli-tag-info ruc">RUC: ${escaparHtmlSeguro(c.ruc)}</span>`);
+                if (c.cuenta) tags.push(`<span class="cli-tag-info cta">CTA: ${escaparHtmlSeguro(c.cuenta)}</span>`);
+                const syncDot = c.sincronizado ? `<span class="dot-op-synced" title="En Sheets"></span>` : '';
+
+                html += `
+                    <div class="cli-card-row" onclick="abrirModalClienteRapido('${idEsc}')">
+                        <div class="cli-row-top">
+                            <span class="cli-row-nombre" style="display:flex; align-items:center; gap:5px;">👤 ${escaparHtmlSeguro(c.nombre || 'Sin nombre')} ${syncDot}</span>
+                            <span style="font-size:10px; font-weight:800; color:#64748b;">${Number(c.totalOps) || 0} ops</span>
+                        </div>
+                        <div class="cli-row-datos">${tags.join('')}</div>
+                    </div>`;
+            });
+            cont.innerHTML = html;
         }
 
         /* ===============================================================
@@ -2405,7 +3429,7 @@
         }
 
         /* ===============================================================
-           CÁLCULO DE FLUJO Y CONTRATO JSON MAESTRO
+           CÁLCULO DE FLUJO Y CONTRATO JSON MAESTRO (INCLUYE CLIENTES)
            =============================================================== */
         function calcularResumenFlujoTurno(listaMovs) {
             let centDep = 0, opsDep = 0;
@@ -2452,18 +3476,33 @@
                     fecha: m.fecha || '',
                     hora: m.hora || '',
                     detalle: String(m.detalle || '').toUpperCase(),
-                    monto: redondear2(m.monto)
+                    monto: redondear2(m.monto),
+                    referencia: String(m.referencia || '')
+                }));
+
+            const clientesParaEnviar = origenPersonalizado
+                ? []
+                : listaClientesLocal.filter(c => !c.sincronizado).map(c => ({
+                    idCliente: c.idCliente,
+                    nombre: c.nombre || '',
+                    dni: c.dni || '',
+                    celular: c.celular || '',
+                    ruc: c.ruc || '',
+                    cuenta: c.cuenta || '',
+                    ultimaVisita: c.ultimaVisita || '',
+                    totalOps: Number(c.totalOps) || 0
                 }));
 
             const ahora = new Date();
             const idCierreFinal = d2.idCierre || `CIERRE-${obtenerFechaIsoHoy().replace(/-/g, '')}-${String(ahora.getHours()).padStart(2, '0')}${String(ahora.getMinutes()).padStart(2, '0')}`;
 
             return {
-                version: 'bcp-v7',
+                version: 'bcp-v8',
                 generadoEn: obtenerSelloFechaHoraPeru(),
                 efectivoInicial: redondear2(efIniFuente),
                 movimientos: movsOrdenados,
                 anulados: origenPersonalizado ? [] : listaAnuladosPendientesSheets.slice(),
+                clientes: clientesParaEnviar,
                 cierre: {
                     idCierre: idCierreFinal,
                     guardadoExplicito: !!d2.guardadoExplicito,
@@ -2497,7 +3536,8 @@
         function contarPendientesParaSheets() {
             const opsPend = listaMovimientosHoja1.filter(m => !m.sincronizado).length;
             const anPend = listaAnuladosPendientesSheets.length;
-            return { opsPend, anPend, total: opsPend + anPend };
+            const cliPend = listaClientesLocal.filter(c => !c.sincronizado).length;
+            return { opsPend, anPend, cliPend, total: opsPend + anPend + cliPend };
         }
 
         function actualizarBadgeSalidaSheets() {
@@ -2507,12 +3547,21 @@
             lbl.innerText = total > 0 ? `📤 SHEETS · ${total}` : '📤 SHEETS';
         }
 
-        function marcarTurnoComoSincronizado() {
+        async function marcarTurnoComoSincronizado() {
             listaMovimientosHoja1.forEach(m => { m.sincronizado = true; });
             listaAnuladosPendientesSheets = [];
             guardarMovimientosHoja1EnStorage();
             guardarAnuladosPendientesEnStorage();
+
+            for (let i = 0; i < listaClientesLocal.length; i++) {
+                if (!listaClientesLocal[i].sincronizado) {
+                    listaClientesLocal[i].sincronizado = true;
+                    await idbGuardarRegistro('clientes', listaClientesLocal[i]);
+                }
+            }
             renderizarHoja1Movimientos();
+            renderizarHoja3Clientes();
+            actualizarBadgeSalidaSheets();
         }
 
         async function copiarTextoPortapapelesSeguro(texto) {
@@ -2540,18 +3589,21 @@
         }
 
         /* ===============================================================
-           MODAL DE CONEXIÓN DIRECTA + PRUEBA DE URL EN 1 SEGUNDO
+           MODAL DE CONEXIÓN DIRECTA + PRUEBA + BAJADA DE CLIENTES
            =============================================================== */
         function abrirModalSalidaSheets() {
             vibrarRapido(14);
-            const { opsPend, anPend } = contarPendientesParaSheets();
+            const { opsPend, anPend, cliPend } = contarPendientesParaSheets();
             const resEl = document.getElementById('salidaResumenPendientes');
             const stEl = document.getElementById('estadoEnvioSheets');
             const urlLimpia = (urlAppsScriptActual || '').trim();
             const sufijo = urlLimpia.length > 20 ? '...' + urlLimpia.slice(-20) : urlLimpia;
 
             if (resEl) {
-                resEl.innerText = `Turno actual: ${listaMovimientosHoja1.length} ops (${opsPend} pendientes${anPend > 0 ? `, ${anPend} anulaciones` : ''}).`;
+                const extras = [];
+                if (anPend > 0) extras.push(`${anPend} anulaciones`);
+                if (cliPend > 0) extras.push(`${cliPend} clientes`);
+                resEl.innerText = `Turno: ${listaMovimientosHoja1.length} ops (${opsPend} pend.${extras.length ? ', ' + extras.join(', ') : ''}).`;
             }
             if (stEl) {
                 stEl.className = 'salida-status-bar';
@@ -2601,18 +3653,90 @@
                     vibrarRapido([18, 25]);
                     if (stEl) {
                         stEl.className = 'salida-status-bar ok';
-                        stEl.innerText = `✓ Conexión PERFECTA (${data.hoja || 'Google Sheets'} · ${data.estado || 'ACTIVO'}). Ya puedes enviar en bloque.`;
+                        stEl.innerText = `✓ Conexión PERFECTA (${data.hoja || 'Google Sheets'} · ${data.estado || 'ACTIVO'}).`;
                     }
                 } else {
                     if (stEl) {
                         stEl.className = 'salida-status-bar err';
-                        stEl.innerText = '❌ La URL respondió con HTML (no JSON). Revisa que hayas pegado el nuevo Apps Script con doGet/doPost y publicado como "Cualquier usuario".';
+                        stEl.innerText = '❌ La URL respondió con HTML (no JSON). Verifica tu implementación en Apps Script.';
                     }
                 }
             } catch (err) {
                 if (stEl) {
                     stEl.className = 'salida-status-bar err';
-                    stEl.innerText = `❌ No se pudo leer respuesta de la URL (${err.message || 'CORS/Red'}). Verifica que el enlace termine en /exec y esté público.`;
+                    stEl.innerText = `❌ Error de red/CORS (${err.message || 'Sin respuesta'}).`;
+                }
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function traerClientesDesdeSheets() {
+            const stEl = document.getElementById('estadoEnvioSheets');
+            const btn = document.getElementById('btnTraerClientesSheets');
+            const url = (urlAppsScriptActual || '').trim();
+
+            if (!url || !url.startsWith('https://script.google.com/macros/s/')) {
+                if (stEl) {
+                    stEl.className = 'salida-status-bar err';
+                    stEl.innerText = '❌ Primero guarda tu URL /exec en ⚙️.';
+                }
+                return;
+            }
+
+            vibrarRapido(14);
+            if (btn) btn.disabled = true;
+            if (stEl) {
+                stEl.className = 'salida-status-bar';
+                stEl.innerText = '⏳ Descargando cartera de clientes desde Google Sheets...';
+            }
+
+            try {
+                const sep = url.includes('?') ? '&' : '?';
+                const resp = await fetch(`${url}${sep}accion=clientes`, {
+                    method: 'GET',
+                    mode: 'cors',
+                    credentials: 'omit',
+                    redirect: 'follow'
+                });
+                const txt = await resp.text();
+                let data = null;
+                try { data = JSON.parse(txt); } catch (e) {}
+
+                if (data && data.ok === true && Array.isArray(data.clientes)) {
+                    let importados = 0;
+                    for (let i = 0; i < data.clientes.length; i++) {
+                        const c = data.clientes[i];
+                        if (!c || !c.idCliente) continue;
+                        await idbGuardarRegistro('clientes', {
+                            idCliente: String(c.idCliente),
+                            nombre: String(c.nombre || ''),
+                            dni: soloDigitosDoc(c.dni).slice(0, 9),
+                            celular: soloDigitosDoc(c.celular).slice(0, 9),
+                            ruc: soloDigitosDoc(c.ruc).slice(0, 11),
+                            cuenta: soloDigitosDoc(c.cuenta).slice(0, 20),
+                            ultimaVisita: String(c.ultimaVisita || ''),
+                            totalOps: Number(c.totalOps) || 0,
+                            sincronizado: true
+                        });
+                        importados++;
+                    }
+                    await cargarClientesDesdeIDB();
+                    vibrarRapido([18, 25]);
+                    if (stEl) {
+                        stEl.className = 'salida-status-bar ok';
+                        stEl.innerText = `✓ ${importados} clientes sincronizados desde Google Sheets a tu celular.`;
+                    }
+                } else {
+                    if (stEl) {
+                        stEl.className = 'salida-status-bar err';
+                        stEl.innerText = '⚠️ Tu Apps Script aún no tiene la actualización V3 de Clientes (actualízalo y publica Nueva versión).';
+                    }
+                }
+            } catch (err) {
+                if (stEl) {
+                    stEl.className = 'salida-status-bar err';
+                    stEl.innerText = `❌ No se pudo descargar clientes: ${err.message || 'Error de red'}`;
                 }
             } finally {
                 if (btn) btn.disabled = false;
@@ -2656,24 +3780,26 @@
                 try { dataResp = JSON.parse(textoResp); } catch (e) {}
 
                 if (dataResp && dataResp.ok === true) {
-                    marcarTurnoComoSincronizado();
+                    await marcarTurnoComoSincronizado();
                     vibrarRapido([20, 30, 20]);
+                    const cliInfo = (typeof dataResp.clientes === 'number' && dataResp.clientes > 0)
+                        ? `, ${dataResp.clientes} clientes`
+                        : '';
                     if (stEl) {
                         stEl.className = 'salida-status-bar ok';
-                        stEl.innerText = `✓ Sincronizado: +${dataResp.nuevas || 0} ops, ${dataResp.duplicadas || 0} dup., ${dataResp.anuladas || 0} anuladas · ${dataResp.cierre || 'OK'}`;
+                        stEl.innerText = `✓ Sincronizado: +${dataResp.nuevas || 0} ops, ${dataResp.duplicadas || 0} dup., ${dataResp.anuladas || 0} anuladas${cliInfo} · ${dataResp.cierre || 'OK'}`;
                     }
                     const resEl = document.getElementById('salidaResumenPendientes');
-                    if (resEl) resEl.innerText = `Turno actual: ${listaMovimientosHoja1.length} ops (0 pendientes).`;
+                    if (resEl) resEl.innerText = `Turno: ${listaMovimientosHoja1.length} ops (0 pendientes).`;
                 } else {
                     if (stEl) {
                         stEl.className = 'salida-status-bar err';
                         stEl.innerText = (dataResp && dataResp.error)
                             ? `❌ Apps Script reportó: ${dataResp.error}`
-                            : '❌ Google devolvió HTML en vez de JSON. Toca "🔌 Probar Conexión" para verificar tu enlace.';
+                            : '❌ Google devolvió HTML en vez de JSON. Toca "🔌 Probar Conexión".';
                     }
                 }
             } catch (err) {
-                // Respaldo directo sin bloqueo CORS
                 try {
                     await fetch(url, {
                         method: 'POST',
@@ -2682,7 +3808,7 @@
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: payloadStr
                     });
-                    marcarTurnoComoSincronizado();
+                    await marcarTurnoComoSincronizado();
                     vibrarRapido([20, 30, 20]);
                     if (stEl) {
                         stEl.className = 'salida-status-bar ok';
@@ -2703,7 +3829,7 @@
             vibrarRapido([16, 20]);
             const paquete = construirPaqueteJsonMaestro(origenPersonalizado);
             const ok = await copiarTextoPortapapelesSeguro(JSON.stringify(paquete));
-            if (ok && !origenPersonalizado) marcarTurnoComoSincronizado();
+            if (ok && !origenPersonalizado) await marcarTurnoComoSincronizado();
 
             const stEl = document.getElementById('estadoEnvioSheets');
             if (stEl && document.getElementById('modalSalidaSheets').classList.contains('active')) {
@@ -2735,7 +3861,7 @@
             });
 
             const ok = await copiarTextoPortapapelesSeguro(lineas.join('\n'));
-            if (ok) marcarTurnoComoSincronizado();
+            if (ok) await marcarTurnoComoSincronizado();
 
             if (stEl) {
                 stEl.className = ok ? 'salida-status-bar ok' : 'salida-status-bar err';
@@ -2790,12 +3916,13 @@
                 const signoMonto = esRetiro ? `- ${formatoSoles(montoVal)}` : formatoSoles(montoVal);
                 const pill = obtenerClaseYTextoPillOperacion(item.detalle);
                 const dotSync = item.sincronizado ? `<span class="dot-op-synced" title="Sincronizado"></span>` : '';
+                const refHtml = item.referencia ? `<span class="badge-op-ref" title="${escaparHtmlSeguro(item.referencia)}">👤</span>` : '';
 
                 htmlFilas += `
                     <div class="fila-mov-item ${esRetiro ? 'es-retiro' : ''}" data-idx="${i}">
                         <div><span class="mov-col-num">${numOpFormateado}</span></div>
                         <div class="mov-col-hora">${item.hora || '--:--'}</div>
-                        <div class="mov-col-detalle"><span class="pill-op-tipo ${pill.clase}">${pill.texto}</span>${dotSync}</div>
+                        <div class="mov-col-detalle"><span class="pill-op-tipo ${pill.clase}">${pill.texto}</span>${refHtml}${dotSync}</div>
                         <div class="mov-col-monto">${signoMonto}</div>
                     </div>`;
             }
@@ -2972,11 +4099,12 @@
         function actualizarVistasHojasYConexionCierre() {
             renderizarHoja1Movimientos();
             renderizarHoja2CierreGeneral();
+            renderizarHoja3Clientes();
             calcularCuadreCierre();
         }
 
         /* ===============================================================
-           NAVEGACIÓN DE PANTALLA HOJAS BCP (C | M | CT)
+           NAVEGACIÓN DE PANTALLA HOJAS BCP (3 PESTAÑAS + ACCESOS C | CT)
            =============================================================== */
         function abrirPantallaHojas(numHoja = 1) {
             vibrarRapido(14);
@@ -3020,12 +4148,12 @@
             esTransicionClickHoja = true;
             clearTimeout(timerTransicionHoja);
 
-            const esH1 = (numHoja === 1);
-            document.getElementById('tab-btn-hoja1').classList.toggle('active', esH1);
-            document.getElementById('tab-btn-hoja2').classList.toggle('active', !esH1);
+            document.getElementById('tab-btn-hoja1').classList.toggle('active', numHoja === 1);
+            document.getElementById('tab-btn-hoja2').classList.toggle('active', numHoja === 2);
+            document.getElementById('tab-btn-hoja3').classList.toggle('active', numHoja === 3);
 
             slider.scrollTo({
-                left: esH1 ? 0 : slider.clientWidth,
+                left: (numHoja - 1) * slider.clientWidth,
                 behavior: instantaneo ? 'instant' : 'smooth'
             });
 
@@ -3035,13 +4163,14 @@
         function handleScrollHojasBcp() {
             if (esTransicionClickHoja) return;
             const slider = document.getElementById('sliderHojasBcp');
-            if (!slider) return;
-            const esHoja2 = slider.scrollLeft > (slider.clientWidth / 2);
-            const nuevaHoja = esHoja2 ? 2 : 1;
+            if (!slider || slider.clientWidth === 0) return;
+            const indice = Math.round(slider.scrollLeft / slider.clientWidth);
+            const nuevaHoja = Math.min(3, Math.max(1, indice + 1));
             if (nuevaHoja !== hojaActivaActual) {
                 hojaActivaActual = nuevaHoja;
-                document.getElementById('tab-btn-hoja1').classList.toggle('active', !esHoja2);
-                document.getElementById('tab-btn-hoja2').classList.toggle('active', esHoja2);
+                document.getElementById('tab-btn-hoja1').classList.toggle('active', nuevaHoja === 1);
+                document.getElementById('tab-btn-hoja2').classList.toggle('active', nuevaHoja === 2);
+                document.getElementById('tab-btn-hoja3').classList.toggle('active', nuevaHoja === 3);
             }
         }
 
@@ -3753,6 +4882,12 @@ ${sheetDataXml}
                 onTapRight: () => irDirectoACierreDeCaja()
             });
 
+            configurarPanelInteractivo5050('franjaNegraClientesH3', {
+                prevenirPerdidaFoco: false,
+                onTapLeft: () => irDirectoACajaPrincipal(),
+                onTapRight: () => irDirectoACierreDeCaja()
+            });
+
             configurarPanelInteractivo5050('contenedorFilasMovimientos', {
                 prevenirPerdidaFoco: false,
                 tiempoHoldMs: 500,
@@ -4052,7 +5187,7 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           EXPANSIÓN PREDICTIVA (2 -> 4 -> 6 -> 8 EN PÁG 1 Y PÁG 2)
+           EXPANSIÓN PREDICTIVA DE CUADROS (PANEL RESULTADO SIEMPRE ESTÁNDAR)
            =============================================================== */
         function parseValorCentimosDeTexto(str) {
             if (!str) return 0;
@@ -4191,12 +5326,10 @@ ${sheetDataXml}
             const filasInfP2 = 1 + (actFilaInfP2_2 ? 1 : 0) + (actFilaInfP2_3 ? 1 : 0) + (actFilaInfP2_4 ? 1 : 0);
             const filasInfActivas = enPag2Inf ? filasInfP2 : filasInfP1;
 
-            const totalFilasVisibles = Math.min(8, Math.max(2, filasSupActivas + filasInfActivas));
+            const totalFilasVisibles = filasSupActivas + filasInfActivas;
             const wrapper = document.getElementById('cajaWrapperPrincipal');
             if (wrapper) {
-                for (let n = 2; n <= 8; n++) {
-                    wrapper.classList.toggle(`densidad-filas-${n}`, n === totalFilasVisibles);
-                }
+                wrapper.classList.toggle('densidad-compacta', totalFilasVisibles >= 5);
             }
         }
 
@@ -4345,7 +5478,7 @@ ${sheetDataXml}
         }
 
         function reaplicarEstiloSincronizacion() {
-            document.querySelectorAll('#app-caja input').forEach(input => {
+            document.querySelectorAll('#cajaSuperiorContenedor input, #cajaInferiorContenedor input').forEach(input => {
                 input.classList.remove('active-sync', 'active-sync-retiro', 'active-sync-deposito');
                 input.readOnly = false;
             });
@@ -4526,6 +5659,18 @@ ${sheetDataXml}
         function ejecutarAccionTecladoCaja(e) {
             if (e) { e.preventDefault(); e.stopPropagation(); }
 
+            // Si el cursor está en el visor predictivo de documento, NO guarda ni borra la caja
+            const activeEl = document.activeElement;
+            if (activeEl && activeEl.id === 'inputDocPredictivo') {
+                if (modoBusquedaNombreDoc) {
+                    const primerSug = document.querySelector('#docClienteCinta .doc-sug-item');
+                    if (primerSug) primerSug.click();
+                    else salirDeModoBusquedaNombreDoc(false);
+                }
+                enfocarSiguienteInputVisible('app-caja');
+                return false;
+            }
+
             const ahoraMs = Date.now();
             if (ahoraMs - timestampUltimoEnterCaja < 250) return false;
             timestampUltimoEnterCaja = ahoraMs;
@@ -4545,6 +5690,7 @@ ${sheetDataXml}
                 const ahora = new Date();
                 const fechaStr = ahora.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
                 const horaStr = ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+                const refCliente = obtenerReferenciaActivaParaMovimiento();
 
                 operacionesEncontradas.forEach((op, idx) => {
                     const siguienteNum = listaMovimientosHoja1.length + 1;
@@ -4555,6 +5701,7 @@ ${sheetDataXml}
                         hora: horaStr,
                         detalle: op.detalle,
                         monto: redondear2(op.monto),
+                        referencia: refCliente,
                         sincronizado: false
                     });
                 });
@@ -4587,7 +5734,7 @@ ${sheetDataXml}
                 document.querySelectorAll('#app-multiplicador .input-qty').forEach(i => i.value = '');
             }
 
-            document.querySelectorAll('#app-caja input').forEach(i => {
+            document.querySelectorAll('#cajaSuperiorContenedor input, #cajaInferiorContenedor input').forEach(i => {
                 i.value = '';
                 i.classList.remove('active-sync', 'active-sync-retiro', 'active-sync-deposito');
                 i.readOnly = false;
@@ -5313,11 +6460,17 @@ ${sheetDataXml}
         }
 
         /* ===============================================================
-           FOCO INTELIGENTE Y TECLAS ESPECIALES (- MULTIPLICADOR, , DOBLE 00)
+           FOCO INTELIGENTE Y TECLAS ESPECIALES (CON AISLAMIENTO DEL VISOR DOC)
            =============================================================== */
         function hayAlgunModalAbierto() {
             return document.getElementById('modalAjustes').classList.contains('active') ||
-                   document.getElementById('modalSalidaSheets').classList.contains('active');
+                   document.getElementById('modalSalidaSheets').classList.contains('active') ||
+                   document.getElementById('modalClienteRapido').classList.contains('active');
+        }
+
+        function esFocoEnDocumento() {
+            const el = document.activeElement;
+            return !!(el && el.id === 'inputDocPredictivo');
         }
 
         function enfocarInputActivoActual() {
@@ -5382,7 +6535,7 @@ ${sheetDataXml}
         }
 
         function insertarDobleCero(input) {
-            if (!input || input.readOnly) return;
+            if (!input || input.readOnly || input.id === 'inputDocPredictivo') return;
 
             if (input.id === 'f1000' || input.classList.contains('input-qty')) {
                 let actual = input.value.replace(/[^0-9-]/g, '');
@@ -5430,13 +6583,15 @@ ${sheetDataXml}
             if (hayAlgunModalAbierto()) return;
             if (document.getElementById('app-hojas').classList.contains('active-app')) return;
 
-            if (e.key === '-' || e.key === 'Minus' || e.code === 'NumpadSubtract' || e.code === 'Minus') {
+            const enDoc = esFocoEnDocumento();
+
+            if (!enDoc && (e.key === '-' || e.key === 'Minus' || e.code === 'NumpadSubtract' || e.code === 'Minus')) {
                 e.preventDefault(); e.stopPropagation();
                 alternarConMultiplicador();
                 return;
             }
 
-            if (e.key === ',' || e.code === 'Comma') {
+            if (!enDoc && (e.key === ',' || e.code === 'Comma')) {
                 const el = document.activeElement;
                 if (el && el.tagName === 'INPUT' && !el.readOnly) {
                     e.preventDefault(); e.stopPropagation();
@@ -5447,11 +6602,20 @@ ${sheetDataXml}
 
             const esEnterOAccion = (
                 e.key === 'Enter' || e.keyCode === 13 || e.which === 13 ||
-                e.code === 'Enter' || e.code === 'NumpadEnter' || e.key === 'ArrowRight'
+                e.code === 'Enter' || e.code === 'NumpadEnter' || (!enDoc && e.key === 'ArrowRight')
             );
 
             if (esEnterOAccion) {
                 e.preventDefault(); e.stopPropagation();
+                if (enDoc) {
+                    if (modoBusquedaNombreDoc) {
+                        const primerSug = document.querySelector('#docClienteCinta .doc-sug-item');
+                        if (primerSug) primerSug.click();
+                        else salirDeModoBusquedaNombreDoc(false);
+                    }
+                    enfocarSiguienteInputVisible('app-caja');
+                    return;
+                }
                 if (document.getElementById('app-caja').classList.contains('active-app')) {
                     ejecutarAccionTecladoCaja(e);
                 } else if (document.getElementById('app-cierre').classList.contains('active-app')) {
@@ -5466,6 +6630,8 @@ ${sheetDataXml}
         document.addEventListener('beforeinput', (e) => {
             if (hayAlgunModalAbierto()) return;
             if (document.getElementById('app-hojas').classList.contains('active-app')) return;
+            if (esFocoEnDocumento()) return;
+
             if (e.data === '-') {
                 e.preventDefault(); e.stopPropagation();
                 alternarConMultiplicador();
@@ -5602,8 +6768,9 @@ ${sheetDataXml}
             vibrarRapido([16, 20]);
             const jornadas = await idbLeerTodos('jornadas');
             const fotos = await idbLeerTodos('fotos');
+            const clientes = await idbLeerTodos('clientes');
             const respaldo = {
-                version: 'bcp-backup-v7',
+                version: 'bcp-backup-v8',
                 exportadoEn: obtenerSelloFechaHoraPeru(),
                 capitalBase: capitalBaseActual,
                 urlAppsScript: urlAppsScriptActual,
@@ -5611,6 +6778,7 @@ ${sheetDataXml}
                 movimientos: listaMovimientosHoja1,
                 cierre: datosCierreHoja2,
                 jornadas: jornadas,
+                clientes: clientes,
                 fotos: fotos
             };
             const blob = new Blob([JSON.stringify(respaldo)], { type: 'application/json' });
@@ -5654,6 +6822,11 @@ ${sheetDataXml}
                             if (j && j.idJornada) await idbGuardarRegistro('jornadas', j);
                         }
                     }
+                    if (Array.isArray(data.clientes)) {
+                        for (const c of data.clientes) {
+                            if (c && c.idCliente) await idbGuardarRegistro('clientes', c);
+                        }
+                    }
                     if (Array.isArray(data.fotos)) {
                         for (const f of data.fotos) {
                             if (f && f.clave && f.dataUrl) {
@@ -5662,6 +6835,7 @@ ${sheetDataXml}
                             }
                         }
                     }
+                    await cargarClientesDesdeIDB();
                     renderizarListasVisuales();
                     sincronizarInputsMultiplicadorSegunContexto();
                     actualizarVistasHojasYConexionCierre();
@@ -5803,6 +6977,7 @@ ${sheetDataXml}
         calcularTodoCaja();
         actualizarVistasHojasYConexionCierre();
 
+        cargarClientesDesdeIDB();
         cargarYMigrarFotosIDB().then(() => {
             if (Object.keys(fotosCacheMemoria).length > 0) {
                 renderizarListasVisuales();
